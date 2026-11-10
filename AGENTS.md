@@ -32,6 +32,22 @@ Follow Conventional Commits: `type(scope): description`
 
 Example: `feat(home): add base structure`
 
+## Implementation plans
+
+When asked to plan the implementation of a spec:
+
+1. Read the matching spec in `docs/specs/<feature-name>.spec.md`. If there is none, tell the user instead of planning without one.
+2. Explore the codebase to understand where the change fits (existing components, patterns, conventions).
+3. Write the plan to `docs/plans/<feature-name>.plan.md`, using the same feature name as the spec. It should include:
+   - The approach and the main technical decisions, with the reasoning behind them.
+   - Ordered, small steps. For each one: files to create or change, the logic involved, and how to verify it.
+   - Edge cases and risks.
+   - How each acceptance criterion from the spec will be met.
+4. Do not modify project code while planning. Stop after saving the plan and wait for the user's approval.
+5. If the spec is ambiguous or incomplete, ask the user instead of guessing.
+
+When implementing, follow the approved plan step by step and mark finished steps as done.
+
 <!-- intent-skills:start -->
 
 ## Skill Loading
