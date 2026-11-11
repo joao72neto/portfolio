@@ -21,6 +21,7 @@ description: Creates a feature spec following the project's template. Use when t
 ## Rules
 
 - Do not change the template's structure.
+- Don't create a new `docs/specs` folder before checking the existence of one.
 - If a section doesn't apply, write "N/A" with a short justification. Do not remove the section.
 - Do not write implementation code in the spec.
 
