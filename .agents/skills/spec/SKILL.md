@@ -1,5 +1,5 @@
 ---
-name: create-spec
+name: spec
 description: Creates a feature spec following the project's template. Use when the user asks to create, write, or plan a feature spec, before implementing any code.
 ---
 
