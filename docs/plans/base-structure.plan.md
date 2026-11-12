@@ -34,75 +34,75 @@ Este plano descreve em detalhes a implementação da estrutura base do portfóli
 
 ## 2. Passos de Execução
 
-### Passo 1: Instalação de dependências
+### Passo 1: Instalação de dependências [Concluído]
 
-- **Ação:** Instalar `react-icons`.
-- **Comando:** `npm install react-icons --save`
-- **Verificação:** Conferir inclusão no `package.json` e execução de `npm run build`.
+- [x] **Ação:** Instalar `react-icons`.
+- [x] **Comando:** `npm install react-icons --save`
+- [x] **Verificação:** Conferir inclusão no `package.json` e execução de `npm run build`.
 
-### Passo 2: Criação dos Contextos Globais (`ThemeContext` e `LanguageContext`)
+### Passo 2: Criação dos Contextos Globais (`ThemeContext` e `LanguageContext`) [Concluído]
 
-- **Arquivos:**
+- [x] **Arquivos:**
   - `src/contexts/ThemeContext.tsx`
   - `src/contexts/LanguageContext.tsx`
-- **Lógica:**
+- [x] **Lógica:**
   - `ThemeContext`: Definir tipos (`light`, `dark`, `system`), persistência em estado React, sincronização com a classe `.dark` no elemento `<html>` e listener de preferência do sistema operacional (`prefers-color-scheme`).
   - `LanguageContext`: Definir tipos (`en`, `pt`), estado padrão `'en'`, sincronização com o atributo `lang` da tag `<html>`.
-- **Verificação:** Testes de importação e validação de tipos TypeScript sem erros.
+- [x] **Verificação:** Testes de importação e validação de tipos TypeScript sem erros.
 
-### Passo 3: Criação do Componente Dropdown
+### Passo 3: Criação do Componente Dropdown [Concluído]
 
-- **Arquivos:**
+- [x] **Arquivos:**
   - `src/components/ui/Dropdown.tsx`
-- **Lógica:**
+- [x] **Lógica:**
   - Componente dropdown genérico com suporte a trigger customizável (ícone ou label), lista de opções com indicação do item ativo, fechamento ao clicar fora (`useRef` + event listener) e acessibilidade via teclado.
-- **Verificação:** Renderização visual e teste de alternância de estado de seleção.
+- [x] **Verificação:** Renderização visual e teste de alternância de estado de seleção.
 
-### Passo 4: Criação do Header com navegação e responsividade
+### Passo 4: Criação do Header com navegação e responsividade [Concluído]
 
-- **Arquivos:**
+- [x] **Arquivos:**
   - `src/components/layout/Header.tsx`
-- **Lógica:**
+- [x] **Lógica:**
   - Layout flexível com três zonas (esquerda, centro, direita).
   - Ícone `GoHomeFill` no botão Home com scroll suave ao topo.
   - Links centrais em desktop (`About`, `Projects`, `Experience`) com scroll suave para as seções correspondentes.
   - Dropdowns de Tema e Idioma à direita.
   - Menu hambúrguer para mobile (`md:hidden`) com controle de abertura/fechamento.
   - Suporte a `prefers-reduced-motion` no comportamento do scroll.
-- **Verificação:** Testar comportamento do scroll, layout em telas grandes e colapso no mobile.
+- [x] **Verificação:** Testar comportamento do scroll, layout em telas grandes e colapso no mobile.
 
-### Passo 5: Criação do Footer
+### Passo 5: Criação do Footer [Concluído]
 
-- **Arquivos:**
+- [x] **Arquivos:**
   - `src/components/layout/Footer.tsx`
-- **Lógica:**
+- [x] **Lógica:**
   - Renderizar rodapé semântico com copyright "@2026 João Salvador Neto" e dados de contato mockados (LinkedIn, telefone e e-mail).
-- **Verificação:** Conferir estilização e responsividade em diferentes larguras de viewport.
+- [x] **Verificação:** Conferir estilização e responsividade em diferentes larguras de viewport.
 
-### Passo 6: Estruturação das seções na página inicial (`Home.tsx`)
+### Passo 6: Estruturação das seções na página inicial (`Home.tsx`) [Concluído]
 
-- **Arquivos:**
+- [x] **Arquivos:**
   - `src/pages/Home.tsx`
-- **Lógica:**
+- [x] **Lógica:**
   - Criar seções semânticas `<section id="about">`, `<section id="projects">` e `<section id="experience">` com `scroll-mt-20`.
   - Inserir conteúdo placeholder mockado com formatação agradável para dar altura e permitir rolagem evidente.
-- **Verificação:** Navegar clicando nos botões do Header e verificar se o deslocamento para a seção correspondente respeita o espaçamento da barra de navegação sticky.
+- [x] **Verificação:** Navegar clicando nos botões do Header e verificar se o deslocamento para a seção correspondente respeita o espaçamento da barra de navegação sticky.
 
-### Passo 7: Integração no Root Route (`__root.tsx`)
+### Passo 7: Integração no Root Route (`__root.tsx`) [Concluído]
 
-- **Arquivos:**
+- [x] **Arquivos:**
   - `src/routes/__root.tsx`
-- **Lógica:**
+- [x] **Lógica:**
   - Envolver os componentes com `ThemeProvider` e `LanguageProvider`.
   - Integrar `<Header />`, conteúdo principal e `<Footer />`.
-- **Verificação:** Executar a aplicação e verificar se a estrutura completa é renderizada sem erros de hidratação.
+- [x] **Verificação:** Executar a aplicação e verificar se a estrutura completa é renderizada sem erros de hidratação.
 
-### Passo 8: Validação e Testes
+### Passo 8: Validação e Testes [Concluído]
 
-- **Comandos:**
+- [x] **Comandos:**
   - `npm run build`: Garantir que a compilação completa do Vite/TanStack Start e TypeScript ocorre com sucesso.
-  - `npm run lint`: Verificar que não há erros de lint no código criado.
-- **Verificação Manual:** Testar scroll suave no desktop, scroll no mobile com menu hambúrguer, scroll do botão Home, e os seletores nos dropdowns.
+  - `npx eslint src/`: Verificar que não há erros de lint no código criado.
+- [x] **Verificação Manual:** Testar scroll suave no desktop, scroll no mobile com menu hambúrguer, scroll do botão Home, e os seletores nos dropdowns.
 
 ---
 
