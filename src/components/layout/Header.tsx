@@ -5,6 +5,8 @@ import { useTheme } from '#/contexts/ThemeContext'
 import type { Theme } from '#/contexts/ThemeContext'
 import { useLanguage } from '#/contexts/LanguageContext'
 import type { Language } from '#/contexts/LanguageContext'
+import { useActiveSection } from '#/contexts/ActiveSectionContext'
+import type { SectionId } from '#/contexts/ActiveSectionContext'
 import { Dropdown } from '#/components/ui/Dropdown'
 import type { DropdownOption } from '#/components/ui/Dropdown'
 
@@ -18,34 +20,15 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { theme, setTheme } = useTheme()
   const { language, setLanguage } = useLanguage()
-
-  const getScrollBehavior = (): ScrollBehavior => {
-    if (typeof window === 'undefined') return 'smooth'
-    const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches
-    return prefersReducedMotion ? 'auto' : 'smooth'
-  }
+  const { activeSection, scrollToSection } = useActiveSection()
 
   const handleScrollToTop = () => {
-    if (typeof window !== 'undefined') {
-      window.scrollTo({
-        top: 0,
-        behavior: getScrollBehavior(),
-      })
-    }
+    scrollToSection('hero')
     setMobileMenuOpen(false)
   }
 
   const handleScrollToSection = (sectionId: string) => {
-    if (typeof window !== 'undefined') {
-      const element = document.getElementById(sectionId)
-      if (element) {
-        element.scrollIntoView({
-          behavior: getScrollBehavior(),
-        })
-      }
-    }
+    scrollToSection(sectionId as SectionId)
     setMobileMenuOpen(false)
   }
 
@@ -96,7 +79,12 @@ export function Header() {
             type="button"
             onClick={handleScrollToTop}
             aria-label={language === 'pt' ? 'Voltar ao topo' : 'Back to top'}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border/60 bg-background/60 text-foreground transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            aria-current={activeSection === 'hero' ? 'page' : undefined}
+            className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              activeSection === 'hero'
+                ? 'border-primary/50 bg-primary/10 text-primary shadow-xs'
+                : 'border-border/60 bg-background/60 text-muted-foreground hover:bg-accent hover:text-foreground'
+            }`}
           >
             <GoHomeFill className="h-5 w-5" />
           </button>
@@ -104,21 +92,32 @@ export function Header() {
 
         {/* Center: Desktop Navigation */}
         <nav
-          className="hidden md:flex items-center gap-8"
+          className="hidden md:flex items-center gap-6"
           aria-label={
             language === 'pt' ? 'Navegação principal' : 'Main navigation'
           }
         >
-          {navLinks.map((link) => (
-            <button
-              key={link.id}
-              type="button"
-              onClick={() => handleScrollToSection(link.id)}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-md px-2 py-1"
-            >
-              {language === 'pt' ? link.labelPt : link.labelEn}
-            </button>
-          ))}
+          {navLinks.map((link) => {
+            const isActive = activeSection === link.id
+            return (
+              <button
+                key={link.id}
+                type="button"
+                onClick={() => handleScrollToSection(link.id)}
+                aria-current={isActive ? 'true' : undefined}
+                className={`relative rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                  isActive
+                    ? 'bg-accent/70 text-foreground font-semibold shadow-xs'
+                    : 'text-muted-foreground hover:bg-accent/40 hover:text-foreground'
+                }`}
+              >
+                {language === 'pt' ? link.labelPt : link.labelEn}
+                {isActive && (
+                  <span className="absolute -bottom-1 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-primary" />
+                )}
+              </button>
+            )
+          })}
         </nav>
 
         {/* Right: Controls & Mobile Hamburger */}
@@ -177,16 +176,27 @@ export function Header() {
               language === 'pt' ? 'Navegação mobile' : 'Mobile navigation'
             }
           >
-            {navLinks.map((link) => (
-              <button
-                key={link.id}
-                type="button"
-                onClick={() => handleScrollToSection(link.id)}
-                className="flex w-full items-center rounded-md px-3 py-2 text-left text-sm font-medium text-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
-              >
-                {language === 'pt' ? link.labelPt : link.labelEn}
-              </button>
-            ))}
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id
+              return (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => handleScrollToSection(link.id)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'bg-primary/10 text-primary font-semibold'
+                      : 'text-foreground hover:bg-accent hover:text-accent-foreground'
+                  }`}
+                >
+                  <span>{language === 'pt' ? link.labelPt : link.labelEn}</span>
+                  {isActive && (
+                    <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  )}
+                </button>
+              )
+            })}
           </nav>
         </div>
       )}

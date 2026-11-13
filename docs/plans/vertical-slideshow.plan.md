@@ -50,63 +50,64 @@ Este documento detalha o plano de implementação técnica da especificação ap
 
 ## 2. Passos de Execução
 
-### Passo 1: Configuração do ESLint e Utilitários de Ignore
+### Passo 1: Configuração do ESLint e Utilitários de Ignore [Concluído]
 
-- [ ] **Arquivos:** `eslint.config.js`
-- [ ] **Ação:** Incluir `.output/**` e `.content-collections/**` em `ignores`.
-- [ ] **Verificação:** Rodar `npm run lint` e garantir que não aponte erros em bundles gerados.
+- [x] **Arquivos:** `eslint.config.js`
+- [x] **Ação:** Incluir `.output/**` e `.content-collections/**` em `ignores`.
+- [x] **Verificação:** Rodar `npm run lint` e garantir que não aponte erros em bundles gerados.
 
-### Passo 2: Hooks de Observabilidade (`useActiveSection` e `useScrollReveal`)
+### Passo 2: Hooks de Observabilidade (`useActiveSection` e `useScrollReveal`) [Concluído]
 
-- [ ] **Arquivos:**
+- [x] **Arquivos:**
   - `src/hooks/useActiveSection.ts`
   - `src/hooks/useScrollReveal.ts`
-- [ ] **Lógica:**
+  - `src/contexts/ActiveSectionContext.tsx`
+- [x] **Lógica:**
   - `useActiveSection`: Registrar observador para as 4 seções, manter estado de seção ativa (`'hero' | 'about' | 'projects' | 'experience'`) e prover utilitário de scroll suave.
   - `useScrollReveal`: Registrar observador com disparador de visibilidade e suporte a `prefers-reduced-motion`.
-- [ ] **Verificação:** Checagem de tipagem com `npm run build`.
+- [x] **Verificação:** Checagem de tipagem com `npm run build`.
 
-### Passo 3: Componentes de Interação (`ScrollDownButton` e `SectionDots`)
+### Passo 3: Componentes de Interação (`ScrollDownButton` e `SectionDots`) [Concluído]
 
-- [ ] **Arquivos:**
+- [x] **Arquivos:**
   - `src/components/layout/ScrollDownButton.tsx`
   - `src/components/layout/SectionDots.tsx`
-- [ ] **Lógica:**
+- [x] **Lógica:**
   - `ScrollDownButton`: Botão acessível de avanço de slide com animação suave e ícone de seta para baixo.
   - `SectionDots`: Barra lateral de navegação com 4 bullets, tooltips informativos e destaque ativo.
-- [ ] **Verificação:** Renderização dos componentes sem erros de compilação.
+- [x] **Verificação:** Renderização dos componentes sem erros de compilação.
 
-### Passo 4: Atualização do Header com Indicador de Seção Ativa
+### Passo 4: Atualização do Header com Indicador de Seção Ativa [Concluído]
 
-- [ ] **Arquivos:** `src/components/layout/Header.tsx`
-- [ ] **Lógica:**
+- [x] **Arquivos:** `src/components/layout/Header.tsx`
+- [x] **Lógica:**
   - Conectar ao `activeSection`.
   - Aplicar classes de destaque no botão Home quando `hero` estiver ativo.
   - Aplicar classes de destaque nos links centrais e mobile quando a respectiva seção estiver ativa.
-- [ ] **Verificação:** Verificar sincronização dos itens do menu conforme a seção em tela muda.
+- [x] **Verificação:** Verificar sincronização dos itens do menu conforme a seção em tela muda.
 
-### Passo 5: Componente `RevealBlock` e Reestruturação da `Home.tsx`
+### Passo 5: Componente `RevealBlock` e Reestruturação da `Home.tsx` [Concluído]
 
-- [ ] **Arquivos:**
+- [x] **Arquivos:**
   - `src/components/ui/RevealBlock.tsx`
   - `src/pages/Home.tsx`
-- [ ] **Lógica:**
+- [x] **Lógica:**
   - Definir seções com `id="hero"`, `id="about"`, `id="projects"` e `id="experience"`.
   - Aplicar `md:snap-start md:min-h-[calc(100dvh-4rem)]` em cada seção.
   - Inserir `ScrollDownButton` em Hero, About e Projects.
   - Anexar `<Footer />` na base da seção de Experiência.
   - Inserir `<SectionDots />` no container principal.
   - Envolver elementos e cards em `RevealBlock` para a revelação progressiva.
-- [ ] **Verificação:** Testar o visual e rolagem em ambiente de desenvolvimento.
+- [x] **Verificação:** Testar o visual e rolagem em ambiente de desenvolvimento.
 
-### Passo 6: Integração no Layout Raiz (`__root.tsx`)
+### Passo 6: Integração no Layout Raiz (`__root.tsx`) [Concluído]
 
-- [ ] **Arquivos:** `src/routes/__root.tsx`
-- [ ] **Lógica:**
+- [x] **Arquivos:** `src/routes/__root.tsx`
+- [x] **Lógica:**
   - Configurar classes de snap no container (`md:snap-y md:snap-mandatory`).
   - Remover a duplicidade do `<Footer />` solto na raiz.
   - Ajustar `scroll-padding-top: 4rem` para alinhamento compensado do Header.
-- [ ] **Verificação:** Testar a navegação completa com `npm run build` e no navegador com `npm run dev`.
+- [x] **Verificação:** Testar a navegação completa com `npm run build` e no navegador com `npm run dev`.
 
 ---
 

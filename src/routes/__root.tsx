@@ -2,8 +2,8 @@ import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
 import appCss from '../styles.css?url'
 import { ThemeProvider } from '#/contexts/ThemeContext'
 import { LanguageProvider } from '#/contexts/LanguageContext'
+import { ActiveSectionProvider } from '#/contexts/ActiveSectionContext'
 import { Header } from '#/components/layout/Header'
-import { Footer } from '#/components/layout/Footer'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -38,13 +38,14 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
         <ThemeProvider>
           <LanguageProvider>
-            <div className="relative flex min-h-screen flex-col">
-              <Header />
-              <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6">
-                {children}
-              </main>
-              <Footer />
-            </div>
+            <ActiveSectionProvider>
+              <div className="relative flex min-h-screen flex-col">
+                <Header />
+                <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6">
+                  {children}
+                </main>
+              </div>
+            </ActiveSectionProvider>
           </LanguageProvider>
         </ThemeProvider>
         <Scripts />
