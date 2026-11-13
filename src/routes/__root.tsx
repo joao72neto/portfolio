@@ -5,6 +5,7 @@ import { ThemeProvider } from '#/contexts/ThemeContext'
 import { LanguageProvider } from '#/contexts/LanguageContext'
 import { ActiveSectionProvider } from '#/contexts/ActiveSectionContext'
 import { Header } from '#/components/layout/Header'
+import { Footer } from '#/components/layout/Footer'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -56,6 +57,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                 >
                   {children}
                 </main>
+                <Footer />
               </div>
             </ActiveSectionProvider>
           </LanguageProvider>

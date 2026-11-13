@@ -3,7 +3,6 @@ import { useLanguage } from '#/contexts/LanguageContext'
 import { ScrollDownButton } from '#/components/layout/ScrollDownButton'
 import { SectionDots } from '#/components/layout/SectionDots'
 import { RevealBlock } from '#/components/ui/RevealBlock'
-import { Footer } from '#/components/layout/Footer'
 
 const experiences = [
   {
@@ -48,11 +47,7 @@ export default function Home() {
         <div className="flex flex-1 flex-col items-center justify-center">
           <RevealBlock
             delay={100}
-            className={clsx(
-              'mx-auto max-w-3xl',
-              'px-4 py-8',
-              'text-center',
-            )}
+            className={clsx('mx-auto max-w-3xl', 'px-4 py-8', 'text-center')}
           >
             <span
               className={clsx(
@@ -237,7 +232,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Experience Section (+ Footer) */}
+      {/* Experience Section */}
       <section
         id="experience"
         className={clsx(
@@ -246,7 +241,7 @@ export default function Home() {
           'md:snap-start scroll-mt-16',
         )}
       >
-        <div className="mb-12 flex flex-1 flex-col justify-center">
+        <div className="flex flex-1 flex-col justify-center">
           <RevealBlock delay={100}>
             <div
               className={clsx(
@@ -317,7 +312,6 @@ export default function Home() {
             </div>
           </RevealBlock>
         </div>
-        <Footer />
       </section>
     </div>
   )
