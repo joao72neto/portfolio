@@ -13,6 +13,21 @@ Personal portfolio website built with React, Vite, and TypeScript.
 - TypeScript only. Avoid `any`; if it is truly unavoidable, say why.
 - Function components and hooks only.
 - Follow the existing folder structure and naming conventions before inventing new ones.
+- Use `clsx` to compose `className` values. Never build class strings with template literals or `{}` interpolation (e.g. ``className={`btn ${active ? "btn-active" : ""}`}``).
+- When a `className` gets long, split it into logical groups (layout, spacing, typography, state) as separate `clsx` arguments instead of one giant string.
+
+Example:
+
+```typescript
+<button
+  className={clsx(
+    "flex items-center gap-2 px-4 py-2",
+    "text-sm font-medium",
+    isActive && "bg-blue-600 text-white",
+    disabled && "opacity-50 cursor-not-allowed",
+  )}
+/>
+```
 
 ## Comments
 
