@@ -47,19 +47,26 @@ Follow Conventional Commits: `type(scope): description`
 
 Example: `feat(home): add base structure`
 
-## Implementation plans
+## Plans
 
-When asked to plan the implementation of a spec:
+When asked to plan anything (a feature, a refactor, a bug fix, a migration, etc.), always save the plan to `docs/plans/<name>.plan.md` instead of only replying in chat.
 
-1. Read the matching spec in `docs/specs/<feature-name>.spec.md`. If there is none, tell the user instead of planning without one.
+- If the plan is for a spec, use the same name as the spec: `docs/specs/<feature-name>.spec.md` → `docs/plans/<feature-name>.plan.md`.
+- Otherwise, use a short kebab-case name that describes the task (e.g. `refactor-auth-hooks.plan.md`).
+
+### Planning rules
+
+1. If the plan is for a spec, read the matching `docs/specs/<feature-name>.spec.md` first. If there is none, tell the user instead of planning without one.
 2. Explore the codebase to understand where the change fits (existing components, patterns, conventions).
-3. Write the plan to `docs/plans/<feature-name>.plan.md`, using the same feature name as the spec. It should include:
+3. Write the plan, including:
    - The approach and the main technical decisions, with the reasoning behind them.
    - Ordered, small steps. For each one: files to create or change, the logic involved, and how to verify it.
    - Edge cases and risks.
-   - How each acceptance criterion from the spec will be met.
+   - For spec-based plans: how each acceptance criterion from the spec will be met.
 4. Do not modify project code while planning. Stop after saving the plan and wait for the user's approval.
-5. If the spec is ambiguous or incomplete, ask the user instead of guessing.
+5. If the request or the spec is ambiguous or incomplete, ask the user instead of guessing.
+
+### Implementing
 
 When implementing, follow the approved plan step by step and mark finished steps as done.
 

@@ -1,4 +1,5 @@
 import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { clsx } from 'clsx'
 import appCss from '../styles.css?url'
 import { ThemeProvider } from '#/contexts/ThemeContext'
 import { LanguageProvider } from '#/contexts/LanguageContext'
@@ -35,13 +36,24 @@ function RootDocument({ children }: { children: React.ReactNode }) {
       <head>
         <HeadContent />
       </head>
-      <body className="min-h-screen bg-background text-foreground antialiased selection:bg-primary selection:text-primary-foreground">
+      <body
+        className={clsx(
+          'min-h-screen antialiased',
+          'bg-background text-foreground',
+          'selection:bg-primary selection:text-primary-foreground',
+        )}
+      >
         <ThemeProvider>
           <LanguageProvider>
             <ActiveSectionProvider>
               <div className="relative flex min-h-screen flex-col">
                 <Header />
-                <main className="flex-1 mx-auto w-full max-w-6xl px-4 sm:px-6">
+                <main
+                  className={clsx(
+                    'flex-1 mx-auto w-full max-w-6xl',
+                    'px-4 sm:px-6',
+                  )}
+                >
                   {children}
                 </main>
               </div>

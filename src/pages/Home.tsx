@@ -1,3 +1,4 @@
+import { clsx } from 'clsx'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { ScrollDownButton } from '#/components/layout/ScrollDownButton'
 import { SectionDots } from '#/components/layout/SectionDots'
@@ -38,20 +39,45 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="hero"
-        className="relative flex flex-col justify-between py-12 md:py-16 md:min-h-[calc(100dvh-4rem)] md:snap-start scroll-mt-16"
+        className={clsx(
+          'relative flex flex-col justify-between',
+          'py-12 md:py-16 md:min-h-[calc(100dvh-4rem)]',
+          'md:snap-start scroll-mt-16',
+        )}
       >
         <div className="flex flex-1 flex-col items-center justify-center">
           <RevealBlock
             delay={100}
-            className="mx-auto max-w-3xl px-4 py-8 text-center"
+            className={clsx(
+              'mx-auto max-w-3xl',
+              'px-4 py-8',
+              'text-center',
+            )}
           >
-            <span className="mb-4 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold tracking-wide text-primary">
+            <span
+              className={clsx(
+                'mb-4 inline-block',
+                'px-3 py-1',
+                'text-xs font-semibold tracking-wide text-primary',
+                'rounded-full bg-primary/10',
+              )}
+            >
               {isPt ? 'Portfólio em Construção' : 'Portfolio in Progress'}
             </span>
-            <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl text-foreground">
+            <h1
+              className={clsx(
+                'text-4xl sm:text-5xl md:text-6xl',
+                'font-extrabold tracking-tight text-foreground',
+              )}
+            >
               João Salvador Neto
             </h1>
-            <p className="mx-auto mt-4 max-w-2xl text-base sm:text-lg text-muted-foreground leading-relaxed">
+            <p
+              className={clsx(
+                'mx-auto mt-4 max-w-2xl',
+                'text-base sm:text-lg text-muted-foreground leading-relaxed',
+              )}
+            >
               {isPt
                 ? 'Engenheiro de Software & Desenvolvedor Full Stack apaixonado por arquitetura limpa, performance e interfaces modernas.'
                 : 'Software Engineer & Full Stack Developer passionate about clean architecture, performance, and modern user experiences.'}
@@ -66,16 +92,37 @@ export default function Home() {
       {/* About Section */}
       <section
         id="about"
-        className="relative flex flex-col justify-between py-12 md:py-16 md:min-h-[calc(100dvh-4rem)] md:snap-start scroll-mt-16"
+        className={clsx(
+          'relative flex flex-col justify-between',
+          'py-12 md:py-16 md:min-h-[calc(100dvh-4rem)]',
+          'md:snap-start scroll-mt-16',
+        )}
       >
         <div className="flex flex-1 flex-col justify-center">
           <RevealBlock delay={100}>
-            <div className="rounded-2xl border border-border/50 bg-card/50 p-8 sm:p-12 shadow-sm transition-colors">
+            <div
+              className={clsx(
+                'rounded-2xl border border-border/50 bg-card/50',
+                'p-8 sm:p-12',
+                'shadow-sm transition-colors',
+              )}
+            >
               <div className="mb-6 flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold text-sm">
+                <span
+                  className={clsx(
+                    'flex h-8 w-8 items-center justify-center',
+                    'rounded-lg bg-primary/10',
+                    'text-sm font-bold text-primary',
+                  )}
+                >
                   01
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-card-foreground">
+                <h2
+                  className={clsx(
+                    'text-2xl sm:text-3xl',
+                    'font-bold tracking-tight text-card-foreground',
+                  )}
+                >
                   {isPt ? 'Sobre Mim' : 'About Me'}
                 </h2>
               </div>
@@ -107,16 +154,37 @@ export default function Home() {
       {/* Projects Section */}
       <section
         id="projects"
-        className="relative flex flex-col justify-between py-12 md:py-16 md:min-h-[calc(100dvh-4rem)] md:snap-start scroll-mt-16"
+        className={clsx(
+          'relative flex flex-col justify-between',
+          'py-12 md:py-16 md:min-h-[calc(100dvh-4rem)]',
+          'md:snap-start scroll-mt-16',
+        )}
       >
         <div className="flex flex-1 flex-col justify-center">
           <RevealBlock delay={100}>
-            <div className="rounded-2xl border border-border/50 bg-card/50 p-8 sm:p-12 shadow-sm transition-colors">
+            <div
+              className={clsx(
+                'rounded-2xl border border-border/50 bg-card/50',
+                'p-8 sm:p-12',
+                'shadow-sm transition-colors',
+              )}
+            >
               <div className="mb-6 flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold text-sm">
+                <span
+                  className={clsx(
+                    'flex h-8 w-8 items-center justify-center',
+                    'rounded-lg bg-primary/10',
+                    'text-sm font-bold text-primary',
+                  )}
+                >
                   02
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-card-foreground">
+                <h2
+                  className={clsx(
+                    'text-2xl sm:text-3xl',
+                    'font-bold tracking-tight text-card-foreground',
+                  )}
+                >
                   {isPt ? 'Projetos' : 'Projects'}
                 </h2>
               </div>
@@ -129,8 +197,20 @@ export default function Home() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {[1, 2, 3, 4].map((item, idx) => (
                   <RevealBlock key={item} delay={150 + idx * 75}>
-                    <div className="rounded-xl border border-border/60 bg-background/50 p-6 transition-all hover:border-border hover:shadow-md">
-                      <div className="mb-4 flex h-40 w-full items-center justify-center rounded-lg bg-muted/60 text-xs font-mono text-muted-foreground">
+                    <div
+                      className={clsx(
+                        'p-6 rounded-xl',
+                        'border border-border/60 bg-background/50',
+                        'transition-all hover:border-border hover:shadow-md',
+                      )}
+                    >
+                      <div
+                        className={clsx(
+                          'mb-4 flex h-40 w-full items-center justify-center',
+                          'rounded-lg bg-muted/60',
+                          'text-xs font-mono text-muted-foreground',
+                        )}
+                      >
                         {isPt
                           ? `Preview do Projeto 0${item}`
                           : `Project 0${item} Preview`}
@@ -160,16 +240,37 @@ export default function Home() {
       {/* Experience Section (+ Footer) */}
       <section
         id="experience"
-        className="relative flex flex-col justify-between py-12 md:py-16 md:min-h-[calc(100dvh-4rem)] md:snap-start scroll-mt-16"
+        className={clsx(
+          'relative flex flex-col justify-between',
+          'py-12 md:py-16 md:min-h-[calc(100dvh-4rem)]',
+          'md:snap-start scroll-mt-16',
+        )}
       >
         <div className="mb-12 flex flex-1 flex-col justify-center">
           <RevealBlock delay={100}>
-            <div className="rounded-2xl border border-border/50 bg-card/50 p-8 sm:p-12 shadow-sm transition-colors">
+            <div
+              className={clsx(
+                'rounded-2xl border border-border/50 bg-card/50',
+                'p-8 sm:p-12',
+                'shadow-sm transition-colors',
+              )}
+            >
               <div className="mb-6 flex items-center gap-3">
-                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary font-bold text-sm">
+                <span
+                  className={clsx(
+                    'flex h-8 w-8 items-center justify-center',
+                    'rounded-lg bg-primary/10',
+                    'text-sm font-bold text-primary',
+                  )}
+                >
                   03
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-card-foreground">
+                <h2
+                  className={clsx(
+                    'text-2xl sm:text-3xl',
+                    'font-bold tracking-tight text-card-foreground',
+                  )}
+                >
                   {isPt ? 'Experiência' : 'Experience'}
                 </h2>
               </div>
@@ -182,8 +283,18 @@ export default function Home() {
               <div className="space-y-6">
                 {experiences.map((exp, index) => (
                   <RevealBlock key={index} delay={150 + index * 75}>
-                    <div className="rounded-xl border border-border/60 bg-background/50 p-6">
-                      <div className="mb-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                    <div
+                      className={clsx(
+                        'p-6 rounded-xl',
+                        'border border-border/60 bg-background/50',
+                      )}
+                    >
+                      <div
+                        className={clsx(
+                          'mb-2 flex flex-col sm:flex-row',
+                          'sm:items-center sm:justify-between gap-1',
+                        )}
+                      >
                         <h3 className="text-lg font-semibold text-foreground">
                           {isPt ? exp.rolePt : exp.roleEn}
                         </h3>

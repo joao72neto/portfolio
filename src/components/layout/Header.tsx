@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { clsx } from 'clsx'
 import { GoHomeFill } from 'react-icons/go'
 import { Globe, Menu, Moon, Monitor, Sun, X } from 'lucide-react'
 import { useTheme } from '#/contexts/ThemeContext'
@@ -71,7 +72,12 @@ export function Header() {
     )
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md transition-colors">
+    <header
+      className={clsx(
+        'sticky top-0 z-50 w-full',
+        'border-b border-border/40 bg-background/80 backdrop-blur-md transition-colors',
+      )}
+    >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
         {/* Left: Home Button */}
         <div className="flex items-center">
@@ -80,11 +86,14 @@ export function Header() {
             onClick={handleScrollToTop}
             aria-label={language === 'pt' ? 'Voltar ao topo' : 'Back to top'}
             aria-current={activeSection === 'hero' ? 'page' : undefined}
-            className={`flex h-9 w-9 items-center justify-center rounded-lg border transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+            className={clsx(
+              'flex h-9 w-9 items-center justify-center',
+              'rounded-lg border transition-all',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
               activeSection === 'hero'
                 ? 'border-primary/50 bg-primary/10 text-primary shadow-xs'
-                : 'border-border/60 bg-background/60 text-muted-foreground hover:bg-accent hover:text-foreground'
-            }`}
+                : 'border-border/60 bg-background/60 text-muted-foreground hover:bg-accent hover:text-foreground',
+            )}
           >
             <GoHomeFill className="h-5 w-5" />
           </button>
@@ -105,11 +114,14 @@ export function Header() {
                 type="button"
                 onClick={() => handleScrollToSection(link.id)}
                 aria-current={isActive ? 'true' : undefined}
-                className={`relative rounded-md px-3 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                className={clsx(
+                  'relative px-3 py-1.5',
+                  'text-sm font-medium transition-colors rounded-md',
+                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                   isActive
                     ? 'bg-accent/70 text-foreground font-semibold shadow-xs'
-                    : 'text-muted-foreground hover:bg-accent/40 hover:text-foreground'
-                }`}
+                    : 'text-muted-foreground hover:bg-accent/40 hover:text-foreground',
+                )}
               >
                 {language === 'pt' ? link.labelPt : link.labelEn}
                 {isActive && (
@@ -156,7 +168,12 @@ export function Header() {
                   : 'Open menu'
             }
             aria-expanded={mobileMenuOpen}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-border/60 bg-background/60 text-foreground md:hidden transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={clsx(
+              'flex h-9 w-9 items-center justify-center md:hidden',
+              'rounded-lg border border-border/60 bg-background/60 text-foreground',
+              'transition-colors hover:bg-accent hover:text-accent-foreground',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            )}
           >
             {mobileMenuOpen ? (
               <X className="h-5 w-5" />
@@ -169,7 +186,13 @@ export function Header() {
 
       {/* Mobile Drawer Navigation */}
       {mobileMenuOpen && (
-        <div className="border-b border-border/40 bg-background/95 px-4 py-4 backdrop-blur-md md:hidden animate-in slide-in-from-top duration-200">
+        <div
+          className={clsx(
+            'border-b border-border/40 bg-background/95 backdrop-blur-md md:hidden',
+            'px-4 py-4',
+            'animate-in slide-in-from-top duration-200',
+          )}
+        >
           <nav
             className="flex flex-col gap-2"
             aria-label={
@@ -184,11 +207,14 @@ export function Header() {
                   type="button"
                   onClick={() => handleScrollToSection(link.id)}
                   aria-current={isActive ? 'true' : undefined}
-                  className={`flex w-full items-center justify-between rounded-md px-3 py-2 text-left text-sm font-medium transition-colors ${
+                  className={clsx(
+                    'flex w-full items-center justify-between',
+                    'px-3 py-2',
+                    'text-left text-sm font-medium rounded-md transition-colors',
                     isActive
                       ? 'bg-primary/10 text-primary font-semibold'
-                      : 'text-foreground hover:bg-accent hover:text-accent-foreground'
-                  }`}
+                      : 'text-foreground hover:bg-accent hover:text-accent-foreground',
+                  )}
                 >
                   <span>{language === 'pt' ? link.labelPt : link.labelEn}</span>
                   {isActive && (

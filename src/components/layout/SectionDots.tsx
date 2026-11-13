@@ -1,3 +1,4 @@
+import { clsx } from 'clsx'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { useActiveSection } from '#/contexts/ActiveSectionContext'
 import type { SectionId } from '#/contexts/ActiveSectionContext'
@@ -24,7 +25,13 @@ export function SectionDots() {
   return (
     <nav
       aria-label={isPt ? 'Indicador de seções' : 'Section indicator'}
-      className="fixed right-6 top-1/2 -translate-y-1/2 z-40 hidden md:flex flex-col items-center gap-3 rounded-full border border-border/50 bg-background/60 p-2 backdrop-blur-md shadow-sm transition-colors"
+      className={clsx(
+        'fixed right-6 top-1/2 -translate-y-1/2 z-40',
+        'hidden md:flex flex-col items-center gap-3',
+        'p-2 rounded-full',
+        'border border-border/50 bg-background/60 backdrop-blur-md shadow-sm',
+        'transition-colors',
+      )}
     >
       {SECTIONS.map((section) => {
         const isActive = activeSection === section.id
@@ -40,20 +47,33 @@ export function SectionDots() {
             onClick={() => scrollToSection(section.id)}
             aria-label={ariaLabel}
             aria-current={isActive ? 'true' : undefined}
-            className="group relative flex items-center justify-center p-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-full"
+            className={clsx(
+              'group relative flex items-center justify-center',
+              'p-1.5 rounded-full',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+            )}
           >
             {/* Tooltip on hover */}
-            <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-md bg-popover px-2 py-1 text-xs font-medium text-popover-foreground opacity-0 shadow-md transition-opacity group-hover:opacity-100 border border-border/50">
+            <span
+              className={clsx(
+                'pointer-events-none absolute right-full mr-3',
+                'px-2 py-1',
+                'whitespace-nowrap text-xs font-medium text-popover-foreground',
+                'rounded-md border border-border/50 bg-popover shadow-md',
+                'opacity-0 transition-opacity group-hover:opacity-100',
+              )}
+            >
               {sectionLabel}
             </span>
 
             {/* Dot indicator */}
             <span
-              className={`block rounded-full transition-all duration-300 ${
+              className={clsx(
+                'block rounded-full transition-all duration-300',
                 isActive
                   ? 'h-6 w-2.5 bg-primary shadow-sm shadow-primary/30'
-                  : 'h-2.5 w-2.5 bg-muted-foreground/40 hover:bg-muted-foreground/80'
-              }`}
+                  : 'h-2.5 w-2.5 bg-muted-foreground/40 hover:bg-muted-foreground/80',
+              )}
             />
           </button>
         )
