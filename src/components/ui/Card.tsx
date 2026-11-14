@@ -1,0 +1,37 @@
+import { clsx } from 'clsx'
+
+interface CardProps {
+  children: React.ReactNode
+  className?: string
+  variant?: 'section' | 'item'
+  interactive?: boolean
+}
+
+export function Card({
+  children,
+  className,
+  variant = 'section',
+  interactive = false,
+}: CardProps) {
+  return (
+    <div
+      className={clsx(
+        variant === 'section' && [
+          'rounded-2xl border border-border/50 bg-card/80 backdrop-blur-md',
+          'p-8 sm:p-12',
+          'shadow-sm transition-colors',
+        ],
+        variant === 'item' && [
+          'p-6 rounded-xl',
+          'border border-border/60 bg-background/50',
+          interactive && 'transition-all hover:border-border hover:shadow-md',
+        ],
+        className,
+      )}
+    >
+      {children}
+    </div>
+  )
+}
+
+export default Card
