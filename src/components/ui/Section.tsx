@@ -23,8 +23,8 @@ const Section = ({
       id={id}
       className={clsx(
         'relative flex flex-col justify-between',
-        'py-12 md:py-16 md:min-h-[calc(100dvh-4rem)]',
-        'md:snap-start scroll-mt-16',
+        'py-8 sm:py-12 md:py-16 min-h-[calc(100dvh-4rem)]',
+        'snap-start scroll-mt-16',
         className,
       )}
     >

@@ -13,8 +13,8 @@ export function Footer() {
   return (
     <footer
       className={clsx(
-        'w-full py-10 md:snap-end',
-        'border-t border-border/40 bg-background/50',
+        'w-full py-10 snap-end',
+        'border-t border-border/40 bg-background/80 backdrop-blur-md',
         'transition-colors',
       )}
     >

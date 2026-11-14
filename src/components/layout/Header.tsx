@@ -188,9 +188,10 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           className={clsx(
-            'border-b border-border/40 bg-background/95 backdrop-blur-md md:hidden',
+            'absolute top-full left-0 w-full md:hidden',
+            'border-b border-border/40 bg-background/80 backdrop-blur-md shadow-lg transition-colors',
             'px-4 py-4',
-            'animate-in slide-in-from-top duration-200',
+            'animate-in slide-in-from-top-2 duration-200',
           )}
         >
           <nav
