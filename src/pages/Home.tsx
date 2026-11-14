@@ -41,34 +41,40 @@ export default function Home() {
 
       {/* Hero Section */}
       <Section id="hero" nextSection="about" centralized>
-        <span
+        <div
           className={clsx(
-            'mb-4 inline-block',
-            'px-3 py-1',
-            'text-xs font-semibold tracking-wide text-primary',
-            'rounded-full bg-primary/10',
+            'py-6 px-1 w-full sm:px-6 rounded-4xl backdrop-blur-xs',
           )}
         >
-          {isPt ? 'Portfólio em Construção' : 'Portfolio in Progress'}
-        </span>
-        <h1
-          className={clsx(
-            'text-4xl sm:text-5xl md:text-6xl',
-            'font-extrabold tracking-tight text-foreground',
-          )}
-        >
-          João Salvador Neto
-        </h1>
-        <p
-          className={clsx(
-            'mx-auto mt-4 max-w-2xl',
-            'text-base sm:text-lg text-muted-foreground leading-relaxed',
-          )}
-        >
-          {isPt
-            ? 'Engenheiro de Software & Desenvolvedor Full Stack apaixonado por arquitetura limpa, performance e interfaces modernas.'
-            : 'Software Engineer & Full Stack Developer passionate about clean architecture, performance, and modern user experiences.'}
-        </p>
+          <span
+            className={clsx(
+              'mb-4 inline-block',
+              'px-3 py-1',
+              'text-xs font-semibold tracking-wide text-primary',
+              'rounded-full bg-primary/10',
+            )}
+          >
+            {isPt ? 'Portfólio em Construção' : 'Portfolio in Progress'}
+          </span>
+          <h1
+            className={clsx(
+              'text-4xl sm:text-5xl md:text-6xl',
+              'font-extrabold tracking-tight text-foreground',
+            )}
+          >
+            João Salvador Neto
+          </h1>
+          <p
+            className={clsx(
+              'mx-auto mt-4 max-w-2xl',
+              'text-[14px] sm:text-lg text-foreground/80 leading-relaxed',
+            )}
+          >
+            {isPt
+              ? 'Engenheiro de Software & Desenvolvedor Full Stack apaixonado por arquitetura limpa, performance e interfaces modernas.'
+              : 'Software Engineer & Full Stack Developer passionate about clean architecture, performance, and modern user experiences.'}
+          </p>
+        </div>
       </Section>
 
       {/* About Section */}
