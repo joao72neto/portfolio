@@ -6,6 +6,7 @@ import { LanguageProvider } from '#/contexts/LanguageContext'
 import { ActiveSectionProvider } from '#/contexts/ActiveSectionContext'
 import { Header } from '#/components/layout/Header'
 import { Footer } from '#/components/layout/Footer'
+import { Lightfall } from '#/components/ui/Lightfall'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -47,17 +48,36 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <ThemeProvider>
           <LanguageProvider>
             <ActiveSectionProvider>
-              <div className="relative flex min-h-screen flex-col">
-                <Header />
-                <main
-                  className={clsx(
-                    'flex-1 mx-auto w-full max-w-6xl',
-                    'px-4 sm:px-6',
-                  )}
-                >
-                  {children}
-                </main>
-                <Footer />
+              <div className="relative min-h-screen">
+                <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+                  <Lightfall
+                    className="h-full w-full"
+                    colors={['#ffffff']}
+                    backgroundColor="#94a3b8"
+                    speed={0.3}
+                    streakCount={2}
+                    streakWidth={0.8}
+                    twinkle={0.3}
+                    backgroundGlow={0.1}
+                    headGlow={0.6}
+                    bloom={0.35}
+                    mouseInteraction
+                    holdToWarp
+                    intro
+                  />
+                </div>
+                <div className="relative z-10 flex min-h-screen flex-col">
+                  <Header />
+                  <main
+                    className={clsx(
+                      'flex-1 mx-auto w-full max-w-6xl',
+                      'px-4 sm:px-6',
+                    )}
+                  >
+                    {children}
+                  </main>
+                  <Footer />
+                </div>
               </div>
             </ActiveSectionProvider>
           </LanguageProvider>
