@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useRef, useState } from 'react'
+import { createContext, useContext, useEffect, useState, useRef } from 'react'
 import type { ReactNode } from 'react'
 
 export type SectionId = 'hero' | 'about' | 'projects' | 'experience'
@@ -23,122 +23,66 @@ const ActiveSectionContext = createContext<
 export function ActiveSectionProvider({ children }: { children: ReactNode }) {
   const [activeSection, setActiveSection] = useState<SectionId>('hero')
 
-  const isProgrammaticScrollRef = useRef(false)
-  const unlockTimeoutRef = useRef<number | null>(null)
-  const cleanupScrollListenersRef = useRef<(() => void) | null>(null)
-  const entriesMapRef = useRef<Map<SectionId, IntersectionObserverEntry>>(
-    new Map(),
-  )
+  const isAutoScrolling = useRef(false)
+  const unlockTimer = useRef<number | undefined>(undefined)
 
-  const clearScrollLock = () => {
-    isProgrammaticScrollRef.current = false
-    if (unlockTimeoutRef.current !== null) {
-      window.clearTimeout(unlockTimeoutRef.current)
-      unlockTimeoutRef.current = null
-    }
-    if (cleanupScrollListenersRef.current) {
-      cleanupScrollListenersRef.current()
-      cleanupScrollListenersRef.current = null
-    }
+  const unlockSoon = (delay = 150) => {
+    window.clearTimeout(unlockTimer.current)
+    unlockTimer.current = window.setTimeout(() => {
+      isAutoScrolling.current = false
+    }, delay)
   }
 
   const scrollToSection = (sectionId: SectionId) => {
     if (typeof window === 'undefined') return
-
-    clearScrollLock()
 
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)',
     ).matches
     const behavior: ScrollBehavior = prefersReducedMotion ? 'auto' : 'smooth'
 
+    const element =
+      sectionId === 'hero' ? null : document.getElementById(sectionId)
+    if (sectionId !== 'hero' && !element) return
+
+    isAutoScrolling.current = true
     setActiveSection(sectionId)
+    unlockSoon(200)
 
-    if (prefersReducedMotion) {
-      if (sectionId === 'hero') {
-        window.scrollTo({ top: 0, behavior })
-      } else {
-        const element = document.getElementById(sectionId)
-        if (element) {
-          element.scrollIntoView({ behavior })
-        }
-      }
-      return
-    }
-
-    isProgrammaticScrollRef.current = true
-
-    const handleScrollEnd = () => {
-      clearScrollLock()
-    }
-
-    const handleUserInteraction = () => {
-      clearScrollLock()
-    }
-
-    window.addEventListener('scrollend', handleScrollEnd, { once: true })
-    window.addEventListener('wheel', handleUserInteraction, {
-      once: true,
-      passive: true,
-    })
-    window.addEventListener('touchstart', handleUserInteraction, {
-      once: true,
-      passive: true,
-    })
-
-    cleanupScrollListenersRef.current = () => {
-      window.removeEventListener('scrollend', handleScrollEnd)
-      window.removeEventListener('wheel', handleUserInteraction)
-      window.removeEventListener('touchstart', handleUserInteraction)
-    }
-
-    unlockTimeoutRef.current = window.setTimeout(() => {
-      clearScrollLock()
-    }, 1000)
-
-    if (sectionId === 'hero') {
-      window.scrollTo({ top: 0, behavior })
-    } else {
-      const element = document.getElementById(sectionId)
-      if (element) {
-        element.scrollIntoView({ behavior })
-      } else {
-        clearScrollLock()
-      }
-    }
+    if (element) element.scrollIntoView({ behavior })
+    else window.scrollTo({ top: 0, behavior })
   }
+
+  useEffect(() => {
+    const onScroll = () => {
+      if (isAutoScrolling.current) unlockSoon()
+    }
+
+    const onUserInput = () => {
+      window.clearTimeout(unlockTimer.current)
+      isAutoScrolling.current = false
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('wheel', onUserInput, { passive: true })
+    window.addEventListener('touchstart', onUserInput, { passive: true })
+    window.addEventListener('keydown', onUserInput)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('wheel', onUserInput)
+      window.removeEventListener('touchstart', onUserInput)
+      window.removeEventListener('keydown', onUserInput)
+      window.clearTimeout(unlockTimer.current)
+    }
+  }, [])
 
   useEffect(() => {
     if (typeof window === 'undefined') return
 
     const handleIntersect: IntersectionObserverCallback = (entries) => {
-      entries.forEach((entry) => {
-        const id = entry.target.id as SectionId
-        if (SECTION_IDS.includes(id)) {
-          entriesMapRef.current.set(id, entry)
-        }
-      })
+      if (isAutoScrolling.current) return
 
-      if (isProgrammaticScrollRef.current) {
-        return
-      }
-
-      if (window.scrollY < 50) {
-        setActiveSection('hero')
-        return
-      }
-
-      const scrollBottom = window.innerHeight + window.scrollY
-      const documentHeight = document.documentElement.scrollHeight
-      if (scrollBottom >= documentHeight - 50) {
-        setActiveSection('experience')
-        return
-      }
-
-      const visibleEntries = Array.from(entriesMapRef.current.values()).filter(
-        (entry) => entry.isIntersecting,
-      )
-
+      const visibleEntries = entries.filter((entry) => entry.isIntersecting)
       if (visibleEntries.length > 0) {
         visibleEntries.sort((a, b) => b.intersectionRatio - a.intersectionRatio)
         const id = visibleEntries[0].target.id as SectionId
@@ -149,7 +93,7 @@ export function ActiveSectionProvider({ children }: { children: ReactNode }) {
     }
 
     const observer = new IntersectionObserver(handleIntersect, {
-      threshold: [0.1, 0.25, 0.4, 0.6, 0.75, 0.9],
+      threshold: [0.2, 0.4, 0.7],
       rootMargin: '-10% 0px -20% 0px',
     })
 
@@ -158,10 +102,7 @@ export function ActiveSectionProvider({ children }: { children: ReactNode }) {
       if (el) observer.observe(el)
     })
 
-    return () => {
-      observer.disconnect()
-      clearScrollLock()
-    }
+    return () => observer.disconnect()
   }, [])
 
   return (
