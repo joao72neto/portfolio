@@ -1,5 +1,7 @@
 @import 'tailwindcss';
-@import './components/ui/Lightfall.css';
+
+@import './components/ui/Background/LightTunnel/LightTunnel.css';
+@import './components/ui/Background/Particles/Particles.css';
 
 @plugin "tailwindcss-animate";
 

@@ -6,7 +6,8 @@ import { LanguageProvider } from '#/contexts/LanguageContext'
 import { ActiveSectionProvider } from '#/contexts/ActiveSectionContext'
 import { Header } from '#/components/layout/Header'
 import { Footer } from '#/components/layout/Footer'
-import { Lightfall } from '#/components/ui/Lightfall'
+
+import Background from '#/components/ui/Background/Background'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -32,30 +33,9 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
 })
 
-function LightfallBackground() {
+const AnimatedBackground = () => {
   const { resolvedTheme } = useTheme()
-  const isDark = resolvedTheme === 'dark'
-
-  return (
-    <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-      <Lightfall
-        className="h-full w-full"
-        lightMode={!isDark}
-        colors={isDark ? ['#ffffff'] : ['#424242', '#3E4142']}
-        backgroundColor={isDark ? '#94a3b8' : '#cbd5e1'}
-        speed={0.3}
-        streakCount={2}
-        streakWidth={0.8}
-        twinkle={0.3}
-        backgroundGlow={isDark ? 0.1 : 0}
-        headGlow={0.6}
-        bloom={isDark ? 0.35 : 0.25}
-        mouseInteraction
-        holdToWarp
-        intro
-      />
-    </div>
-  )
+  return <Background theme={resolvedTheme} />
 }
 
 function RootDocument({ children }: { children: React.ReactNode }) {
@@ -75,7 +55,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           <LanguageProvider>
             <ActiveSectionProvider>
               <div className="relative min-h-screen">
-                <LightfallBackground />
+                <AnimatedBackground />
                 <div className="relative z-10 flex min-h-screen flex-col">
                   <Header />
                   <main

@@ -11,6 +11,7 @@ O componente `Lightfall` simula feixes de luz caindo por um túnel curvo com ren
 A biblioteca React Bits fornece o componente no registro oficial com variante TypeScript (`Lightfall-TS-CSS.json`). Como o projeto é padronizado em TypeScript (`AGENTS.md`), utilizaremos essa variante tipada nativamente (sem dependências externas adicionais além de React).
 
 ### Integração no Layout Raiz (`src/routes/__root.tsx`)
+
 - O componente será inserido dentro de `RootDocument` envolvido por um container posicionado em segundo plano:
   ```tsx
   <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
@@ -43,7 +44,8 @@ A biblioteca React Bits fornece o componente no registro oficial com variante Ty
 
 > [!NOTE]
 > **2. Cor de Fundo (`backgroundColor`) e Temas (Dark / Light):**
-> O snippet solicita `backgroundColor="#94a3b8"` (tom cinza-ardósia médio). O portfólio possui suporte a tema escuro (Dark) e claro (Light). 
+> O snippet solicita `backgroundColor="#94a3b8"` (tom cinza-ardósia médio). O portfólio possui suporte a tema escuro (Dark) e claro (Light).
+>
 > - **Opção A (Padrão solicitado):** Usar fixamente `backgroundColor="#94a3b8"`.
 > - **Opção B (Adaptável ao Tema):** Conectar ao `useTheme()` e utilizar uma cor mais escura no modo Dark (ex.: `#090d16` ou `#0f172a`) e `#94a3b8` (ou `#cbd5e1`) no modo Light, mantendo harmonia com a paleta de cores existente.
 
@@ -52,6 +54,7 @@ A biblioteca React Bits fornece o componente no registro oficial com variante Ty
 ## 3. Passos de Execução
 
 ### Passo 1: Criação dos Arquivos do Componente `Lightfall`
+
 - **Arquivos:**
   - `src/components/ui/Lightfall.css`
   - `src/components/ui/Lightfall.tsx`
@@ -62,6 +65,7 @@ A biblioteca React Bits fornece o componente no registro oficial com variante Ty
 - **Verificação:** Executar `npm run build` para garantir ausência de erros de sintaxe ou tipagem no shader e no componente.
 
 ### Passo 2: Integração no Layout Raiz (`src/routes/__root.tsx`)
+
 - **Arquivo:** `src/routes/__root.tsx`
 - **Ações:**
   - Importar `Lightfall` de `#/components/ui/Lightfall`.
@@ -82,6 +86,7 @@ A biblioteca React Bits fornece o componente no registro oficial com variante Ty
 - **Verificação:** Verificar renderização e comportamento do layout raiz.
 
 ### Passo 3: Verificação de Build e Linter
+
 - **Comandos:**
   - `npm run lint` — garantir conformidade total com as regras de ESLint.
   - `npm run build` — garantir que o bundle client e SSR (Nitro) compilem perfeitamente sem falhas.
@@ -90,12 +95,12 @@ A biblioteca React Bits fornece o componente no registro oficial com variante Ty
 
 ## 4. Casos de Borda e Mitigações
 
-| Cenário | Comportamento Esperado | Mitigação |
-|---|---|---|
-| **Dispositivo sem suporte a WebGL2** | O canvas falha silenciosamente sem quebrar a renderização da página. | O componente já possui verificação interna: `if (!gl) return undefined;`. A página continuará exibindo a cor de fallback padrão do `body`. |
-| **Preferência de movimento reduzido (`prefers-reduced-motion`)** | Evitar efeitos visuais agressivos. | O shader e componente já verificam `window.matchMedia('(prefers-reduced-motion: reduce)')` e desativam a animação de introdução e o warp. |
-| **Cliques em botões e navegação** | Não devem ser interceptados pelo canvas. | Container configurado com `pointer-events-none`. Os eventos na `window` continuam registrando o movimento e cliques livres para o efeito estético. |
-| **Troca de contexto WebGL (`webglcontextlost`)** | Recuperar automaticamente o estado do canvas. | O componente já escuta `webglcontextlost` e `webglcontextrestored`, reiniciando a geração do shader sem travar a interface. |
+| Cenário                                                          | Comportamento Esperado                                               | Mitigação                                                                                                                                          |
+| ---------------------------------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Dispositivo sem suporte a WebGL2**                             | O canvas falha silenciosamente sem quebrar a renderização da página. | O componente já possui verificação interna: `if (!gl) return undefined;`. A página continuará exibindo a cor de fallback padrão do `body`.         |
+| **Preferência de movimento reduzido (`prefers-reduced-motion`)** | Evitar efeitos visuais agressivos.                                   | O shader e componente já verificam `window.matchMedia('(prefers-reduced-motion: reduce)')` e desativam a animação de introdução e o warp.          |
+| **Cliques em botões e navegação**                                | Não devem ser interceptados pelo canvas.                             | Container configurado com `pointer-events-none`. Os eventos na `window` continuam registrando o movimento e cliques livres para o efeito estético. |
+| **Troca de contexto WebGL (`webglcontextlost`)**                 | Recuperar automaticamente o estado do canvas.                        | O componente já escuta `webglcontextlost` e `webglcontextrestored`, reiniciando a geração do shader sem travar a interface.                        |
 
 ---
 
