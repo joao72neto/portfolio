@@ -30,7 +30,7 @@ const experiences = [
 ]
 
 export default function Home() {
-  const { language } = useLanguage()
+  const { language, t } = useLanguage()
 
   const isPt = language === 'pt'
 
@@ -57,7 +57,7 @@ export default function Home() {
             'font-extrabold tracking-tight text-foreground',
           )}
         >
-          João Salvador Neto
+          {t('hero.title')}
         </h1>
         <p
           className={clsx(
@@ -65,9 +65,7 @@ export default function Home() {
             'text-[14px] sm:text-lg text-foreground/80 leading-relaxed',
           )}
         >
-          {isPt
-            ? 'Engenheiro de Software & Desenvolvedor Full Stack apaixonado por arquitetura limpa, performance e interfaces modernas.'
-            : 'Software Engineer & Full Stack Developer passionate about clean architecture, performance, and modern user experiences.'}
+          {t('hero.subtitle')}
         </p>
       </Section>
 

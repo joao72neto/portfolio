@@ -24,7 +24,7 @@ const Section = ({
       className={clsx(
         'relative flex flex-col justify-between',
         'py-8 sm:py-12 md:py-16 min-h-[calc(100dvh-4rem)]',
-        'snap-start scroll-mt-16',
+        'snap-start',
         className,
       )}
     >
