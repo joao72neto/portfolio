@@ -1,30 +1,28 @@
 import { clsx } from 'clsx'
 import { useLanguage } from '#/contexts/LanguageContext'
+import type { TranslationKey } from '#/contexts/LanguageContext'
 import { useActiveSection } from '#/contexts/ActiveSectionContext'
 import type { SectionId } from '#/contexts/ActiveSectionContext'
 
 interface SectionInfo {
   id: SectionId
-  labelPt: string
-  labelEn: string
+  labelKey: TranslationKey
 }
 
 const SECTIONS: SectionInfo[] = [
-  { id: 'hero', labelPt: 'Início', labelEn: 'Home' },
-  { id: 'about', labelPt: 'Sobre', labelEn: 'About' },
-  { id: 'projects', labelPt: 'Projetos', labelEn: 'Projects' },
-  { id: 'experience', labelPt: 'Experiência', labelEn: 'Experience' },
+  { id: 'hero', labelKey: 'nav.home' },
+  { id: 'about', labelKey: 'nav.about' },
+  { id: 'projects', labelKey: 'nav.projects' },
+  { id: 'experience', labelKey: 'nav.experience' },
 ]
 
 export function SectionDots() {
-  const { language } = useLanguage()
+  const { t } = useLanguage()
   const { activeSection, scrollToSection } = useActiveSection()
-
-  const isPt = language === 'pt'
 
   return (
     <nav
-      aria-label={isPt ? 'Indicador de seções' : 'Section indicator'}
+      aria-label={t('aria.sectionIndicator')}
       className={clsx(
         'fixed right-6 top-1/2 -translate-y-1/2 z-40',
         'hidden md:flex flex-col items-center gap-3',
@@ -35,10 +33,8 @@ export function SectionDots() {
     >
       {SECTIONS.map((section) => {
         const isActive = activeSection === section.id
-        const sectionLabel = isPt ? section.labelPt : section.labelEn
-        const ariaLabel = isPt
-          ? `Ir para seção ${sectionLabel}`
-          : `Scroll to ${sectionLabel} section`
+        const sectionLabel = t(section.labelKey)
+        const ariaLabel = t('aria.scrollToSection', { section: sectionLabel })
 
         return (
           <button

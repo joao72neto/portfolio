@@ -23,7 +23,7 @@ export type TranslationKey = Paths<Dictionary>
 interface LanguageContextValue {
   language: Language
   setLanguage: (language: Language) => void
-  t: (key: TranslationKey) => string
+  t: (key: TranslationKey, params?: Record<string, string | number>) => string
 }
 
 const LanguageContext = createContext<LanguageContextValue | undefined>(
@@ -38,16 +38,25 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   }, [language])
 
   const t = useCallback(
-    (key: TranslationKey) => {
-      // 'hero.title' -> ['hero', 'title'] -> dictionary.hero.title
+    (key: TranslationKey, params?: Record<string, string | number>) => {
       const value = key
         .split('.')
         .reduce<unknown>(
-          (obj, part) => (obj as Record<string, unknown>)[part],
+          (obj, part) =>
+            obj && typeof obj === 'object'
+              ? (obj as Record<string, unknown>)[part]
+              : undefined,
           dictionaries[language],
         )
 
-      return typeof value === 'string' ? value : key
+      let text = typeof value === 'string' ? value : key
+      if (params) {
+        Object.entries(params).forEach(([paramKey, paramVal]) => {
+          text = text.replaceAll(`{{${paramKey}}}`, String(paramVal))
+        })
+      }
+
+      return text
     },
     [language],
   )

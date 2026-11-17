@@ -1,14 +1,77 @@
-export interface HeroTexts {
-  title: string
-  subtitle: string
-}
 export interface NavTexts {
+  home: string
   about: string
   projects: string
   experience: string
 }
 
+export interface ThemeTexts {
+  light: string
+  dark: string
+  system: string
+}
+
+export interface HeroTexts {
+  badge: string
+  title: string
+  subtitle: string
+}
+
+export interface AboutTexts {
+  title: string
+  paragraph1: string
+  paragraph2: string
+  paragraph3: string
+}
+
+export interface ProjectsTexts {
+  title: string
+  description: string
+  cardPreview: string
+  cardTitle: string
+  cardDescription: string
+}
+
+export interface ExperienceItemTexts {
+  role: string
+  period: string
+  description: string
+}
+
+export interface ExperienceTexts {
+  title: string
+  description: string
+  items: {
+    senior: ExperienceItemTexts
+    fullstack: ExperienceItemTexts
+    frontend: ExperienceItemTexts
+  }
+}
+
+export interface FooterTexts {
+  allRightsReserved: string
+}
+
+export interface AriaTexts {
+  backToTop: string
+  mainNav: string
+  mobileNav: string
+  selectTheme: string
+  selectLanguage: string
+  openMenu: string
+  closeMenu: string
+  scrollNext: string
+  sectionIndicator: string
+  scrollToSection: string
+}
+
 export interface Dictionary {
   nav: NavTexts
+  theme: ThemeTexts
   hero: HeroTexts
+  about: AboutTexts
+  projects: ProjectsTexts
+  experience: ExperienceTexts
+  footer: FooterTexts
+  aria: AriaTexts
 }

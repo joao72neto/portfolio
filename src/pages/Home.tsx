@@ -8,31 +8,28 @@ import SectionHeader from '#/components/ui/SectionHeader'
 import ProjectCard from '#/components/sections/ProjectCard'
 import ExperienceCard from '#/components/sections/ExperienceCard'
 
-const experiences = [
+interface ExperienceItemConfig {
+  id: 'senior' | 'fullstack' | 'frontend'
+  company: string
+}
+
+const experiences: ExperienceItemConfig[] = [
   {
-    roleEn: 'Senior Software Engineer',
-    rolePt: 'Engenheiro de Software Sênior',
+    id: 'senior',
     company: 'Tech Solutions Inc.',
-    period: '2024 - Present',
   },
   {
-    roleEn: 'Full Stack Developer',
-    rolePt: 'Desenvolvedor Full Stack',
+    id: 'fullstack',
     company: 'Digital Innovation Lab',
-    period: '2022 - 2024',
   },
   {
-    roleEn: 'Frontend Developer',
-    rolePt: 'Desenvolvedor Frontend',
+    id: 'frontend',
     company: 'Startup Studio',
-    period: '2020 - 2022',
   },
 ]
 
 export default function Home() {
-  const { language, t } = useLanguage()
-
-  const isPt = language === 'pt'
+  const { t } = useLanguage()
 
   return (
     <div className="flex flex-col">
@@ -49,7 +46,7 @@ export default function Home() {
             'rounded-full bg-primary/10',
           )}
         >
-          {isPt ? 'Portfólio em Construção' : 'Portfolio in Progress'}
+          {t('hero.badge')}
         </span>
         <h1
           className={clsx(
@@ -72,23 +69,11 @@ export default function Home() {
       {/* About Section */}
       <Section id="about" nextSection="projects">
         <Card>
-          <SectionHeader number="01" title={isPt ? 'Sobre Mim' : 'About Me'} />
+          <SectionHeader number="01" title={t('about.title')} />
           <div className="space-y-4 text-muted-foreground leading-relaxed">
-            <p>
-              {isPt
-                ? 'Olá! Sou um desenvolvedor focado em criar aplicações web escaláveis, robustas e intuitivas. Tenho sólida experiência no ecossistema JavaScript/TypeScript, construindo soluções completas de ponta a ponta.'
-                : 'Hello! I am a software engineer dedicated to building scalable, robust, and intuitive web applications. I have solid experience across the JavaScript/TypeScript ecosystem, delivering end-to-end solutions.'}
-            </p>
-            <p>
-              {isPt
-                ? 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.'
-                : 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.'}
-            </p>
-            <p>
-              {isPt
-                ? 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'
-                : 'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.'}
-            </p>
+            <p>{t('about.paragraph1')}</p>
+            <p>{t('about.paragraph2')}</p>
+            <p>{t('about.paragraph3')}</p>
           </div>
         </Card>
       </Section>
@@ -98,33 +83,19 @@ export default function Home() {
         <Card>
           <SectionHeader
             number="02"
-            title={isPt ? 'Projetos' : 'Projects'}
-            description={
-              isPt
-                ? 'Uma amostra dos projetos desenvolvidos e iniciativas em destaque.'
-                : 'A showcase of recent projects, architectures, and featured initiatives.'
-            }
+            title={t('projects.title')}
+            description={t('projects.description')}
           />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {[1, 2, 3, 4].map((item, idx) => (
               <RevealBlock key={item} delay={150 + idx * 75}>
                 <ProjectCard
-                  previewText={
-                    isPt
-                      ? `Preview do Projeto 0${item}`
-                      : `Project 0${item} Preview`
-                  }
-                  title={
-                    isPt
-                      ? `Projeto em Destaque ${item}`
-                      : `Featured Project ${item}`
-                  }
-                  description={
-                    isPt
-                      ? 'Descrição mockada do projeto contendo detalhes arquiteturais, tecnologias utilizadas e impacto gerado no negócio.'
-                      : 'Mock description of the project detailing architectural decisions, tech stack involved, and business impact.'
-                  }
+                  previewText={t('projects.cardPreview', {
+                    number: `0${item}`,
+                  })}
+                  title={t('projects.cardTitle', { number: item })}
+                  description={t('projects.cardDescription')}
                 />
               </RevealBlock>
             ))}
@@ -137,26 +108,18 @@ export default function Home() {
         <Card>
           <SectionHeader
             number="03"
-            title={isPt ? 'Experiência' : 'Experience'}
-            description={
-              isPt
-                ? 'Trajetória profissional e histórico de atuação na área de tecnologia.'
-                : 'Professional trajectory and technology leadership history.'
-            }
+            title={t('experience.title')}
+            description={t('experience.description')}
           />
 
           <div className="space-y-6">
             {experiences.map((exp, index) => (
-              <RevealBlock key={index} delay={150 + index * 75}>
+              <RevealBlock key={exp.id} delay={150 + index * 75}>
                 <ExperienceCard
-                  role={isPt ? exp.rolePt : exp.roleEn}
+                  role={t(`experience.items.${exp.id}.role`)}
                   company={exp.company}
-                  period={exp.period}
-                  description={
-                    isPt
-                      ? 'Atuação no desenvolvimento de arquiteturas web resilientes, testes automatizados, otimização de performance e liderança técnica de squads.'
-                      : 'Delivered resilient web architectures, automated tests, performance optimizations, and technical squad leadership.'
-                  }
+                  period={t(`experience.items.${exp.id}.period`)}
+                  description={t(`experience.items.${exp.id}.description`)}
                 />
               </RevealBlock>
             ))}

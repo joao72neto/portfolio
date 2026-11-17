@@ -5,22 +5,27 @@ import { Globe, Menu, Moon, Monitor, Sun, X } from 'lucide-react'
 import { useTheme } from '#/contexts/ThemeContext'
 import type { Theme } from '#/contexts/ThemeContext'
 import { useLanguage } from '#/contexts/LanguageContext'
-import type { Language } from '#/contexts/LanguageContext'
+import type { Language, TranslationKey } from '#/contexts/LanguageContext'
 import { useActiveSection } from '#/contexts/ActiveSectionContext'
 import type { SectionId } from '#/contexts/ActiveSectionContext'
 import { Dropdown } from '#/components/ui/Dropdown'
 import type { DropdownOption } from '#/components/ui/Dropdown'
 
-const navLinks = [
-  { id: 'about', labelEn: 'About', labelPt: 'Sobre' },
-  { id: 'projects', labelEn: 'Projects', labelPt: 'Projetos' },
-  { id: 'experience', labelEn: 'Experience', labelPt: 'Experiência' },
+interface NavLinkItem {
+  id: SectionId
+  labelKey: TranslationKey
+}
+
+const navLinks: NavLinkItem[] = [
+  { id: 'about', labelKey: 'nav.about' },
+  { id: 'projects', labelKey: 'nav.projects' },
+  { id: 'experience', labelKey: 'nav.experience' },
 ]
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { theme, setTheme } = useTheme()
-  const { language, setLanguage } = useLanguage()
+  const { language, setLanguage, t } = useLanguage()
   const { activeSection, scrollToSection } = useActiveSection()
 
   const handleScrollToTop = () => {
@@ -35,17 +40,17 @@ export function Header() {
 
   const themeOptions: DropdownOption<Theme>[] = [
     {
-      label: language === 'pt' ? 'Claro' : 'Light',
+      label: t('theme.light'),
       value: 'light',
       icon: <Sun className="h-3.5 w-3.5" />,
     },
     {
-      label: language === 'pt' ? 'Escuro' : 'Dark',
+      label: t('theme.dark'),
       value: 'dark',
       icon: <Moon className="h-3.5 w-3.5" />,
     },
     {
-      label: language === 'pt' ? 'Sistema' : 'System',
+      label: t('theme.system'),
       value: 'system',
       icon: <Monitor className="h-3.5 w-3.5" />,
     },
@@ -84,7 +89,7 @@ export function Header() {
           <button
             type="button"
             onClick={handleScrollToTop}
-            aria-label={language === 'pt' ? 'Voltar ao topo' : 'Back to top'}
+            aria-label={t('aria.backToTop')}
             aria-current={activeSection === 'hero' ? 'page' : undefined}
             className={clsx(
               'flex h-9 w-9 items-center justify-center',
@@ -102,9 +107,7 @@ export function Header() {
         {/* Center: Desktop Navigation */}
         <nav
           className="hidden md:flex items-center gap-6"
-          aria-label={
-            language === 'pt' ? 'Navegação principal' : 'Main navigation'
-          }
+          aria-label={t('aria.mainNav')}
         >
           {navLinks.map((link) => {
             const isActive = activeSection === link.id
@@ -123,7 +126,7 @@ export function Header() {
                     : 'text-muted-foreground hover:bg-accent/40 hover:text-foreground',
                 )}
               >
-                {language === 'pt' ? link.labelPt : link.labelEn}
+                {t(link.labelKey)}
                 {isActive && (
                   <span className="absolute -bottom-1 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-primary" />
                 )}
@@ -140,7 +143,7 @@ export function Header() {
             options={themeOptions}
             onChange={setTheme}
             triggerIcon={currentThemeIcon}
-            ariaLabel={language === 'pt' ? 'Selecionar tema' : 'Select theme'}
+            ariaLabel={t('aria.selectTheme')}
           />
 
           {/* Language Dropdown */}
@@ -149,9 +152,7 @@ export function Header() {
             options={languageOptions}
             onChange={setLanguage}
             triggerIcon={<Globe className="h-3.5 w-3.5" />}
-            ariaLabel={
-              language === 'pt' ? 'Selecionar idioma' : 'Select language'
-            }
+            ariaLabel={t('aria.selectLanguage')}
           />
 
           {/* Mobile Hamburger Button */}
@@ -159,13 +160,7 @@ export function Header() {
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={
-              mobileMenuOpen
-                ? language === 'pt'
-                  ? 'Fechar menu'
-                  : 'Close menu'
-                : language === 'pt'
-                  ? 'Abrir menu'
-                  : 'Open menu'
+              mobileMenuOpen ? t('aria.closeMenu') : t('aria.openMenu')
             }
             aria-expanded={mobileMenuOpen}
             className={clsx(
@@ -194,12 +189,7 @@ export function Header() {
             'animate-in slide-in-from-top-2 duration-200',
           )}
         >
-          <nav
-            className="flex flex-col gap-2"
-            aria-label={
-              language === 'pt' ? 'Navegação mobile' : 'Mobile navigation'
-            }
-          >
+          <nav className="flex flex-col gap-2" aria-label={t('aria.mobileNav')}>
             {navLinks.map((link) => {
               const isActive = activeSection === link.id
               return (
@@ -217,7 +207,7 @@ export function Header() {
                       : 'text-foreground hover:bg-accent hover:text-accent-foreground',
                   )}
                 >
-                  <span>{language === 'pt' ? link.labelPt : link.labelEn}</span>
+                  <span>{t(link.labelKey)}</span>
                   {isActive && (
                     <span className="h-1.5 w-1.5 rounded-full bg-primary" />
                   )}

@@ -13,13 +13,10 @@ export function ScrollDownButton({
   targetSection,
   className,
 }: ScrollDownButtonProps) {
-  const { language } = useLanguage()
+  const { t } = useLanguage()
   const { scrollToSection } = useActiveSection()
 
-  const label =
-    language === 'pt'
-      ? 'Avançar para a próxima seção'
-      : 'Scroll to next section'
+  const label = t('aria.scrollNext')
 
   return (
     <button

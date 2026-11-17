@@ -3,7 +3,7 @@ import { clsx } from 'clsx'
 import { useLanguage } from '#/contexts/LanguageContext'
 
 export function Footer() {
-  const { language } = useLanguage()
+  const { t } = useLanguage()
 
   const contactLinkClasses = clsx(
     'flex items-center gap-1.5',
@@ -26,10 +26,7 @@ export function Footer() {
       >
         {/* Copyright */}
         <p className="text-xs text-muted-foreground">
-          © 2026 João Salvador Neto.{' '}
-          {language === 'pt'
-            ? 'Todos os direitos reservados.'
-            : 'All rights reserved.'}
+          © 2026 João Salvador Neto. {t('footer.allRightsReserved')}
         </p>
 
         {/* Contact info placeholders */}
