@@ -1,9 +1,11 @@
 import { LuLinkedin, LuPhone, LuMail } from 'react-icons/lu'
 import { clsx } from 'clsx'
 import { useLanguage } from '#/contexts/LanguageContext'
+import { useIsDesktop } from '#/hooks/useIsDesktop'
 
 export function Footer() {
   const { t } = useLanguage()
+  const isDesktop = useIsDesktop()
 
   const contactLinkClasses = clsx(
     'flex items-center gap-1.5',
@@ -13,7 +15,8 @@ export function Footer() {
   return (
     <footer
       className={clsx(
-        'w-full py-10 snap-end',
+        'w-full py-10',
+        isDesktop && 'snap-end',
         'border-t border-border/40 bg-background/80 backdrop-blur-md',
         'transition-colors',
       )}
