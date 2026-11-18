@@ -77,105 +77,107 @@ export function Header() {
     )
 
   return (
-    <header
-      className={clsx(
-        'sticky top-0 z-50 w-full',
-        'border-b border-border/40 bg-background/80 backdrop-blur-md transition-colors',
-      )}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        {/* Left: Home Button */}
-        <div className="flex items-center">
-          <button
-            type="button"
-            onClick={handleScrollToTop}
-            aria-label={t('aria.backToTop')}
-            aria-current={activeSection === 'hero' ? 'page' : undefined}
-            className={clsx(
-              'flex h-9 w-9 items-center justify-center',
-              'rounded-lg border transition-all',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-              activeSection === 'hero'
-                ? 'border-primary/50 bg-primary/10 text-primary shadow-xs'
-                : 'border-border/60 bg-background/60 text-muted-foreground hover:bg-accent hover:text-foreground',
-            )}
+    <header className="sticky top-0 z-50 w-full">
+      <div
+        className={clsx(
+          'w-full border-b border-border/40 bg-background/80 backdrop-blur-md',
+          'transition-colors',
+        )}
+      >
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
+          {/* Left: Home Button */}
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={handleScrollToTop}
+              aria-label={t('aria.backToTop')}
+              aria-current={activeSection === 'hero' ? 'page' : undefined}
+              className={clsx(
+                'flex h-9 w-9 items-center justify-center',
+                'rounded-lg border transition-all',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                activeSection === 'hero'
+                  ? 'border-primary/50 bg-primary/10 text-primary shadow-xs'
+                  : 'border-border/60 bg-background/60 text-muted-foreground hover:bg-accent hover:text-foreground',
+              )}
+            >
+              <GoHomeFill className="h-5 w-5" />
+            </button>
+          </div>
+
+          {/* Center: Desktop Navigation */}
+          <nav
+            className="hidden md:flex items-center gap-6"
+            aria-label={t('aria.mainNav')}
           >
-            <GoHomeFill className="h-5 w-5" />
-          </button>
-        </div>
+            {navLinks.map((link) => {
+              const isActive = activeSection === link.id
+              return (
+                <button
+                  key={link.id}
+                  type="button"
+                  onClick={() => handleScrollToSection(link.id)}
+                  aria-current={isActive ? 'true' : undefined}
+                  className={clsx(
+                    'relative px-3 py-1.5',
+                    'text-sm font-medium transition-colors rounded-md',
+                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+                    isActive
+                      ? 'bg-accent/70 text-foreground font-semibold shadow-xs'
+                      : 'text-muted-foreground hover:bg-accent/40 hover:text-foreground',
+                  )}
+                >
+                  {t(link.labelKey)}
+                  {isActive && (
+                    <span className="absolute -bottom-1 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-primary" />
+                  )}
+                </button>
+              )
+            })}
+          </nav>
 
-        {/* Center: Desktop Navigation */}
-        <nav
-          className="hidden md:flex items-center gap-6"
-          aria-label={t('aria.mainNav')}
-        >
-          {navLinks.map((link) => {
-            const isActive = activeSection === link.id
-            return (
-              <button
-                key={link.id}
-                type="button"
-                onClick={() => handleScrollToSection(link.id)}
-                aria-current={isActive ? 'true' : undefined}
-                className={clsx(
-                  'relative px-3 py-1.5',
-                  'text-sm font-medium transition-colors rounded-md',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  isActive
-                    ? 'bg-accent/70 text-foreground font-semibold shadow-xs'
-                    : 'text-muted-foreground hover:bg-accent/40 hover:text-foreground',
-                )}
-              >
-                {t(link.labelKey)}
-                {isActive && (
-                  <span className="absolute -bottom-1 left-1/2 h-0.5 w-4 -translate-x-1/2 rounded-full bg-primary" />
-                )}
-              </button>
-            )
-          })}
-        </nav>
+          {/* Right: Controls & Mobile Hamburger */}
+          <div className="flex items-center gap-2">
+            {/* Theme Dropdown */}
+            <Dropdown
+              value={theme}
+              options={themeOptions}
+              onChange={setTheme}
+              triggerIcon={currentThemeIcon}
+              ariaLabel={t('aria.selectTheme')}
+            />
 
-        {/* Right: Controls & Mobile Hamburger */}
-        <div className="flex items-center gap-2">
-          {/* Theme Dropdown */}
-          <Dropdown
-            value={theme}
-            options={themeOptions}
-            onChange={setTheme}
-            triggerIcon={currentThemeIcon}
-            ariaLabel={t('aria.selectTheme')}
-          />
+            {/* Language Dropdown */}
+            <Dropdown
+              value={language}
+              options={languageOptions}
+              onChange={setLanguage}
+              triggerIcon={<Globe className="h-3.5 w-3.5" />}
+              ariaLabel={t('aria.selectLanguage')}
+            />
 
-          {/* Language Dropdown */}
-          <Dropdown
-            value={language}
-            options={languageOptions}
-            onChange={setLanguage}
-            triggerIcon={<Globe className="h-3.5 w-3.5" />}
-            ariaLabel={t('aria.selectLanguage')}
-          />
-
-          {/* Mobile Hamburger Button */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={
-              mobileMenuOpen ? t('aria.closeMenu') : t('aria.openMenu')
-            }
-            aria-expanded={mobileMenuOpen}
-            className={clsx(
-              'flex h-9 w-9 items-center justify-center md:hidden',
-              'rounded-lg border border-border/60 bg-background/60 text-foreground',
-              'transition-colors hover:bg-accent hover:text-accent-foreground',
-              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-            )}
-          >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
-          </button>
+            {/* Mobile Hamburger Button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-label={
+                mobileMenuOpen ? t('aria.closeMenu') : t('aria.openMenu')
+              }
+              aria-expanded={mobileMenuOpen}
+              className={clsx(
+                'flex h-9 w-9 items-center justify-center md:hidden',
+                'rounded-lg border border-border/60 bg-background/60 text-foreground',
+                'transition-colors hover:bg-accent hover:text-accent-foreground',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              )}
+            >
+              {mobileMenuOpen ? (
+                <X className="h-5 w-5" />
+              ) : (
+                <Menu className="h-5 w-5" />
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -184,8 +186,8 @@ export function Header() {
         <div
           className={clsx(
             'absolute top-full left-0 w-full md:hidden',
-            'border-b border-border/40 bg-background/80 backdrop-blur-md shadow-lg transition-colors',
-            'px-4 py-4',
+            'border-b border-border/40 bg-background/80 backdrop-blur-md',
+            'px-4 py-4 shadow-lg transition-colors',
             'animate-in slide-in-from-top-2 duration-200',
           )}
         >
