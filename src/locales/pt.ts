@@ -13,10 +13,10 @@ export const pt: Dictionary = {
     system: 'Sistema',
   },
   hero: {
-    badge: 'Portfólio em Construção',
+    badge: 'Desenvolvedor Full Stack',
     title: 'João Salvador Neto',
     subtitle:
-      'Engenheiro de Software & Desenvolvedor Full Stack apaixonado por arquitetura limpa, performance e interfaces modernas.',
+      'React, TypeScript e Java Spring Boot. Especifico antes de implementar e valido no uso real.',
   },
   about: {
     title: 'Sobre Mim',

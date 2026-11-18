@@ -13,10 +13,10 @@ export const en: Dictionary = {
     system: 'System',
   },
   hero: {
-    badge: 'Portfolio in Progress',
+    badge: 'Full Stack Developer',
     title: 'João Salvador Neto',
     subtitle:
-      'Software Engineer & Full Stack Developer passionate about clean architecture, performance, and modern user experiences.',
+      'React, TypeScript and Java Spring Boot. I spec before I build and validate in real use.',
   },
   about: {
     title: 'About Me',
