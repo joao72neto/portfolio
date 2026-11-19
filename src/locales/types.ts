@@ -17,11 +17,37 @@ export interface HeroTexts {
   subtitle: string
 }
 
+export interface EducationItemTexts {
+  institution: string
+  degree: string
+  period: string
+  status: string
+}
+
+export interface CertificateItemTexts {
+  title: string
+  issuer: string
+  date: string
+  score: string
+  level: string
+}
+
 export interface AboutTexts {
   title: string
+  description: string
   paragraph1: string
   paragraph2: string
   paragraph3: string
+  skillsTitle: string
+  educationTitle: string
+  certificatesTitle: string
+  education: {
+    fatec: EducationItemTexts
+    senai: EducationItemTexts
+  }
+  certificates: {
+    toeic: CertificateItemTexts
+  }
 }
 
 export interface ProjectsTexts {

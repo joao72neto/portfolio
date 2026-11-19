@@ -1,165 +1,138 @@
+import { clsx } from 'clsx'
 import Card from '#/components/ui/Card'
 import SectionHeader from '#/components/ui/SectionHeader'
+import SectionSubtitle from '#/components/ui/SectionSubtitle'
+import TechBadge from '#/components/ui/TechBadge'
+import EducationCard from '#/components/sections/EducationCard'
+import CertificateCard from '#/components/sections/CertificateCard'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { FaReact } from 'react-icons/fa'
 import { RiTailwindCssFill } from 'react-icons/ri'
-import { BiLogoTypescript } from 'react-icons/bi'
-import clsx from 'clsx'
+import { BiLogoTypescript, BiLogoJava, BiLogoSpringBoot } from 'react-icons/bi'
+import { LuUser } from 'react-icons/lu'
 
-const About = () => {
+interface TechItem {
+  name: string
+  icon: React.ReactNode
+}
+
+const techStack: TechItem[] = [
+  { name: 'React', icon: <FaReact className="text-[#61DAFB]" /> },
+  { name: 'TypeScript', icon: <BiLogoTypescript className="text-[#3178C6]" /> },
+  {
+    name: 'Tailwind CSS',
+    icon: <RiTailwindCssFill className="text-[#06B6D4]" />,
+  },
+  { name: 'Java', icon: <BiLogoJava className="text-[#EA2D2E]" /> },
+  { name: 'Spring Boot', icon: <BiLogoSpringBoot className="text-[#6DB33F]" /> },
+]
+
+export default function About() {
   const { t } = useLanguage()
 
   return (
     <Card>
-      <SectionHeader number="01" title={t('about.title')} />
+      <SectionHeader
+        number="01"
+        title={t('about.title')}
+        description={t('about.description')}
+      />
 
-      <div className="flex items-start gap-6">
-        <div className="flex flex-col flex-2 gap-12 border-r border-r-border pr-6">
-          <div className="flex gap-4 items-start">
-            <div className="rounded-full bg-gray-600 p-25"></div>
-            <div className="flex flex-col gap-3 text-justify">
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Nemo
-                vel obcaecati sint temporibus non modi recusandae placeat error,
-                esse delectus! Quas voluptatibus iste repellendus magni
-                architecto, optio at aliquam nihil.
-              </p>
+      <div
+        className={clsx(
+          'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10',
+          'items-start',
+        )}
+      >
+        {/* Left column: Bio, Tech Stack, and Certificates */}
+        <div
+          className={clsx(
+            'lg:col-span-7 flex flex-col gap-8',
+            'border-b border-border/40 pb-8 lg:border-b-0 lg:border-r lg:pr-8 lg:pb-0',
+          )}
+        >
+          {/* Avatar and bio paragraphs */}
+          <div
+            className={clsx(
+              'flex flex-col sm:flex-row items-center sm:items-start gap-6',
+            )}
+          >
+            <div
+              className={clsx(
+                'relative flex h-28 w-28 sm:h-36 sm:w-36 md:h-40 md:w-40 shrink-0 items-center justify-center',
+                'overflow-hidden rounded-2xl border-2 border-border/80 bg-gradient-to-br from-secondary/80 to-secondary/30',
+                'shadow-sm',
+              )}
+              aria-hidden="true"
+            >
+              <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-primary/5" />
+              <LuUser className="h-12 w-12 sm:h-16 sm:w-16 text-muted-foreground/50 transition-transform duration-300 group-hover:scale-105" />
+            </div>
 
-              <p>
-                Lorem ipsum dolor sit amet consectetur, adipisicing elit. Saepe,
-                dignissimos. Ea, nesciunt repudiandae ab, reprehenderit
-                cupiditate maiores cumque ipsum repellendus minima mollitia
-                beatae earum explicabo. Ipsum quas non error eos?
-              </p>
-
-              <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Vel
-                rerum, et consectetur quod accusantium expedita. Ipsam, ipsa
-                libero? Repudiandae nostrum exercitationem tenetur obcaecati
-                illo aut minus blanditiis sequi ipsam aliquid.
-              </p>
+            <div className="flex flex-col gap-3 text-sm sm:text-base text-muted-foreground leading-relaxed text-left">
+              <p>{t('about.paragraph1')}</p>
+              <p>{t('about.paragraph2')}</p>
+              <p>{t('about.paragraph3')}</p>
             </div>
           </div>
 
-          <div className="flex gap-2 items-center">
-            <Label icon={<FaReact />}>React</Label>
-            <Label icon={<RiTailwindCssFill />}>Tailwind</Label>
-            <Label icon={<BiLogoTypescript />}>TypeScript</Label>
+          {/* Tech stack */}
+          <div className="flex flex-col gap-3">
+            <SectionSubtitle size="sm">
+              {t('about.skillsTitle')}
+            </SectionSubtitle>
+            <div
+              className="flex flex-wrap gap-2.5 items-center"
+              role="list"
+              aria-label={t('about.skillsTitle')}
+            >
+              {techStack.map((tech) => (
+                <TechBadge key={tech.name} icon={tech.icon}>
+                  {tech.name}
+                </TechBadge>
+              ))}
+            </div>
           </div>
 
-          <div className="flex flex-col gap-2">
-            <SectionSubtitle size="md">Certificados</SectionSubtitle>
-
-            <div>
-              <p>TOEIC</p>
-              <p>920/990 | 2026 | CERF B2</p>
+          {/* Certificates */}
+          <div className="flex flex-col gap-3">
+            <SectionSubtitle size="sm">
+              {t('about.certificatesTitle')}
+            </SectionSubtitle>
+            <div className="flex flex-col gap-3">
+              <CertificateCard
+                title={t('about.certificates.toeic.title')}
+                issuer={t('about.certificates.toeic.issuer')}
+                date={t('about.certificates.toeic.date')}
+                score={t('about.certificates.toeic.score')}
+                level={t('about.certificates.toeic.level')}
+              />
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 flex-1">
-          <SectionSubtitle>Education</SectionSubtitle>
+        {/* Right column: Education */}
+        <div className="lg:col-span-5 flex flex-col gap-4">
+          <SectionSubtitle size="sm">
+            {t('about.educationTitle')}
+          </SectionSubtitle>
 
-          <EducationCard>
-            <EducationCardTitle>Fatec Mogi das Cruzes</EducationCardTitle>
-            <p>System Analisys and development</p>
-            <p>02/2022 - 07/2026</p>
-          </EducationCard>
-
-          <EducationCard>
-            <EducationCardTitle>SENAI</EducationCardTitle>
-            <p>System Analisys and development</p>
-            <p>2021 - 2022</p>
-          </EducationCard>
+          <div className="flex flex-col gap-4">
+            <EducationCard
+              institution={t('about.education.fatec.institution')}
+              degree={t('about.education.fatec.degree')}
+              period={t('about.education.fatec.period')}
+              status={t('about.education.fatec.status')}
+            />
+            <EducationCard
+              institution={t('about.education.senai.institution')}
+              degree={t('about.education.senai.degree')}
+              period={t('about.education.senai.period')}
+              status={t('about.education.senai.status')}
+            />
+          </div>
         </div>
       </div>
     </Card>
-  )
-}
-
-export default About
-
-const EducationCard = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode
-  className?: string
-}) => {
-  return (
-    <div
-      className={clsx(
-        'rounded-2xl p-4 bg-secondary border ',
-        'hover:border-cyan-200/20 transition-colors cursor-pointer hover:scale-102',
-        className,
-      )}
-    >
-      {children}
-    </div>
-  )
-}
-
-const EducationCardTitle = ({
-  children,
-  className,
-}: {
-  children: React.ReactNode
-  className?: string
-}) => {
-  return (
-    <h3
-      className={clsx(
-        'font-bold text-xl pb-2 border-b border-border',
-        className,
-      )}
-    >
-      {children}
-    </h3>
-  )
-}
-
-const SectionSubtitle = ({
-  children,
-  size = 'lg',
-  className,
-}: {
-  children: React.ReactNode
-  size?: 'sm' | 'md' | 'lg'
-  className?: string
-}) => {
-  const sizes = {
-    sm: 'text-lg',
-    md: 'text-xl',
-    lg: 'text-2xl',
-  }
-
-  return (
-    <h2 className={clsx('font-bold', sizes[size], className)}>{children}</h2>
-  )
-}
-
-const Label = ({
-  children,
-  icon,
-  className,
-}: {
-  children: React.ReactNode
-  icon?: React.ReactElement
-  className?: string
-}) => {
-  return (
-    <span
-      className={clsx(
-        'inline-block py-2 px-3 rounded-xl bg-secondary/90 border-transparent border ',
-        'hover:border-cyan-200/20 transition-colors cursor-pointer hover:scale-102',
-        'min-w-22',
-        className,
-      )}
-    >
-      <div className="flex items-center gap-2 justify-center">
-        {icon}
-        {children}
-      </div>
-    </span>
   )
 }

@@ -1,0 +1,74 @@
+import { clsx } from 'clsx'
+import { Card } from '#/components/ui/Card'
+import { LuGraduationCap } from 'react-icons/lu'
+
+export interface EducationCardProps {
+  institution: string
+  degree: string
+  period: string
+  status?: string
+  className?: string
+}
+
+export function EducationCard({
+  institution,
+  degree,
+  period,
+  status,
+  className,
+}: EducationCardProps) {
+  return (
+    <Card
+      variant="item"
+      className={clsx(
+        'transition-all duration-200',
+        'hover:border-border hover:shadow-md hover:-translate-y-0.5',
+        className,
+      )}
+    >
+      <div className="flex items-start gap-3.5">
+        <div
+          className={clsx(
+            'flex h-10 w-10 shrink-0 items-center justify-center',
+            'rounded-xl bg-primary/10 text-primary',
+          )}
+        >
+          <LuGraduationCap className="h-5 w-5" />
+        </div>
+
+        <div className="flex-1 min-w-0">
+          <div
+            className={clsx(
+              'mb-1 flex flex-col sm:flex-row',
+              'sm:items-center sm:justify-between gap-1',
+            )}
+          >
+            <h4 className="text-base sm:text-lg font-bold text-foreground truncate">
+              {institution}
+            </h4>
+            <span className="text-xs font-mono text-muted-foreground whitespace-nowrap">
+              {period}
+            </span>
+          </div>
+
+          <p className="text-sm font-medium text-primary">{degree}</p>
+
+          {status && (
+            <span
+              className={clsx(
+                'mt-2.5 inline-block',
+                'px-2 py-0.5 rounded-md',
+                'text-[11px] font-medium text-muted-foreground',
+                'bg-muted/50 border border-border/40',
+              )}
+            >
+              {status}
+            </span>
+          )}
+        </div>
+      </div>
+    </Card>
+  )
+}
+
+export default EducationCard

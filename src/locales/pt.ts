@@ -20,12 +20,40 @@ export const pt: Dictionary = {
   },
   about: {
     title: 'Sobre Mim',
+    description:
+      'Trajetória profissional, formação acadêmica e competências técnicas.',
     paragraph1:
       'Olá! Sou um desenvolvedor focado em criar aplicações web escaláveis, robustas e intuitivas. Tenho sólida experiência no ecossistema JavaScript/TypeScript, construindo soluções completas de ponta a ponta.',
     paragraph2:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+      'Minha atuação abrange desde interfaces dinâmicas e reativas com React e TypeScript até serviços de backend resilientes com Java Spring Boot, priorizando boas práticas de engenharia, arquitetura limpa e testes automatizados.',
     paragraph3:
-      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+      'Acredito na abordagem de especificar com clareza antes de implementar e validar em uso real, gerando valor consistente e sustentável para o produto e para o negócio.',
+    skillsTitle: 'Principais Tecnologias',
+    educationTitle: 'Formação Acadêmica',
+    certificatesTitle: 'Certificados & Qualificações',
+    education: {
+      fatec: {
+        institution: 'Fatec Mogi das Cruzes',
+        degree: 'Análise e Desenvolvimento de Sistemas',
+        period: '02/2022 - 07/2026',
+        status: 'Graduação Tecnológica em Andamento',
+      },
+      senai: {
+        institution: 'SENAI',
+        degree: 'Técnico em Desenvolvimento de Sistemas',
+        period: '2021 - 2022',
+        status: 'Formação Técnica Concluída',
+      },
+    },
+    certificates: {
+      toeic: {
+        title: 'TOEIC® Listening and Reading',
+        issuer: 'Educational Testing Service (ETS)',
+        date: '2026',
+        score: '920/990',
+        level: 'CEFR C1',
+      },
+    },
   },
   projects: {
     title: 'Projetos',

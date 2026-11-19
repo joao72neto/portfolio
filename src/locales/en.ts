@@ -20,12 +20,40 @@ export const en: Dictionary = {
   },
   about: {
     title: 'About Me',
+    description:
+      'Professional trajectory, academic education, and technical expertise.',
     paragraph1:
       'Hello! I am a software engineer dedicated to building scalable, robust, and intuitive web applications. I have solid experience across the JavaScript/TypeScript ecosystem, delivering end-to-end solutions.',
     paragraph2:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+      'My work spans from responsive, interactive interfaces with React and TypeScript to resilient backend architectures with Java Spring Boot, prioritizing software craftsmanship, clean architecture, and automated testing.',
     paragraph3:
-      'Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.',
+      'I believe in specifying clearly before building and validating through real-world use, ensuring consistent and sustainable value delivery for the product and the business.',
+    skillsTitle: 'Core Technologies',
+    educationTitle: 'Education',
+    certificatesTitle: 'Certificates & Qualifications',
+    education: {
+      fatec: {
+        institution: 'Fatec Mogi das Cruzes',
+        degree: 'Systems Analysis and Development',
+        period: '02/2022 - 07/2026',
+        status: 'Higher Education (In Progress)',
+      },
+      senai: {
+        institution: 'SENAI',
+        degree: 'Technical Degree in Systems Development',
+        period: '2021 - 2022',
+        status: 'Completed',
+      },
+    },
+    certificates: {
+      toeic: {
+        title: 'TOEIC® Listening and Reading',
+        issuer: 'Educational Testing Service (ETS)',
+        date: '2026',
+        score: '920/990',
+        level: 'CEFR C1',
+      },
+    },
   },
   projects: {
     title: 'Projects',
