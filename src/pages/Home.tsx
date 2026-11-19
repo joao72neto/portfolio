@@ -7,6 +7,7 @@ import Card from '#/components/ui/Card'
 import SectionHeader from '#/components/ui/SectionHeader'
 import ProjectCard from '#/components/sections/ProjectCard'
 import ExperienceCard from '#/components/sections/ExperienceCard'
+import About from './About'
 
 interface ExperienceItemConfig {
   id: 'senior' | 'fullstack' | 'frontend'
@@ -68,14 +69,7 @@ export default function Home() {
 
       {/* About Section */}
       <Section id="about" nextSection="projects">
-        <Card>
-          <SectionHeader number="01" title={t('about.title')} />
-          <div className="space-y-4 text-muted-foreground leading-relaxed">
-            <p>{t('about.paragraph1')}</p>
-            <p>{t('about.paragraph2')}</p>
-            <p>{t('about.paragraph3')}</p>
-          </div>
-        </Card>
+        <About />
       </Section>
 
       {/* Projects Section */}
