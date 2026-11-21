@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react'
 import { clsx } from 'clsx'
 import Card from '#/components/ui/Card'
 import SectionHeader from '#/components/ui/SectionHeader'
@@ -24,11 +25,27 @@ const techStack: TechItem[] = [
     icon: <RiTailwindCssFill className="text-[#06B6D4]" />,
   },
   { name: 'Java', icon: <BiLogoJava className="text-[#EA2D2E]" /> },
-  { name: 'Spring Boot', icon: <BiLogoSpringBoot className="text-[#6DB33F]" /> },
+  {
+    name: 'Spring Boot',
+    icon: <BiLogoSpringBoot className="text-[#6DB33F]" />,
+  },
 ]
 
 export default function About() {
   const { t } = useLanguage()
+  const [imageLoaded, setImageLoaded] = useState(false)
+  const [imageError, setImageError] = useState(false)
+  const imgRef = useRef<HTMLImageElement | null>(null)
+
+  useEffect(() => {
+    if (imgRef.current?.complete) {
+      if (imgRef.current.naturalWidth > 0) {
+        setImageLoaded(true)
+      } else {
+        setImageError(true)
+      }
+    }
+  }, [])
 
   return (
     <Card>
@@ -63,10 +80,37 @@ export default function About() {
                 'overflow-hidden rounded-2xl border-2 border-border/80 bg-gradient-to-br from-secondary/80 to-secondary/30',
                 'shadow-sm',
               )}
-              aria-hidden="true"
             >
+              {/* Fallback mockado */}
               <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-primary/5" />
-              <LuUser className="h-12 w-12 sm:h-16 sm:w-16 text-muted-foreground/50 transition-transform duration-300 group-hover:scale-105" />
+              <LuUser
+                className={clsx(
+                  'h-12 w-12 sm:h-16 sm:w-16',
+                  'text-muted-foreground/50 transition-transform duration-300 group-hover:scale-105',
+                  imageLoaded && !imageError && 'hidden',
+                )}
+                aria-hidden="true"
+              />
+
+              {!imageError && (
+                <img
+                  ref={(node) => {
+                    imgRef.current = node
+                    if (node?.complete && node.naturalWidth > 0) {
+                      setImageLoaded(true)
+                    }
+                  }}
+                  src="/profile-photo.png"
+                  alt={t('hero.title')}
+                  onLoad={() => setImageLoaded(true)}
+                  onError={() => setImageError(true)}
+                  className={clsx(
+                    'absolute inset-0 h-full w-full object-cover',
+                    'transition-opacity duration-300',
+                    imageLoaded ? 'opacity-100' : 'opacity-0',
+                  )}
+                />
+              )}
             </div>
 
             <div className="flex flex-col gap-3 text-sm sm:text-base text-muted-foreground leading-relaxed text-left">
