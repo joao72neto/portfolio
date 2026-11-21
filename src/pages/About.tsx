@@ -68,15 +68,18 @@ export default function About() {
             'border-b border-border/40 pb-8 lg:border-b-0 lg:border-r lg:pr-8 lg:pb-0',
           )}
         >
-          {/* Avatar and bio paragraphs */}
+          {/* Avatar and bio paragraphs with text wrap */}
           <div
             className={clsx(
-              'flex flex-col sm:flex-row items-center sm:items-start gap-6',
+              'flow-root',
+              'text-sm sm:text-base text-muted-foreground leading-relaxed text-justify',
             )}
           >
             <div
               className={clsx(
-                'relative flex h-28 w-28 sm:h-36 sm:w-36 md:h-40 md:w-40 shrink-0 items-center justify-center',
+                'relative flex h-38 w-38 shrink-0 items-center justify-center',
+                'mx-auto mb-6',
+                'sm:float-left sm:mr-6 sm:mb-3 sm:h-44 sm:w-44',
                 'overflow-hidden rounded-2xl border-2 border-border/80 bg-gradient-to-br from-secondary/80 to-secondary/30',
                 'shadow-sm',
               )}
@@ -113,11 +116,9 @@ export default function About() {
               )}
             </div>
 
-            <div className="flex flex-col gap-3 text-sm sm:text-base text-muted-foreground leading-relaxed text-left">
-              <p>{t('about.paragraph1')}</p>
-              <p>{t('about.paragraph2')}</p>
-              <p>{t('about.paragraph3')}</p>
-            </div>
+            <p className="mb-3">{t('about.paragraph1')}</p>
+            <p className="mb-3">{t('about.paragraph2')}</p>
+            <p>{t('about.paragraph3')}</p>
           </div>
 
           {/* Tech stack */}
