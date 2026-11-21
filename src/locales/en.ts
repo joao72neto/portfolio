@@ -23,11 +23,11 @@ export const en: Dictionary = {
     description:
       'Professional trajectory, academic education, and technical expertise.',
     paragraph1:
-      'Hello! I am a software engineer dedicated to building scalable, robust, and intuitive web applications. I have solid experience across the JavaScript/TypeScript ecosystem, delivering end-to-end solutions.',
+      "I started in tech with a technical course at SENAI and built my foundation through hands-on practice. During my internships, I went through a product's full life cycle at Muralis, from MVP to deployment, and worked on the front end at Mestres da Web, using Next.js and maintaining a legacy system in production.",
     paragraph2:
-      'My work spans from responsive, interactive interfaces with React and TypeScript to resilient backend architectures with Java Spring Boot, prioritizing software craftsmanship, clean architecture, and automated testing.',
+      'I hold a degree in Systems Analysis and Development from Fatec Mogi das Cruzes (2026). I learn a lot on my own, which is how Flowmodoro, an offline-first focus app for web and Android, and Job Track, a PWA for organizing my job applications, came to life.',
     paragraph3:
-      'I believe in specifying clearly before building and validating through real-world use, ensuring consistent and sustainable value delivery for the product and the business.',
+      'I work with React, Next.js, and TypeScript on the front end and Java with Spring Boot on the back end. Before coding, I like to understand the problem, gather requirements, and model the flow, always validating in real use.',
     skillsTitle: 'Core Technologies',
     educationTitle: 'Education',
     certificatesTitle: 'Certificates & Qualifications',

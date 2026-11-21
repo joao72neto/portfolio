@@ -23,11 +23,11 @@ export const pt: Dictionary = {
     description:
       'Trajetória profissional, formação acadêmica e competências técnicas.',
     paragraph1:
-      'Olá! Sou um desenvolvedor focado em criar aplicações web escaláveis, robustas e intuitivas. Tenho sólida experiência no ecossistema JavaScript/TypeScript, construindo soluções completas de ponta a ponta.',
+      'Comecei em tecnologia pelo curso técnico no SENAI e fui construindo minha base na prática. Nos estágios, vivi o ciclo completo de um produto na Muralis, do MVP ao deploy, e atuei no front-end da Mestres da Web, com Next.js e manutenção de um sistema legado em produção.',
     paragraph2:
-      'Minha atuação abrange desde interfaces dinâmicas e reativas com React e TypeScript até serviços de backend resilientes com Java Spring Boot, priorizando boas práticas de engenharia, arquitetura limpa e testes automatizados.',
+      'Sou graduado em Análise e Desenvolvimento de Sistemas pela Fatec de Mogi das Cruzes (2026). Aprendo muito por conta própria, e foi assim que surgiram o Flowmodoro, um app de foco offline-first para web e Android, e o Job Track, um PWA para organizar minhas candidaturas.',
     paragraph3:
-      'Acredito na abordagem de especificar com clareza antes de implementar e validar em uso real, gerando valor consistente e sustentável para o produto e para o negócio.',
+      'Trabalho com React, Next.js e TypeScript no front-end e Java com Spring Boot no back-end. Antes de codar, gosto de entender o problema, levantar requisitos e modelar o fluxo, sempre validando no uso real.',
     skillsTitle: 'Principais Tecnologias',
     educationTitle: 'Formação Acadêmica',
     certificatesTitle: 'Certificados & Qualificações',
