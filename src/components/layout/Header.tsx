@@ -77,9 +77,10 @@ export function Header() {
     )
 
   return (
-    <header className="sticky top-0 z-50 w-full">
+    <header className="sticky top-0 z-40 w-full">
       <div
         className={clsx(
+          'relative z-20',
           'w-full border-b border-border/40 bg-background/80 backdrop-blur-md',
           'transition-colors',
         )}
@@ -185,7 +186,7 @@ export function Header() {
       {mobileMenuOpen && (
         <div
           className={clsx(
-            'absolute top-full left-0 w-full md:hidden',
+            'absolute top-full left-0 z-10 w-full md:hidden',
             'border-b border-border/40 bg-background/80 backdrop-blur-md',
             'px-4 py-4 shadow-lg transition-colors',
             'animate-in slide-in-from-top-2 duration-200',
