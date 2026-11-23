@@ -11,6 +11,7 @@ import { FaReact } from 'react-icons/fa'
 import { RiTailwindCssFill } from 'react-icons/ri'
 import { BiLogoTypescript, BiLogoJava, BiLogoSpringBoot } from 'react-icons/bi'
 import { LuUser } from 'react-icons/lu'
+import { useModal } from '#/contexts/ModalContext'
 
 interface TechItem {
   name: string
@@ -37,6 +38,8 @@ export default function About() {
   const [imageError, setImageError] = useState(false)
   const imgRef = useRef<HTMLImageElement | null>(null)
 
+  const { setModalBody, openModal } = useModal()
+
   useEffect(() => {
     if (imgRef.current?.complete) {
       if (imgRef.current.naturalWidth > 0) {
@@ -47,137 +50,190 @@ export default function About() {
     }
   }, [])
 
-  return (
-    <Card>
-      <SectionHeader
-        number="01"
-        title={t('about.title')}
-        description={t('about.description')}
-      />
-
+  const openEducationModal = ({
+    title = 'Education Modal',
+  }: {
+    title: string
+  }) => {
+    setModalBody(
       <div
         className={clsx(
-          'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10',
-          'items-start',
+          'flex items-center justify-center text-black text-4xl text-center',
+          'h-full p-2',
         )}
       >
-        {/* Left column: Bio, Tech Stack, and Certificates */}
+        {title}
+      </div>,
+    )
+    openModal()
+  }
+
+  const openCertificateModal = ({
+    title = 'Certificate Modal',
+  }: {
+    title: string
+  }) => {
+    setModalBody(
+      <div
+        className={clsx(
+          'flex items-center justify-center text-black text-4xl text-center',
+          'h-full p-2',
+        )}
+      >
+        {title}
+      </div>,
+    )
+    openModal()
+  }
+
+  return (
+    <>
+      <Card>
+        <SectionHeader
+          number="01"
+          title={t('about.title')}
+          description={t('about.description')}
+        />
+
         <div
           className={clsx(
-            'lg:col-span-7 flex flex-col gap-8',
-            'border-b border-border/40 pb-8 lg:border-b-0 lg:border-r lg:pr-8 lg:pb-0',
+            'grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10',
+            'items-start',
           )}
         >
-          {/* Avatar and bio paragraphs with text wrap */}
+          {/* Left column: Bio, Tech Stack, and Certificates */}
           <div
             className={clsx(
-              'flow-root',
-              'text-sm sm:text-base text-muted-foreground leading-relaxed text-justify',
+              'lg:col-span-7 flex flex-col gap-8',
+              'border-b border-border/40 pb-8 lg:border-b-0 lg:border-r lg:pr-8 lg:pb-0',
             )}
           >
+            {/* Avatar and bio paragraphs with text wrap */}
             <div
               className={clsx(
-                'relative flex h-38 w-38 shrink-0 items-center justify-center',
-                'mx-auto mb-6',
-                'sm:float-left sm:mr-6 sm:mb-3 sm:h-44 sm:w-44',
-                'overflow-hidden rounded-2xl border-2 border-border/80 bg-gradient-to-br from-secondary/80 to-secondary/30',
-                'shadow-sm',
+                'flow-root',
+                'text-sm sm:text-base text-muted-foreground leading-relaxed text-justify',
               )}
             >
-              {/* Fallback mockado */}
-              <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-primary/5" />
-              <LuUser
+              <div
                 className={clsx(
-                  'h-12 w-12 sm:h-16 sm:w-16',
-                  'text-muted-foreground/50 transition-transform duration-300 group-hover:scale-105',
-                  imageLoaded && !imageError && 'hidden',
+                  'relative flex h-38 w-38 shrink-0 items-center justify-center',
+                  'mx-auto mb-6',
+                  'sm:float-left sm:mr-6 sm:mb-3 sm:h-44 sm:w-44',
+                  'overflow-hidden rounded-2xl border-2 border-border/80 bg-gradient-to-br from-secondary/80 to-secondary/30',
+                  'shadow-sm',
                 )}
-                aria-hidden="true"
-              />
-
-              {!imageError && (
-                <img
-                  ref={(node) => {
-                    imgRef.current = node
-                    if (node?.complete && node.naturalWidth > 0) {
-                      setImageLoaded(true)
-                    }
-                  }}
-                  src="/profile-photo.png"
-                  alt={t('hero.title')}
-                  onLoad={() => setImageLoaded(true)}
-                  onError={() => setImageError(true)}
+              >
+                {/* Fallback mockado */}
+                <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-primary/5" />
+                <LuUser
                   className={clsx(
-                    'absolute inset-0 h-full w-full object-cover',
-                    'transition-opacity duration-300',
-                    imageLoaded ? 'opacity-100' : 'opacity-0',
+                    'h-12 w-12 sm:h-16 sm:w-16',
+                    'text-muted-foreground/50 transition-transform duration-300 group-hover:scale-105',
+                    imageLoaded && !imageError && 'hidden',
                   )}
+                  aria-hidden="true"
                 />
-              )}
+
+                {!imageError && (
+                  <img
+                    ref={(node) => {
+                      imgRef.current = node
+                      if (node?.complete && node.naturalWidth > 0) {
+                        setImageLoaded(true)
+                      }
+                    }}
+                    src="/profile-photo.png"
+                    alt={t('hero.title')}
+                    onLoad={() => setImageLoaded(true)}
+                    onError={() => setImageError(true)}
+                    className={clsx(
+                      'absolute inset-0 h-full w-full object-cover',
+                      'transition-opacity duration-300',
+                      imageLoaded ? 'opacity-100' : 'opacity-0',
+                    )}
+                  />
+                )}
+              </div>
+
+              <p className="mb-3">{t('about.paragraph1')}</p>
+              <p className="mb-3">{t('about.paragraph2')}</p>
+              <p>{t('about.paragraph3')}</p>
             </div>
 
-            <p className="mb-3">{t('about.paragraph1')}</p>
-            <p className="mb-3">{t('about.paragraph2')}</p>
-            <p>{t('about.paragraph3')}</p>
-          </div>
-
-          {/* Tech stack */}
-          <div className="flex flex-col gap-3">
-            <SectionSubtitle size="sm">
-              {t('about.skillsTitle')}
-            </SectionSubtitle>
-            <div
-              className="flex flex-wrap gap-2.5 items-center"
-              role="list"
-              aria-label={t('about.skillsTitle')}
-            >
-              {techStack.map((tech) => (
-                <TechBadge key={tech.name} icon={tech.icon}>
-                  {tech.name}
-                </TechBadge>
-              ))}
-            </div>
-          </div>
-
-          {/* Certificates */}
-          <div className="flex flex-col gap-3">
-            <SectionSubtitle size="sm">
-              {t('about.certificatesTitle')}
-            </SectionSubtitle>
+            {/* Tech stack */}
             <div className="flex flex-col gap-3">
-              <CertificateCard
-                title={t('about.certificates.toeic.title')}
-                issuer={t('about.certificates.toeic.issuer')}
-                date={t('about.certificates.toeic.date')}
-                score={t('about.certificates.toeic.score')}
-                level={t('about.certificates.toeic.level')}
+              <SectionSubtitle size="sm">
+                {t('about.skillsTitle')}
+              </SectionSubtitle>
+              <div
+                className="flex flex-wrap gap-2.5 items-center"
+                role="list"
+                aria-label={t('about.skillsTitle')}
+              >
+                {techStack.map((tech) => (
+                  <TechBadge key={tech.name} icon={tech.icon}>
+                    {tech.name}
+                  </TechBadge>
+                ))}
+              </div>
+            </div>
+
+            {/* Certificates */}
+            <div className="flex flex-col gap-3">
+              <SectionSubtitle size="sm">
+                {t('about.certificatesTitle')}
+              </SectionSubtitle>
+              <div className="flex flex-col gap-3">
+                <CertificateCard
+                  onClick={() =>
+                    openCertificateModal({
+                      title: t('about.certificates.toeic.title'),
+                    })
+                  }
+                  title={t('about.certificates.toeic.title')}
+                  issuer={t('about.certificates.toeic.issuer')}
+                  date={t('about.certificates.toeic.date')}
+                  score={t('about.certificates.toeic.score')}
+                  level={t('about.certificates.toeic.level')}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* Right column: Education */}
+          <div className="lg:col-span-5 flex flex-col gap-4">
+            <SectionSubtitle size="sm">
+              {t('about.educationTitle')}
+            </SectionSubtitle>
+
+            <div className="flex flex-col gap-4">
+              <EducationCard
+                onClick={() =>
+                  openEducationModal({
+                    title: t('about.education.fatec.institution'),
+                  })
+                }
+                institution={t('about.education.fatec.institution')}
+                degree={t('about.education.fatec.degree')}
+                period={t('about.education.fatec.period')}
+                status={t('about.education.fatec.status')}
+              />
+              <EducationCard
+                onClick={() =>
+                  openEducationModal({
+                    title: t('about.education.senai.institution'),
+                  })
+                }
+                institution={t('about.education.senai.institution')}
+                degree={t('about.education.senai.degree')}
+                period={t('about.education.senai.period')}
+                status={t('about.education.senai.status')}
               />
             </div>
           </div>
         </div>
-
-        {/* Right column: Education */}
-        <div className="lg:col-span-5 flex flex-col gap-4">
-          <SectionSubtitle size="sm">
-            {t('about.educationTitle')}
-          </SectionSubtitle>
-
-          <div className="flex flex-col gap-4">
-            <EducationCard
-              institution={t('about.education.fatec.institution')}
-              degree={t('about.education.fatec.degree')}
-              period={t('about.education.fatec.period')}
-              status={t('about.education.fatec.status')}
-            />
-            <EducationCard
-              institution={t('about.education.senai.institution')}
-              degree={t('about.education.senai.degree')}
-              period={t('about.education.senai.period')}
-              status={t('about.education.senai.status')}
-            />
-          </div>
-        </div>
-      </div>
-    </Card>
+      </Card>
+    </>
   )
 }

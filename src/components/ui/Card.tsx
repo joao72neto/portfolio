@@ -5,6 +5,7 @@ interface CardProps {
   className?: string
   variant?: 'section' | 'item'
   interactive?: boolean
+  onClick?: () => void
 }
 
 export function Card({
@@ -12,9 +13,11 @@ export function Card({
   className,
   variant = 'section',
   interactive = false,
+  onClick,
 }: CardProps) {
   return (
     <div
+      onClick={onClick}
       className={clsx(
         variant === 'section' && [
           'rounded-2xl border border-border/50 bg-card/90 backdrop-blur-md',

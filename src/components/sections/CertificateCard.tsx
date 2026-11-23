@@ -9,6 +9,7 @@ export interface CertificateCardProps {
   score?: string
   level?: string
   className?: string
+  onClick?: () => void
 }
 
 export function CertificateCard({
@@ -18,9 +19,11 @@ export function CertificateCard({
   score,
   level,
   className,
+  onClick,
 }: CertificateCardProps) {
   return (
     <Card
+      onClick={onClick}
       variant="item"
       className={clsx(
         'transition-all duration-200',

@@ -8,6 +8,7 @@ import { Header } from '#/components/layout/Header'
 import { Footer } from '#/components/layout/Footer'
 
 import Background from '#/components/ui/Background/Background'
+import { ModalProvider } from '#/contexts/ModalContext'
 
 export const Route = createRootRoute({
   head: () => ({
@@ -52,27 +53,29 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           'selection:bg-primary selection:text-primary-foreground',
         )}
       >
-        <ThemeProvider>
-          <LanguageProvider>
-            <ActiveSectionProvider>
-              <div className="relative min-h-screen">
-                <AnimatedBackground />
-                <div className="relative z-10 flex min-h-screen flex-col">
-                  <Header />
-                  <main
-                    className={clsx(
-                      'flex-1 mx-auto w-full max-w-6xl',
-                      'px-4 sm:px-6',
-                    )}
-                  >
-                    {children}
-                  </main>
-                  <Footer />
+        <ModalProvider>
+          <ThemeProvider>
+            <LanguageProvider>
+              <ActiveSectionProvider>
+                <div className="relative min-h-screen">
+                  <AnimatedBackground />
+                  <div className="relative z-10 flex min-h-screen flex-col">
+                    <Header />
+                    <main
+                      className={clsx(
+                        'flex-1 mx-auto w-full max-w-6xl',
+                        'px-4 sm:px-6',
+                      )}
+                    >
+                      {children}
+                    </main>
+                    <Footer />
+                  </div>
                 </div>
-              </div>
-            </ActiveSectionProvider>
-          </LanguageProvider>
-        </ThemeProvider>
+              </ActiveSectionProvider>
+            </LanguageProvider>
+          </ThemeProvider>
+        </ModalProvider>
         <Scripts />
       </body>
     </html>

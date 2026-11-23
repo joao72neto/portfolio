@@ -8,6 +8,7 @@ export interface EducationCardProps {
   period: string
   status?: string
   className?: string
+  onClick?: () => void
 }
 
 export function EducationCard({
@@ -16,9 +17,11 @@ export function EducationCard({
   period,
   status,
   className,
+  onClick,
 }: EducationCardProps) {
   return (
     <Card
+      onClick={onClick}
       variant="item"
       className={clsx(
         'transition-all duration-200',
