@@ -15,9 +15,23 @@ export function Card({
   interactive = false,
   onClick,
 }: CardProps) {
+  const isClickable = Boolean(onClick)
+
   return (
     <div
       onClick={onClick}
+      role={isClickable ? 'button' : undefined}
+      tabIndex={isClickable ? 0 : undefined}
+      onKeyDown={
+        isClickable
+          ? (e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault()
+                onClick?.()
+              }
+            }
+          : undefined
+      }
       className={clsx(
         variant === 'section' && [
           'rounded-2xl border border-border/50 bg-card/90 backdrop-blur-md',
@@ -29,6 +43,8 @@ export function Card({
           'border border-border/60 bg-background/50',
           interactive && 'transition-all hover:border-border hover:shadow-md',
         ],
+        isClickable &&
+          'cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary',
         className,
       )}
     >

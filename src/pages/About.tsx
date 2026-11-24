@@ -38,7 +38,7 @@ export default function About() {
   const [imageError, setImageError] = useState(false)
   const imgRef = useRef<HTMLImageElement | null>(null)
 
-  const { setModalBody, openModal } = useModal()
+  const { openModal } = useModal()
 
   useEffect(() => {
     if (imgRef.current?.complete) {
@@ -50,40 +50,17 @@ export default function About() {
     }
   }, [])
 
-  const openEducationModal = ({
-    title = 'Education Modal',
-  }: {
-    title: string
-  }) => {
-    setModalBody(
-      <div
-        className={clsx(
-          'flex items-center justify-center text-black text-4xl text-center',
-          'h-full p-2',
-        )}
-      >
-        {title}
+  const handleOpenDetails = (title: string) => {
+    openModal(
+      <div className="flex flex-col items-center justify-center py-6 text-center">
+        <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
+          {title}
+        </h3>
+        <p className="text-sm text-muted-foreground">
+          Detalhes adicionais em breve...
+        </p>
       </div>,
     )
-    openModal()
-  }
-
-  const openCertificateModal = ({
-    title = 'Certificate Modal',
-  }: {
-    title: string
-  }) => {
-    setModalBody(
-      <div
-        className={clsx(
-          'flex items-center justify-center text-black text-4xl text-center',
-          'h-full p-2',
-        )}
-      >
-        {title}
-      </div>,
-    )
-    openModal()
   }
 
   return (
@@ -187,9 +164,7 @@ export default function About() {
               <div className="flex flex-col gap-3">
                 <CertificateCard
                   onClick={() =>
-                    openCertificateModal({
-                      title: t('about.certificates.toeic.title'),
-                    })
+                    handleOpenDetails(t('about.certificates.toeic.title'))
                   }
                   title={t('about.certificates.toeic.title')}
                   issuer={t('about.certificates.toeic.issuer')}
@@ -210,9 +185,7 @@ export default function About() {
             <div className="flex flex-col gap-4">
               <EducationCard
                 onClick={() =>
-                  openEducationModal({
-                    title: t('about.education.fatec.institution'),
-                  })
+                  handleOpenDetails(t('about.education.fatec.institution'))
                 }
                 institution={t('about.education.fatec.institution')}
                 degree={t('about.education.fatec.degree')}
@@ -221,9 +194,7 @@ export default function About() {
               />
               <EducationCard
                 onClick={() =>
-                  openEducationModal({
-                    title: t('about.education.senai.institution'),
-                  })
+                  handleOpenDetails(t('about.education.senai.institution'))
                 }
                 institution={t('about.education.senai.institution')}
                 degree={t('about.education.senai.degree')}

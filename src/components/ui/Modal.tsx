@@ -1,0 +1,84 @@
+import { useEffect } from 'react'
+import { createPortal } from 'react-dom'
+import { LuX } from 'react-icons/lu'
+import clsx from 'clsx'
+
+const Modal = ({
+  children,
+  isOpen,
+  onClose,
+  className,
+}: {
+  children: React.ReactNode
+  isOpen: boolean
+  onClose: () => void
+  className?: string
+}) => {
+  // Closing modal when pressing ESC
+  useEffect(() => {
+    if (!isOpen) return
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose()
+    }
+
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      document.body.style.overflow = originalOverflow
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen, onClose])
+
+  if (!isOpen || typeof document === 'undefined') return null
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6"
+    >
+      {/* Backdrop */}
+      <div
+        onClick={onClose}
+        aria-hidden="true"
+        className={clsx(
+          'fixed inset-0 bg-background/80 backdrop-blur-sm',
+          'transition-opacity animate-in fade-in duration-200',
+        )}
+      />
+
+      {/* Conteúdo do Modal */}
+      <div
+        className={clsx(
+          'relative z-10 w-full max-w-lg',
+          'rounded-2xl border border-border/80 bg-card p-6 shadow-xl',
+          'text-card-foreground',
+          'max-h-[85vh] overflow-y-auto',
+          'transition-all duration-200',
+          className,
+        )}
+      >
+        <button
+          onClick={onClose}
+          type="button"
+          aria-label="Close modal"
+          className={clsx(
+            'absolute top-4 right-4 p-1.5 rounded-lg',
+            'text-muted-foreground hover:text-foreground',
+            'hover:bg-muted/80 transition-colors',
+          )}
+        >
+          <LuX className="h-5 w-5" />
+        </button>
+
+        {children}
+      </div>
+    </div>,
+    document.body,
+  )
+}
+
+export default Modal

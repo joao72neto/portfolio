@@ -1,26 +1,46 @@
-import { createContext, useContext, useState } from 'react'
-import Modal from '#/components/ui/modal/Modal'
+import {
+  createContext,
+  useContext,
+  useState,
+  useMemo,
+  useCallback,
+} from 'react'
+
+import type { ReactNode } from 'react'
+
+import Modal from '#/components/ui/Modal'
 
 export interface ModalContextValue {
-  setModalBody: (modalBody: React.ReactElement) => void
-  openModal: () => void
+  openModal: (content: ReactNode) => void
+  closeModal: () => void
+  isOpen: boolean
 }
 
 const ModalContext = createContext<ModalContextValue | undefined>(undefined)
 
-export function ModalProvider({ children }: { children: React.ReactNode }) {
-  const [modalBody, setModalBody] = useState<React.ReactElement | null>(null)
+export function ModalProvider({ children }: { children: ReactNode }) {
+  const [modalContent, setModalContent] = useState<ReactNode | null>(null)
   const [isOpen, setIsOpen] = useState(false)
 
-  const openModal = () => {
+  const openModal = useCallback((content: ReactNode) => {
+    setModalContent(content)
     setIsOpen(true)
-  }
+  }, [])
+
+  const closeModal = useCallback(() => {
+    setIsOpen(false)
+  }, [])
+
+  const value = useMemo(
+    () => ({ openModal, closeModal, isOpen }),
+    [openModal, closeModal, isOpen],
+  )
 
   return (
-    <ModalContext.Provider value={{ setModalBody, openModal }}>
+    <ModalContext.Provider value={value}>
       {children}
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
-        {modalBody}
+      <Modal isOpen={isOpen} onClose={closeModal}>
+        {modalContent}
       </Modal>
     </ModalContext.Provider>
   )

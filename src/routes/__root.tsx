@@ -53,10 +53,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
           'selection:bg-primary selection:text-primary-foreground',
         )}
       >
-        <ModalProvider>
-          <ThemeProvider>
-            <LanguageProvider>
-              <ActiveSectionProvider>
+        <ThemeProvider>
+          <LanguageProvider>
+            <ActiveSectionProvider>
+              <ModalProvider>
                 <div className="relative min-h-screen">
                   <AnimatedBackground />
                   <div className="relative z-10 flex min-h-screen flex-col">
@@ -72,10 +72,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
                     <Footer />
                   </div>
                 </div>
-              </ActiveSectionProvider>
-            </LanguageProvider>
-          </ThemeProvider>
-        </ModalProvider>
+              </ModalProvider>
+            </ActiveSectionProvider>
+          </LanguageProvider>
+        </ThemeProvider>
         <Scripts />
       </body>
     </html>
