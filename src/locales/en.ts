@@ -36,13 +36,19 @@ export const en: Dictionary = {
         institution: 'Fatec Mogi das Cruzes',
         degree: 'Systems Analysis and Development',
         period: '02/2022 - 07/2026',
-        status: 'Higher Education (In Progress)',
+        status: 'Higher Education Completed',
+        description:
+          'Higher education degree in technology with a solid foundation in software engineering, database modeling, systems architecture, and full stack development. Throughout the program, hands-on projects were delivered applying design patterns, clean code principles, API integrations, and agile methodologies.',
+        technologiesTitle: 'Core Technologies & Tools',
       },
       senai: {
         institution: 'SENAI',
         degree: 'Technical Degree in Systems Development',
         period: '2021 - 2022',
         status: 'Completed',
+        description:
+          'Technical education focused on core programming principles, logic, algorithms, data structures, and relational databases. Developed practical applications focusing on version control, engineering best practices, and problem solving.',
+        technologiesTitle: 'Core Technologies & Tools',
       },
     },
     certificates: {
@@ -51,7 +57,9 @@ export const en: Dictionary = {
         issuer: 'Educational Testing Service (ETS)',
         date: '2026',
         score: '920/990',
-        level: 'CEFR C1',
+        level: 'CEFR B2',
+        description:
+          'The TOEIC® Listening and Reading is an international standardized certification by ETS that assesses English language proficiency in global corporate and professional environments. A score of 920 out of 990 demonstrates advanced listening and reading comprehension, enabling effective communication in meetings, technical writing, and collaboration in international teams.',
       },
     },
   },

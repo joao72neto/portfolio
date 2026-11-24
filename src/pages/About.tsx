@@ -6,10 +6,25 @@ import SectionSubtitle from '#/components/ui/SectionSubtitle'
 import TechBadge from '#/components/ui/TechBadge'
 import EducationCard from '#/components/sections/EducationCard'
 import CertificateCard from '#/components/sections/CertificateCard'
+import EducationModalContent from '#/components/sections/modals/EducationModalContent'
+import type { EducationModalTechItem } from '#/components/sections/modals/EducationModalContent'
+import CertificateModalContent from '#/components/sections/modals/CertificateModalContent'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { FaReact } from 'react-icons/fa'
 import { RiTailwindCssFill } from 'react-icons/ri'
-import { BiLogoTypescript, BiLogoJava, BiLogoSpringBoot } from 'react-icons/bi'
+import {
+  BiLogoTypescript,
+  BiLogoJava,
+  BiLogoSpringBoot,
+  BiLogoPostgresql,
+  BiLogoGit,
+  BiLogoDocker,
+  BiLogoJavascript,
+  BiLogoHtml5,
+  BiLogoCss3,
+} from 'react-icons/bi'
+import { SiMysql } from 'react-icons/si'
+import { TbBrandCSharp } from 'react-icons/tb'
 import { LuUser } from 'react-icons/lu'
 import { useModal } from '#/contexts/ModalContext'
 
@@ -32,6 +47,31 @@ const techStack: TechItem[] = [
   },
 ]
 
+const fatecTechnologies: EducationModalTechItem[] = [
+  { name: 'TypeScript', icon: <BiLogoTypescript className="text-[#3178C6]" /> },
+  { name: 'React', icon: <FaReact className="text-[#61DAFB]" /> },
+  { name: 'Java', icon: <BiLogoJava className="text-[#EA2D2E]" /> },
+  {
+    name: 'Spring Boot',
+    icon: <BiLogoSpringBoot className="text-[#6DB33F]" />,
+  },
+  {
+    name: 'PostgreSQL',
+    icon: <BiLogoPostgresql className="text-[#4169E1]" />,
+  },
+  { name: 'Docker', icon: <BiLogoDocker className="text-[#2496ED]" /> },
+  { name: 'Git', icon: <BiLogoGit className="text-[#F05032]" /> },
+]
+
+const senaiTechnologies: EducationModalTechItem[] = [
+  { name: 'C#', icon: <TbBrandCSharp className="text-[#239120]" /> },
+  { name: 'JavaScript', icon: <BiLogoJavascript className="text-[#F7DF1E]" /> },
+  { name: 'MySQL', icon: <SiMysql className="text-[#4479A1]" /> },
+  { name: 'HTML5', icon: <BiLogoHtml5 className="text-[#E34F26]" /> },
+  { name: 'CSS3', icon: <BiLogoCss3 className="text-[#1572B6]" /> },
+  { name: 'Git', icon: <BiLogoGit className="text-[#F05032]" /> },
+]
+
 export default function About() {
   const { t } = useLanguage()
   const [imageLoaded, setImageLoaded] = useState(false)
@@ -50,16 +90,44 @@ export default function About() {
     }
   }, [])
 
-  const handleOpenDetails = (title: string) => {
+  const handleOpenFatecDetails = () => {
     openModal(
-      <div className="flex flex-col items-center justify-center py-6 text-center">
-        <h3 className="text-xl sm:text-2xl font-bold text-foreground mb-2">
-          {title}
-        </h3>
-        <p className="text-sm text-muted-foreground">
-          Detalhes adicionais em breve...
-        </p>
-      </div>,
+      <EducationModalContent
+        institution={t('about.education.fatec.institution')}
+        degree={t('about.education.fatec.degree')}
+        period={t('about.education.fatec.period')}
+        status={t('about.education.fatec.status')}
+        description={t('about.education.fatec.description')}
+        technologiesTitle={t('about.education.fatec.technologiesTitle')}
+        technologies={fatecTechnologies}
+      />,
+    )
+  }
+
+  const handleOpenSenaiDetails = () => {
+    openModal(
+      <EducationModalContent
+        institution={t('about.education.senai.institution')}
+        degree={t('about.education.senai.degree')}
+        period={t('about.education.senai.period')}
+        status={t('about.education.senai.status')}
+        description={t('about.education.senai.description')}
+        technologiesTitle={t('about.education.senai.technologiesTitle')}
+        technologies={senaiTechnologies}
+      />,
+    )
+  }
+
+  const handleOpenToeicDetails = () => {
+    openModal(
+      <CertificateModalContent
+        title={t('about.certificates.toeic.title')}
+        issuer={t('about.certificates.toeic.issuer')}
+        date={t('about.certificates.toeic.date')}
+        score={t('about.certificates.toeic.score')}
+        level={t('about.certificates.toeic.level')}
+        description={t('about.certificates.toeic.description')}
+      />,
     )
   }
 
@@ -163,9 +231,7 @@ export default function About() {
               </SectionSubtitle>
               <div className="flex flex-col gap-3">
                 <CertificateCard
-                  onClick={() =>
-                    handleOpenDetails(t('about.certificates.toeic.title'))
-                  }
+                  onClick={handleOpenToeicDetails}
                   title={t('about.certificates.toeic.title')}
                   issuer={t('about.certificates.toeic.issuer')}
                   date={t('about.certificates.toeic.date')}
@@ -184,18 +250,14 @@ export default function About() {
 
             <div className="flex flex-col gap-4">
               <EducationCard
-                onClick={() =>
-                  handleOpenDetails(t('about.education.fatec.institution'))
-                }
+                onClick={handleOpenFatecDetails}
                 institution={t('about.education.fatec.institution')}
                 degree={t('about.education.fatec.degree')}
                 period={t('about.education.fatec.period')}
                 status={t('about.education.fatec.status')}
               />
               <EducationCard
-                onClick={() =>
-                  handleOpenDetails(t('about.education.senai.institution'))
-                }
+                onClick={handleOpenSenaiDetails}
                 institution={t('about.education.senai.institution')}
                 degree={t('about.education.senai.degree')}
                 period={t('about.education.senai.period')}

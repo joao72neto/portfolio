@@ -36,13 +36,19 @@ export const pt: Dictionary = {
         institution: 'Fatec Mogi das Cruzes',
         degree: 'Análise e Desenvolvimento de Sistemas',
         period: '02/2022 - 07/2026',
-        status: 'Graduação Tecnológica em Andamento',
+        status: 'Graduação Tecnológica Concluída',
+        description:
+          'Curso superior de tecnologia com sólida base em engenharia de software, modelagem de banco de dados, arquitetura de sistemas e desenvolvimento full stack. Ao longo da graduação, foram desenvolvidos projetos acadêmicos e aplicados padrões de projeto, princípios de clean code, integração de APIs e metodologias ágeis.',
+        technologiesTitle: 'Principais Tecnologias & Ferramentas',
       },
       senai: {
         institution: 'SENAI',
         degree: 'Técnico em Desenvolvimento de Sistemas',
         period: '2021 - 2022',
         status: 'Formação Técnica Concluída',
+        description:
+          'Formação técnica voltada aos fundamentos de programação, lógica de desenvolvimento, algoritmos, estrutura de dados e bancos de dados relacionais. Desenvolvimento de aplicações práticas com foco em versionamento, boas práticas e resolução de problemas.',
+        technologiesTitle: 'Principais Tecnologias & Ferramentas',
       },
     },
     certificates: {
@@ -51,7 +57,9 @@ export const pt: Dictionary = {
         issuer: 'Educational Testing Service (ETS)',
         date: '2026',
         score: '920/990',
-        level: 'CEFR C1',
+        level: 'CEFR B2',
+        description:
+          'O TOEIC® Listening and Reading é uma certificação internacional padronizada pela ETS que avalia a proficiência em língua inglesa em contextos corporativos e profissionais globais. A pontuação de 920 em 990 pontos valida ampla compreensão auditiva e de leitura, capacidade de conduzir reuniões, redigir documentações técnicas e comunicar-se com desenvoltura no ambiente profissional internacional.',
       },
     },
   },
