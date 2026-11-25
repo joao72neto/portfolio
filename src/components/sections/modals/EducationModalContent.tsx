@@ -11,7 +11,7 @@ export interface EducationModalContentProps {
   degree: string
   period: string
   status?: string
-  description: string
+  paragraphs: string[]
   technologiesTitle: string
   technologies: EducationModalTechItem[]
 }
@@ -21,7 +21,7 @@ export function EducationModalContent({
   degree,
   period,
   status,
-  description,
+  paragraphs,
   technologiesTitle,
   technologies,
 }: EducationModalContentProps) {
@@ -57,10 +57,15 @@ export function EducationModalContent({
       <div className="my-5 border-b border-border/40" />
 
       {/* Description */}
-      <div className="flex flex-col gap-2">
-        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed text-justify">
-          {description}
-        </p>
+      <div className="flex flex-col gap-3">
+        {paragraphs.map((paragraph, index) => (
+          <p
+            key={index}
+            className="text-sm sm:text-base text-muted-foreground leading-relaxed text-justify"
+          >
+            {paragraph}
+          </p>
+        ))}
       </div>
 
       {/* Technologies */}

@@ -16,16 +16,17 @@ import {
   BiLogoTypescript,
   BiLogoJava,
   BiLogoSpringBoot,
-  BiLogoPostgresql,
   BiLogoGit,
-  BiLogoDocker,
   BiLogoJavascript,
   BiLogoHtml5,
   BiLogoCss3,
+  BiLogoNodejs,
+  BiLogoPython,
 } from 'react-icons/bi'
-import { SiMysql } from 'react-icons/si'
-import { TbBrandCSharp } from 'react-icons/tb'
-import { LuUser } from 'react-icons/lu'
+import { SiMysql, SiC } from 'react-icons/si'
+import { GrOracle } from 'react-icons/gr'
+import { TbSql } from 'react-icons/tb'
+import { LuUser, LuChartColumn } from 'react-icons/lu'
 import { useModal } from '#/contexts/ModalContext'
 
 interface TechItem {
@@ -48,28 +49,31 @@ const techStack: TechItem[] = [
 ]
 
 const fatecTechnologies: EducationModalTechItem[] = [
-  { name: 'TypeScript', icon: <BiLogoTypescript className="text-[#3178C6]" /> },
-  { name: 'React', icon: <FaReact className="text-[#61DAFB]" /> },
+  { name: 'C', icon: <SiC className="text-[#A8B9CC]" /> },
   { name: 'Java', icon: <BiLogoJava className="text-[#EA2D2E]" /> },
   {
-    name: 'Spring Boot',
+    name: 'Spring',
     icon: <BiLogoSpringBoot className="text-[#6DB33F]" />,
   },
-  {
-    name: 'PostgreSQL',
-    icon: <BiLogoPostgresql className="text-[#4169E1]" />,
-  },
-  { name: 'Docker', icon: <BiLogoDocker className="text-[#2496ED]" /> },
+  { name: 'React', icon: <FaReact className="text-[#61DAFB]" /> },
+  { name: 'Oracle', icon: <GrOracle className="text-[#F80000]" /> },
+  { name: 'SQL', icon: <TbSql className="text-[#00758F]" /> },
   { name: 'Git', icon: <BiLogoGit className="text-[#F05032]" /> },
+  { name: 'Node', icon: <BiLogoNodejs className="text-[#5FA04E]" /> },
+  { name: 'Python', icon: <BiLogoPython className="text-[#3776AB]" /> },
+  {
+    name: 'PowerBI',
+    icon: <LuChartColumn className="h-4 w-4 text-[#F2C811]" />,
+  },
 ]
 
 const senaiTechnologies: EducationModalTechItem[] = [
-  { name: 'C#', icon: <TbBrandCSharp className="text-[#239120]" /> },
+  { name: 'Python', icon: <BiLogoPython className="text-[#3776AB]" /> },
   { name: 'JavaScript', icon: <BiLogoJavascript className="text-[#F7DF1E]" /> },
-  { name: 'MySQL', icon: <SiMysql className="text-[#4479A1]" /> },
-  { name: 'HTML5', icon: <BiLogoHtml5 className="text-[#E34F26]" /> },
+  { name: 'Java', icon: <BiLogoJava className="text-[#EA2D2E]" /> },
+  { name: 'HTML', icon: <BiLogoHtml5 className="text-[#E34F26]" /> },
   { name: 'CSS3', icon: <BiLogoCss3 className="text-[#1572B6]" /> },
-  { name: 'Git', icon: <BiLogoGit className="text-[#F05032]" /> },
+  { name: 'MySQL', icon: <SiMysql className="text-[#4479A1]" /> },
 ]
 
 export default function About() {
@@ -97,7 +101,10 @@ export default function About() {
         degree={t('about.education.fatec.degree')}
         period={t('about.education.fatec.period')}
         status={t('about.education.fatec.status')}
-        description={t('about.education.fatec.description')}
+        paragraphs={[
+          t('about.education.fatec.paragraph1'),
+          t('about.education.fatec.paragraph2'),
+        ]}
         technologiesTitle={t('about.education.fatec.technologiesTitle')}
         technologies={fatecTechnologies}
       />,
@@ -111,7 +118,10 @@ export default function About() {
         degree={t('about.education.senai.degree')}
         period={t('about.education.senai.period')}
         status={t('about.education.senai.status')}
-        description={t('about.education.senai.description')}
+        paragraphs={[
+          t('about.education.senai.paragraph1'),
+          t('about.education.senai.paragraph2'),
+        ]}
         technologiesTitle={t('about.education.senai.technologiesTitle')}
         technologies={senaiTechnologies}
       />,
@@ -127,6 +137,9 @@ export default function About() {
         score={t('about.certificates.toeic.score')}
         level={t('about.certificates.toeic.level')}
         description={t('about.certificates.toeic.description')}
+        imageUrl="/toeic.jpeg"
+        imageAlt={t('about.certificates.toeic.imageAlt')}
+        imageCaption={t('about.certificates.toeic.imageCaption')}
       />,
     )
   }

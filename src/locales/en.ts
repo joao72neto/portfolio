@@ -37,8 +37,10 @@ export const en: Dictionary = {
         degree: 'Systems Analysis and Development',
         period: '02/2022 - 07/2026',
         status: 'Higher Education Completed',
-        description:
-          'Higher education degree in technology with a solid foundation in software engineering, database modeling, systems architecture, and full stack development. Throughout the program, hands-on projects were delivered applying design patterns, clean code principles, API integrations, and agile methodologies.',
+        paragraph1:
+          'During my degree, I worked with several programming languages and learned core software engineering concepts and processes. One of my main academic projects was in data: we normalized data from a car dealership, modeled the database in Oracle, and collaborated with a class from Pennsylvania. We delivered a data audit, strategic queries, procedures to automate database routines, and a Power BI dashboard to generate insights.',
+        paragraph2:
+          'I also built a full stack e-commerce app in the Software Engineering Lab course, with requirements gathering, documentation, and automated tests, with the professor acting as the client. For my capstone project, two classmates and I developed a full stack PoC of a freelance platform for designers, deployed on free-tier infrastructure. Before building it, we interviewed a designer to understand the pain points in the field and define the requirements.',
         technologiesTitle: 'Core Technologies & Tools',
       },
       senai: {
@@ -46,8 +48,10 @@ export const en: Dictionary = {
         degree: 'Technical Degree in Systems Development',
         period: '2021 - 2022',
         status: 'Completed',
-        description:
-          'Technical education focused on core programming principles, logic, algorithms, data structures, and relational databases. Developed practical applications focusing on version control, engineering best practices, and problem solving.',
+        paragraph1:
+          'Technical program focused on programming fundamentals, development logic, algorithms, and relational databases. Throughout the course, I solved a variety of programming logic exercises in Portugol and Python.',
+        paragraph2:
+          'After building that foundation, I worked on data persistence with relational databases (MySQL), from modeling through integration with the application. The final project was a web application with CRUD operations, built with Java and JSP, using HTML, CSS, and JavaScript for page structure, styling, and logic.',
         technologiesTitle: 'Core Technologies & Tools',
       },
     },
@@ -60,6 +64,9 @@ export const en: Dictionary = {
         level: 'CEFR B2',
         description:
           'The TOEIC® Listening and Reading is an international standardized certification by ETS that assesses English language proficiency in global corporate and professional environments. A score of 920 out of 990 demonstrates advanced listening and reading comprehension, enabling effective communication in meetings, technical writing, and collaboration in international teams.',
+        imageAlt:
+          'Official TOEIC® Listening and Reading certificate of João Salvador Neto',
+        imageCaption: 'Click on the image to view in high resolution',
       },
     },
   },

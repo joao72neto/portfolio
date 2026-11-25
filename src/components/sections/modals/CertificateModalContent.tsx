@@ -7,6 +7,9 @@ export interface CertificateModalContentProps {
   score?: string
   level?: string
   description: string
+  imageUrl?: string
+  imageAlt?: string
+  imageCaption?: string
 }
 
 export function CertificateModalContent({
@@ -16,6 +19,9 @@ export function CertificateModalContent({
   score,
   level,
   description,
+  imageUrl,
+  imageAlt,
+  imageCaption,
 }: CertificateModalContentProps) {
   return (
     <div className="flex flex-col text-left">
@@ -64,6 +70,33 @@ export function CertificateModalContent({
           {description}
         </p>
       </div>
+
+      {/* Certificate Image */}
+      {imageUrl && (
+        <div className="mt-4 flex flex-col gap-2">
+          <div className="overflow-hidden rounded-xl border border-border/60 bg-muted/20">
+            <a
+              href={imageUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="block cursor-zoom-in"
+              title={imageCaption ?? imageAlt ?? title}
+            >
+              <img
+                src={imageUrl}
+                alt={imageAlt ?? title}
+                className="w-full h-auto object-contain rounded-lg hover:scale-[1.01] transition-transform duration-200"
+                loading="lazy"
+              />
+            </a>
+          </div>
+          {imageCaption && (
+            <span className="text-xs text-muted-foreground/70 italic text-center">
+              {imageCaption}
+            </span>
+          )}
+        </div>
+      )}
     </div>
   )
 }

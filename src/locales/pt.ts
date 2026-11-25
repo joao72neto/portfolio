@@ -37,8 +37,10 @@ export const pt: Dictionary = {
         degree: 'Análise e Desenvolvimento de Sistemas',
         period: '02/2022 - 07/2026',
         status: 'Graduação Tecnológica Concluída',
-        description:
-          'Curso superior de tecnologia com sólida base em engenharia de software, modelagem de banco de dados, arquitetura de sistemas e desenvolvimento full stack. Ao longo da graduação, foram desenvolvidos projetos acadêmicos e aplicados padrões de projeto, princípios de clean code, integração de APIs e metodologias ágeis.',
+        paragraph1:
+          'Na minha formação, tive contato com diversas linguagens de programação, além de conceitos e processos de engenharia de software. Um dos principais projetos acadêmicos foi na área de dados: normalizamos dados de uma concessionária de veículos, modelamos o banco em Oracle e colaboramos com uma turma da Pensilvânia. Entregamos auditoria de dados, consultas estratégicas, procedimentos para automatizar rotinas do banco e um dashboard em Power BI para gerar insights.',
+        paragraph2:
+          'Também desenvolvi um e-commerce full stack na disciplina de Laboratório de Engenharia de Software, com requisitos, documentação e testes automatizados, tendo o professor como cliente. No trabalho de graduação, eu e dois colegas criamos uma PoC full stack de uma plataforma de freelancers para designers, publicada em infraestrutura gratuita. Antes de desenvolver, conversamos com um designer para entender as dores da área e definir os requisitos.',
         technologiesTitle: 'Principais Tecnologias & Ferramentas',
       },
       senai: {
@@ -46,8 +48,10 @@ export const pt: Dictionary = {
         degree: 'Técnico em Desenvolvimento de Sistemas',
         period: '2021 - 2022',
         status: 'Formação Técnica Concluída',
-        description:
-          'Formação técnica voltada aos fundamentos de programação, lógica de desenvolvimento, algoritmos, estrutura de dados e bancos de dados relacionais. Desenvolvimento de aplicações práticas com foco em versionamento, boas práticas e resolução de problemas.',
+        paragraph1:
+          'Formação técnica voltada aos fundamentos de programação, lógica de desenvolvimento, algoritmos e bancos de dados relacionais. Durante o curso, resolvi diversos exercícios de lógica de programação em Portugol e Python.',
+        paragraph2:
+          'Depois dessa base, trabalhei com persistência de dados em bancos relacionais (MySQL), da modelagem até a integração com a aplicação. O trabalho final foi uma aplicação web com operações de CRUD, desenvolvida em Java com JSP, usando HTML, CSS e JavaScript para a estrutura, a estilização e a lógica das páginas.',
         technologiesTitle: 'Principais Tecnologias & Ferramentas',
       },
     },
@@ -60,6 +64,9 @@ export const pt: Dictionary = {
         level: 'CEFR B2',
         description:
           'O TOEIC® Listening and Reading é uma certificação internacional padronizada pela ETS que avalia a proficiência em língua inglesa em contextos corporativos e profissionais globais. A pontuação de 920 em 990 pontos valida ampla compreensão auditiva e de leitura, capacidade de conduzir reuniões, redigir documentações técnicas e comunicar-se com desenvoltura no ambiente profissional internacional.',
+        imageAlt:
+          'Certificado oficial TOEIC® Listening and Reading de João Salvador Neto',
+        imageCaption: 'Clique na imagem para visualizar em alta resolução',
       },
     },
   },

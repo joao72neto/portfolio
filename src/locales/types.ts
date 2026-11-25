@@ -22,7 +22,8 @@ export interface EducationItemTexts {
   degree: string
   period: string
   status: string
-  description: string
+  paragraph1: string
+  paragraph2: string
   technologiesTitle: string
 }
 
@@ -33,6 +34,8 @@ export interface CertificateItemTexts {
   score: string
   level: string
   description: string
+  imageAlt: string
+  imageCaption: string
 }
 
 export interface AboutTexts {
