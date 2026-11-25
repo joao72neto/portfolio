@@ -43,6 +43,7 @@ export interface LightTunnelProps extends HTMLAttributes<HTMLDivElement> {
   variation?: number
   lightMode?: boolean
   dpr?: number
+  paused?: boolean
 }
 
 type Settings = {
@@ -81,6 +82,7 @@ type Settings = {
   variation: number
   lightMode: boolean
   dpr?: number
+  paused: boolean
 }
 
 type Program = {
@@ -318,6 +320,7 @@ const LightTunnel = ({
   variation = 0,
   lightMode = false,
   dpr,
+  paused = false,
   className = '',
   style,
   ...rest
@@ -361,6 +364,7 @@ const LightTunnel = ({
     variation,
     lightMode,
     dpr,
+    paused,
   }
   const settingsRef = useRef(settings)
   settingsRef.current = settings
@@ -490,6 +494,10 @@ const LightTunnel = ({
       raf = 0
       if (!visible || document.hidden) return
       const s = settingsRef.current
+      if (s.paused) {
+        last = 0
+        return
+      }
       const dt = last ? clamp((now - last) / 1000, 0.0005, 0.05) : 1 / 60
       last = now
       const motion = reduce ? 0 : 1
@@ -517,7 +525,7 @@ const LightTunnel = ({
     }
 
     const wake = () => {
-      if (!raf && visible && !document.hidden)
+      if (!raf && visible && !document.hidden && !settingsRef.current.paused)
         raf = requestAnimationFrame(frame)
     }
 
@@ -544,12 +552,18 @@ const LightTunnel = ({
 
     const onPointerMove = (event: PointerEvent) => {
       locate(event)
-      wake()
+      if (!settingsRef.current.paused) wake()
     }
 
     const onPointerDown = (event: PointerEvent) => {
       locate(event)
-      if (!pointer.inside || !settingsRef.current.clickSurge || reduce) return
+      if (
+        !pointer.inside ||
+        !settingsRef.current.clickSurge ||
+        settingsRef.current.paused ||
+        reduce
+      )
+        return
       surge.age = 0
       wake()
     }
@@ -588,6 +602,13 @@ const LightTunnel = ({
     let lastDpr = settingsRef.current.dpr
     wakeRef.current = () => {
       const s = settingsRef.current
+      if (s.paused) {
+        if (raf) {
+          cancelAnimationFrame(raf)
+          raf = 0
+        }
+        return
+      }
       if (s.dpr !== lastDpr) {
         lastDpr = s.dpr
         resize()
