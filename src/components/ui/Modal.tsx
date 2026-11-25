@@ -1,7 +1,9 @@
-import { useEffect } from 'react'
+import { useState, useEffect } from 'react'
 import { createPortal } from 'react-dom'
 import { LuX } from 'react-icons/lu'
 import clsx from 'clsx'
+
+const ANIMATION_DURATION_MS = 200
 
 const Modal = ({
   children,
@@ -14,25 +16,58 @@ const Modal = ({
   onClose: () => void
   className?: string
 }) => {
+  const [isMounted, setIsMounted] = useState(isOpen)
+  const [isClosing, setIsClosing] = useState(false)
+
+  // Handle open/close animation lifecycle
+  useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined
+
+    if (isOpen) {
+      setIsMounted(true)
+      setIsClosing(false)
+    } else if (isMounted) {
+      setIsClosing(true)
+      timeoutId = setTimeout(() => {
+        setIsMounted(false)
+        setIsClosing(false)
+      }, ANIMATION_DURATION_MS)
+    }
+
+    return () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId)
+      }
+    }
+  }, [isOpen, isMounted])
+
   // Closing modal when pressing ESC
   useEffect(() => {
-    if (!isOpen) return
+    if (!isOpen || isClosing) return
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose()
     }
 
+    window.addEventListener('keydown', handleKeyDown)
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [isOpen, isClosing, onClose])
+
+  // Lock body scroll while modal is mounted
+  useEffect(() => {
+    if (!isMounted) return
+
     const originalOverflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
-    window.addEventListener('keydown', handleKeyDown)
 
     return () => {
       document.body.style.overflow = originalOverflow
-      window.removeEventListener('keydown', handleKeyDown)
     }
-  }, [isOpen, onClose])
+  }, [isMounted])
 
-  if (!isOpen || typeof document === 'undefined') return null
+  if (!isMounted || typeof document === 'undefined') return null
 
   return createPortal(
     <div
@@ -46,7 +81,9 @@ const Modal = ({
         aria-hidden="true"
         className={clsx(
           'fixed inset-0 bg-background/80 backdrop-blur-sm',
-          'transition-opacity animate-in fade-in duration-200',
+          'motion-reduce:animate-none',
+          !isClosing && 'animate-in fade-in duration-200',
+          isClosing && 'animate-out fade-out duration-200 fill-mode-forwards',
         )}
       />
 
@@ -57,7 +94,10 @@ const Modal = ({
           'rounded-2xl border border-border/80 bg-card p-6 shadow-xl',
           'text-card-foreground',
           'max-h-[85vh] overflow-y-auto',
-          'transition-all duration-200',
+          'motion-reduce:animate-none',
+          !isClosing && 'animate-in fade-in zoom-in-95 duration-200 ease-out',
+          isClosing &&
+            'animate-out fade-out zoom-out-95 duration-200 ease-in fill-mode-forwards',
           className,
         )}
       >
