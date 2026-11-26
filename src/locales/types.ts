@@ -56,9 +56,26 @@ export interface AboutTexts {
   }
 }
 
+export interface ProjectItemTexts {
+  title: string
+  description: string
+  tag: string
+}
+
 export interface ProjectsTexts {
   title: string
   description: string
+  featuredBadge: string
+  featured: {
+    title: string
+    description: string
+    tag: string
+  }
+  items: {
+    jobtrack: ProjectItemTexts
+    ecommerce: ProjectItemTexts
+    freelance: ProjectItemTexts
+  }
   cardPreview: string
   cardTitle: string
   cardDescription: string

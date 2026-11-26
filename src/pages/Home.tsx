@@ -5,9 +5,9 @@ import { RevealBlock } from '#/components/ui/RevealBlock'
 import Section from '#/components/ui/Section'
 import Card from '#/components/ui/Card'
 import SectionHeader from '#/components/ui/SectionHeader'
-import ProjectCard from '#/components/sections/ProjectCard'
 import ExperienceCard from '#/components/sections/ExperienceCard'
 import About from './About'
+import Projects from './Projects'
 
 interface ExperienceItemConfig {
   id: 'senior' | 'fullstack' | 'frontend'
@@ -74,27 +74,7 @@ export default function Home() {
 
       {/* Projects Section */}
       <Section id="projects" nextSection="experience">
-        <Card>
-          <SectionHeader
-            number="02"
-            title={t('projects.title')}
-            description={t('projects.description')}
-          />
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {[1, 2, 3, 4].map((item, idx) => (
-              <RevealBlock key={item} delay={150 + idx * 75}>
-                <ProjectCard
-                  previewText={t('projects.cardPreview', {
-                    number: `0${item}`,
-                  })}
-                  title={t('projects.cardTitle', { number: item })}
-                  description={t('projects.cardDescription')}
-                />
-              </RevealBlock>
-            ))}
-          </div>
-        </Card>
+        <Projects />
       </Section>
 
       {/* Experience Section */}

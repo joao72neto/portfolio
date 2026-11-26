@@ -1,0 +1,105 @@
+import { clsx } from 'clsx'
+import { Card } from '#/components/ui/Card'
+import TechBadge from '#/components/ui/TechBadge'
+import Carousel from '#/components/ui/Carousel/Carousel'
+import { useLanguage } from '#/contexts/LanguageContext'
+import { useTheme } from '#/contexts/ThemeContext'
+import type { ProjectConfig } from '#/data/projectsData'
+
+export interface FeaturedProjectCardProps {
+  project: ProjectConfig
+  className?: string
+}
+
+export function FeaturedProjectCard({
+  project,
+  className,
+}: FeaturedProjectCardProps) {
+  const { t } = useLanguage()
+  const { resolvedTheme } = useTheme()
+
+  return (
+    <Card
+      variant="item"
+      className={clsx(
+        'w-full overflow-hidden',
+        'border border-border/70 bg-card/60 backdrop-blur-sm',
+        'p-5 sm:p-7 md:p-8',
+        className,
+      )}
+    >
+      <div
+        className={clsx(
+          'grid grid-cols-1 lg:grid-cols-2',
+          'items-center gap-6 sm:gap-8 lg:gap-10',
+        )}
+      >
+        {/* Left Column: Details */}
+        <div className={clsx('flex flex-col', 'gap-3 sm:gap-4')}>
+          <div>
+            <span
+              className={clsx(
+                'inline-block px-3 py-1',
+                'rounded-full bg-primary/10',
+                'text-xs font-semibold tracking-wide text-primary',
+              )}
+            >
+              {t('projects.featuredBadge')}
+            </span>
+          </div>
+
+          <h3
+            className={clsx(
+              'text-2xl sm:text-3xl font-bold tracking-tight',
+              'text-foreground',
+            )}
+          >
+            {t(project.titleKey)}
+          </h3>
+
+          <p
+            className={clsx(
+              'text-sm sm:text-base leading-relaxed',
+              'text-muted-foreground',
+            )}
+          >
+            {t(project.descriptionKey)}
+          </p>
+
+          {/* Technology Badges */}
+          <div className={clsx('flex flex-wrap gap-2 pt-2')}>
+            {project.technologies.map((tech) => (
+              <TechBadge key={tech} className="text-xs">
+                {tech}
+              </TechBadge>
+            ))}
+          </div>
+        </div>
+
+        {/* Right Column: Autoplay Carousel */}
+        <div
+          className={clsx('relative w-full', 'overflow-hidden rounded-xl')}
+          onPointerDown={(e) => e.stopPropagation()}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <Carousel
+            items={project.images}
+            baseWidth="100%"
+            aspectRatio={16 / 9}
+            effect="tilt"
+            indicator="bars"
+            arrows={false}
+            loop={true}
+            autoplay={true}
+            autoplayDelay={3500}
+            pauseOnHover={true}
+            draggable={true}
+            theme={resolvedTheme}
+          />
+        </div>
+      </div>
+    </Card>
+  )
+}
+
+export default FeaturedProjectCard

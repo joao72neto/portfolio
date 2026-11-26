@@ -74,6 +74,33 @@ export const pt: Dictionary = {
     title: 'Projetos',
     description:
       'Uma amostra dos projetos desenvolvidos e iniciativas em destaque.',
+    featuredBadge: 'Projeto em Destaque',
+    featured: {
+      title: 'Flowmodoro',
+      description:
+        'Aplicativo de foco e produtividade offline-first para Web e Android. Integra temporizador Pomodoro adaptativo com registro de métricas de estudo, funcionando 100% no dispositivo do usuário sem dependência de rede.',
+      tag: 'React · TypeScript · PWA · Tailwind',
+    },
+    items: {
+      jobtrack: {
+        title: 'Job Track',
+        description:
+          'PWA para organizar e acompanhar candidaturas a vagas de tecnologia em formato Kanban, com métricas de conversão e armazenamento local seguro.',
+        tag: 'React · TypeScript · Dexie.js',
+      },
+      ecommerce: {
+        title: 'E-Commerce Full Stack',
+        description:
+          'Plataforma completa de comércio eletrônico com catálogo de produtos, carrinho reativo, autenticação JWT e backend robusto com cobertura de testes automatizados.',
+        tag: 'Spring Boot · React · MySQL',
+      },
+      freelance: {
+        title: 'Freelance Platform PoC',
+        description:
+          'Prova de conceito de uma plataforma de contratação sob demanda para designers freelancers, com fluxo de propostas, portfólio integrado e dashboard do cliente.',
+        tag: 'Java · React · Tailwind CSS',
+      },
+    },
     cardPreview: 'Preview do Projeto {{number}}',
     cardTitle: 'Projeto em Destaque {{number}}',
     cardDescription:

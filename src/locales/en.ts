@@ -74,6 +74,33 @@ export const en: Dictionary = {
     title: 'Projects',
     description:
       'A showcase of recent projects, architectures, and featured initiatives.',
+    featuredBadge: 'Featured Project',
+    featured: {
+      title: 'Flowmodoro',
+      description:
+        'Offline-first focus and productivity app for Web and Android. Combines an adaptive Pomodoro timer with study metrics tracking, running 100% on-device with zero network dependency.',
+      tag: 'React · TypeScript · PWA · Tailwind',
+    },
+    items: {
+      jobtrack: {
+        title: 'Job Track',
+        description:
+          'PWA for organizing and tracking tech job applications in a Kanban layout, with conversion metrics and secure local storage.',
+        tag: 'React · TypeScript · Dexie.js',
+      },
+      ecommerce: {
+        title: 'Full Stack E-Commerce',
+        description:
+          'Complete e-commerce platform with product catalog, reactive cart, JWT authentication, and a robust backend with automated test coverage.',
+        tag: 'Spring Boot · React · MySQL',
+      },
+      freelance: {
+        title: 'Freelance Platform PoC',
+        description:
+          'Proof of concept of an on-demand hiring platform for freelance designers, featuring proposal workflows, integrated portfolios, and a client dashboard.',
+        tag: 'Java · React · Tailwind CSS',
+      },
+    },
     cardPreview: 'Project {{number}} Preview',
     cardTitle: 'Featured Project {{number}}',
     cardDescription:
