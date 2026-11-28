@@ -43,6 +43,7 @@ export function ProjectCard({
     >
       {/* Thumbnail: Interactive Image Carousel */}
       <div
+        data-nested-carousel
         className={clsx(
           'relative w-full mb-4',
           'overflow-hidden rounded-lg',

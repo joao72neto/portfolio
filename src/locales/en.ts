@@ -144,5 +144,7 @@ export const en: Dictionary = {
     scrollNext: 'Scroll to next section',
     sectionIndicator: 'Section indicator',
     scrollToSection: 'Scroll to {{section}} section',
+    previousSlide: 'Previous slide',
+    nextSlide: 'Next slide',
   },
 }

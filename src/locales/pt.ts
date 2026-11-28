@@ -145,5 +145,7 @@ export const pt: Dictionary = {
     scrollNext: 'Avançar para a próxima seção',
     sectionIndicator: 'Indicador de seções',
     scrollToSection: 'Ir para seção {{section}}',
+    previousSlide: 'Slide anterior',
+    nextSlide: 'Próximo slide',
   },
 }

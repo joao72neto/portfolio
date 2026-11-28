@@ -112,6 +112,8 @@ export interface AriaTexts {
   scrollNext: string
   sectionIndicator: string
   scrollToSection: string
+  previousSlide: string
+  nextSlide: string
 }
 
 export interface Dictionary {
