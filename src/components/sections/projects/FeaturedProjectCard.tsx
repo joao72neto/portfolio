@@ -85,7 +85,7 @@ export function FeaturedProjectCard({
           <Carousel
             items={project.images}
             baseWidth="100%"
-            aspectRatio={16 / 9}
+            aspectRatio={16 / 10}
             effect="tilt"
             indicator="bars"
             arrows={false}

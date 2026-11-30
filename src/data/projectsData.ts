@@ -51,18 +51,33 @@ export const standardProjects: ProjectConfig[] = [
     images: [
       {
         id: 'jobtrack-1',
-        image: '/projects/jobtrack-1.png',
-        alt: 'Job Track Kanban board preview',
+        image: '/projects/jobtrack/home.png',
+        alt: 'Job Track home view',
       },
       {
         id: 'jobtrack-2',
-        image: '/projects/jobtrack-2.png',
-        alt: 'Job Track application details view',
+        image: '/projects/jobtrack/home-authenticated.png',
+        alt: 'Job Track application auth view',
       },
       {
         id: 'jobtrack-3',
-        image: '/projects/jobtrack-3.png',
-        alt: 'Job Track statistics dashboard',
+        image: '/projects/jobtrack/home-populated.png',
+        alt: 'Job Track populated view',
+      },
+      {
+        id: 'jobtrack-4',
+        image: '/projects/jobtrack/searchbar.png',
+        alt: 'Job Track searchbar working',
+      },
+      {
+        id: 'jobtrack-5',
+        image: '/projects/jobtrack/create-modal.png',
+        alt: 'Job Track create modal',
+      },
+      {
+        id: 'jobtrack-6',
+        image: '/projects/jobtrack/details-modal.png',
+        alt: 'Job Track create modal',
       },
     ],
   },
