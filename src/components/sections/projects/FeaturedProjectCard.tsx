@@ -5,6 +5,8 @@ import Carousel from '#/components/ui/Carousel/Carousel'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { useTheme } from '#/contexts/ThemeContext'
 import type { ProjectConfig } from '#/data/projectsData'
+import { useDragScroll } from '#/hooks/useDragScroll'
+import { useIsDesktop } from '#/hooks/useIsDesktop'
 
 export interface FeaturedProjectCardProps {
   project: ProjectConfig
@@ -17,6 +19,9 @@ export function FeaturedProjectCard({
 }: FeaturedProjectCardProps) {
   const { t } = useLanguage()
   const { resolvedTheme } = useTheme()
+
+  const { ref, handlers } = useDragScroll<HTMLDivElement>()
+  const isDesktop = useIsDesktop()
 
   return (
     <Card
@@ -67,7 +72,16 @@ export function FeaturedProjectCard({
           </p>
 
           {/* Technology Badges */}
-          <div className={clsx('flex flex-wrap gap-2 pt-2')}>
+          <div
+            ref={ref}
+            {...handlers}
+            className={clsx(
+              'flex gap-2 pt-2 px-1 pb-1',
+              isDesktop ? 'flex-wrap' : 'flex-nonwrap',
+              'overflow-x-auto overscroll-x-contain',
+              'scrollbar-none [&::-webkit-scrollbar]:hidden',
+            )}
+          >
             {project.technologies.map((tech) => (
               <TechBadge key={tech} className="text-xs">
                 {tech}

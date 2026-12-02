@@ -11,7 +11,7 @@ export function TechBadge({ children, icon, className }: TechBadgeProps) {
     <div
       className={clsx(
         'inline-flex items-center gap-2',
-        'px-3.5 py-1.5 rounded-xl',
+        'px-3.5 py-1.5 rounded-xl shrink-0',
         'border border-border/60 bg-secondary/70 backdrop-blur-xs',
         'text-xs sm:text-sm font-medium text-foreground/90',
         'transition-all duration-200 select-none',

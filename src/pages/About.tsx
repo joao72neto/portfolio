@@ -28,6 +28,8 @@ import { GrOracle } from 'react-icons/gr'
 import { TbSql } from 'react-icons/tb'
 import { LuUser, LuChartColumn } from 'react-icons/lu'
 import { useModal } from '#/contexts/ModalContext'
+import { useDragScroll } from '#/hooks/useDragScroll'
+import { useIsDesktop } from '#/hooks/useIsDesktop'
 
 interface TechItem {
   name: string
@@ -144,6 +146,9 @@ export default function About() {
     )
   }
 
+  const { ref, handlers } = useDragScroll<HTMLDivElement>()
+  const isDesktop = useIsDesktop()
+
   return (
     <>
       <Card>
@@ -225,7 +230,14 @@ export default function About() {
                 {t('about.skillsTitle')}
               </SectionSubtitle>
               <div
-                className="flex flex-wrap gap-2.5 items-center"
+                ref={ref}
+                {...handlers}
+                className={clsx(
+                  'flex gap-2.5 items-center p-1',
+                  isDesktop ? 'flex-wrap' : 'flex-nonwrap',
+                  'overflow-x-auto overscroll-x-contain',
+                  'scrollbar-none [&::-webkit-scrollbar]:hidden',
+                )}
                 role="list"
                 aria-label={t('about.skillsTitle')}
               >
