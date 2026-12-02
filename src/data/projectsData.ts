@@ -19,24 +19,33 @@ export const featuredProject: ProjectConfig = {
   images: [
     {
       id: 'flowmodoro-1',
-      title: 'Flowmodoro - Focus Timer',
-      description: 'Pomodoro timer with adaptive intervals',
-      image: '/projects/flowmodoro-1.png',
-      alt: 'Flowmodoro Focus Timer interface',
+      image: '/projects/flowmodoro/fld-home.png',
+      alt: 'Flowmodoro - home view',
     },
     {
       id: 'flowmodoro-2',
-      title: 'Flowmodoro - Analytics',
-      description: 'Productivity metrics and study streaks',
-      image: '/projects/flowmodoro-2.png',
-      alt: 'Flowmodoro study analytics view',
+      image: '/projects/flowmodoro/fld-timer-running.png',
+      alt: 'Flowmodoro - Timer running',
     },
     {
-      id: 'flowmodoro-3',
-      title: 'Flowmodoro - Offline Storage',
-      description: 'Local on-device persistence with IndexedDB',
-      image: '/projects/flowmodoro-3.png',
-      alt: 'Flowmodoro offline storage dashboard',
+      id: 'flowmodoro-4',
+      image: '/projects/flowmodoro/fld-projects.png',
+      alt: 'Flowmodoro - Home authenticated',
+    },
+    {
+      id: 'flowmodoro-5',
+      image: '/projects/flowmodoro/fld-sessions.png',
+      alt: 'Flowmodoro - Sessions',
+    },
+    {
+      id: 'flowmodoro-6',
+      image: '/projects/flowmodoro/fld-home-light-theme.png',
+      alt: 'Flowmodoro - Light theme',
+    },
+    {
+      id: 'flowmodoro-7',
+      image: '/projects/flowmodoro/fld-sidebar-light-theme.png',
+      alt: 'Flowmodoro - Light theme',
     },
   ],
 }
@@ -51,32 +60,27 @@ export const standardProjects: ProjectConfig[] = [
     images: [
       {
         id: 'jobtrack-1',
-        image: '/projects/jobtrack/home.png',
+        image: '/projects/jobtrack/jbt-home.png',
         alt: 'Job Track home view',
       },
       {
         id: 'jobtrack-2',
-        image: '/projects/jobtrack/home-authenticated.png',
+        image: '/projects/jobtrack/jbt-home-authenticated.png',
         alt: 'Job Track application auth view',
       },
       {
         id: 'jobtrack-3',
-        image: '/projects/jobtrack/home-populated.png',
+        image: '/projects/jobtrack/jbt-home-populated.png',
         alt: 'Job Track populated view',
       },
       {
         id: 'jobtrack-4',
-        image: '/projects/jobtrack/searchbar.png',
-        alt: 'Job Track searchbar working',
-      },
-      {
-        id: 'jobtrack-5',
-        image: '/projects/jobtrack/create-modal.png',
+        image: '/projects/jobtrack/jbt-create-modal.png',
         alt: 'Job Track create modal',
       },
       {
-        id: 'jobtrack-6',
-        image: '/projects/jobtrack/details-modal.png',
+        id: 'jobtrack-5',
+        image: '/projects/jobtrack/jbt-details-modal.png',
         alt: 'Job Track create modal',
       },
     ],
@@ -90,8 +94,38 @@ export const standardProjects: ProjectConfig[] = [
     images: [
       {
         id: 'ecommerce-1',
-        image: '/projects/ecommerce-1.png',
-        alt: 'E-Commerce catalog view',
+        image: '/projects/weblibrary/wbl-ai-assistent.png',
+        alt: 'E-Commerce AI assistent chatbot',
+      },
+      {
+        id: 'ecommerce-2',
+        image: '/projects/weblibrary/wbl-book-details.png',
+        alt: 'E-Commerce book details',
+      },
+      {
+        id: 'ecommerce-3',
+        image: '/projects/weblibrary/wbl-cart.png',
+        alt: 'E-Commerce cart',
+      },
+      {
+        id: 'ecommerce-4',
+        image: '/projects/weblibrary/wbl-sidebar.png',
+        alt: 'E-Commerce sidebar options',
+      },
+      {
+        id: 'ecommerce-5',
+        image: '/projects/weblibrary/wbl-client-profile.png',
+        alt: 'E-Commerce client profile',
+      },
+      {
+        id: 'ecommerce-6',
+        image: '/projects/weblibrary/wbl-clients-management.png',
+        alt: 'E-Commerce clients management',
+      },
+      {
+        id: 'ecommerce-7',
+        image: '/projects/weblibrary/wbl-sales-history.png',
+        alt: 'E-Commerce sales history',
       },
     ],
   },
@@ -104,13 +138,43 @@ export const standardProjects: ProjectConfig[] = [
     images: [
       {
         id: 'freelance-1',
-        image: '/projects/freelance-1.png',
-        alt: 'Freelance platform marketplace preview',
+        image: '/projects/quickdraft/qdf-home.png',
+        alt: 'Quick Draft - Home view',
       },
       {
         id: 'freelance-2',
-        image: '/projects/freelance-2.png',
-        alt: 'Freelance platform proposal workflow',
+        image: '/projects/quickdraft/qdf-freelancer-profile.png',
+        alt: 'Quick Draft - Freelancer profile',
+      },
+      {
+        id: 'freelance-3',
+        image: '/projects/quickdraft/qdf-services.png',
+        alt: 'Quick Draft - Services',
+      },
+      {
+        id: 'freelance-4',
+        image: '/projects/quickdraft/qdf-freelancer-service-details.png',
+        alt: 'Quick Draft - Freelancer service details',
+      },
+      {
+        id: 'freelance-5',
+        image: '/projects/quickdraft/qdf-proposal.png',
+        alt: 'Quick Draft - Freelancer proposal',
+      },
+      {
+        id: 'freelance-6',
+        image: '/projects/quickdraft/qdf-client-profile.png',
+        alt: 'Quick Draft - Client profile',
+      },
+      {
+        id: 'freelance-7',
+        image: '/projects/quickdraft/qdf-client-service-details.png',
+        alt: 'Quick Draft - Client - Service details',
+      },
+      {
+        id: 'freelance-8',
+        image: '/projects/quickdraft/qdf-chat.png',
+        alt: 'Quick Draft - Chat',
       },
     ],
   },
