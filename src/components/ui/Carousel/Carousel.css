@@ -271,6 +271,7 @@
 
 .carousel-dots {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
 }
 
@@ -299,6 +300,10 @@
 .carousel-dot.is-active .carousel-dot-mark {
   background: var(--carousel-ink);
   transform: scale(1.2);
+}
+
+.carousel-dot.is-edge .carousel-dot-mark {
+  transform: scale(0.72);
 }
 
 .carousel-bars {

@@ -17,6 +17,8 @@ import {
   Timer02Icon,
 } from '@hugeicons/core-free-icons'
 
+import { clsx } from 'clsx'
+
 import './Carousel.css'
 
 export interface CarouselItem {
@@ -40,6 +42,7 @@ export interface CarouselProps {
   frame?: boolean
   effect?: 'tilt' | 'slide' | 'scale' | 'fade' | 'cube'
   indicator?: 'dots' | 'bars' | 'counter' | 'none'
+  maxDots?: number
   arrows?: boolean
   autoplay?: boolean
   autoplayDelay?: number
@@ -314,6 +317,7 @@ export default function Carousel({
   frame = true,
   effect = 'tilt',
   indicator = 'dots',
+  maxDots = 4,
   arrows = false,
   autoplay = false,
   autoplayDelay = 3000,
@@ -798,6 +802,16 @@ export default function Carousel({
         : undefined
   const mask = clipped ? edgeMask(inset) : undefined
 
+  const safeMaxDots = Math.max(1, maxDots)
+  const visibleDots = Math.min(count, safeMaxDots)
+  const dotWindowStart =
+    count > visibleDots
+      ? Math.max(
+          0,
+          Math.min(active - Math.floor(visibleDots / 2), count - visibleDots),
+        )
+      : 0
+
   const controlsNode = controls ? (
     <div className="carousel-controls" style={{ width: cardWidth }}>
       {arrows && (
@@ -814,18 +828,32 @@ export default function Carousel({
 
       {indicator === 'dots' && (
         <div className="carousel-dots">
-          {items.map((_, index) => (
-            <button
-              key={index}
-              type="button"
-              className={`carousel-dot${index === active ? ' is-active' : ''}`}
-              aria-label={`Go to slide ${index + 1}`}
-              aria-current={index === active ? 'true' : undefined}
-              onClick={() => engineRef.current?.goTo(index)}
-            >
-              <span className="carousel-dot-mark" />
-            </button>
-          ))}
+          {Array.from({ length: visibleDots }, (_, offset) => {
+            const slideIndex = dotWindowStart + offset
+            const isActive = slideIndex === active
+            const isEdge =
+              !isActive &&
+              ((offset === 0 && dotWindowStart > 0) ||
+                (offset === visibleDots - 1 &&
+                  dotWindowStart + visibleDots < count))
+
+            return (
+              <button
+                key={slideIndex}
+                type="button"
+                className={clsx(
+                  'carousel-dot',
+                  isActive && 'is-active',
+                  isEdge && 'is-edge',
+                )}
+                aria-label={`Go to slide ${slideIndex + 1}`}
+                aria-current={isActive ? 'true' : undefined}
+                onClick={() => engineRef.current?.goTo(slideIndex)}
+              >
+                <span className="carousel-dot-mark" />
+              </button>
+            )
+          })}
         </div>
       )}
 
