@@ -5,6 +5,7 @@ import Carousel from '#/components/ui/Carousel/Carousel'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { useTheme } from '#/contexts/ThemeContext'
 import type { ProjectConfig } from '#/data/projectsData'
+import { useDragScroll } from '#/hooks/useDragScroll'
 
 export interface ProjectCardProps {
   project?: ProjectConfig
@@ -29,6 +30,8 @@ export function ProjectCard({
     ? t(project.descriptionKey)
     : (description ?? '')
   const images = project?.images ?? []
+
+  const { ref, handlers } = useDragScroll<HTMLDivElement>()
 
   return (
     <Card
@@ -99,9 +102,21 @@ export function ProjectCard({
 
         {/* Technology Tags */}
         {project?.technologies && (
-          <div className={clsx('mt-auto flex flex-wrap gap-1.5 pt-2')}>
-            {project.technologies.slice(0, 3).map((tech) => (
-              <TechBadge key={tech} className="text-[11px] px-2 py-0.5">
+          <div
+            ref={ref}
+            {...handlers}
+            data-nested-carousel
+            className={clsx(
+              'mt-auto flex flex-nowrap gap-1.5 px-1 pb-1 pt-2',
+              'overflow-x-auto overscroll-x-contain',
+              'scrollbar-none [&::-webkit-scrollbar]:hidden',
+            )}
+          >
+            {project.technologies.map((tech) => (
+              <TechBadge
+                key={tech}
+                className="shrink-0 whitespace-nowrap text-[11px] px-2 py-0.5"
+              >
                 {tech}
               </TechBadge>
             ))}

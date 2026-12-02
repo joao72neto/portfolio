@@ -78,27 +78,27 @@ export const en: Dictionary = {
     featured: {
       title: 'Flowmodoro',
       description:
-        'Offline-first focus and productivity app for Web and Android. Combines an adaptive Pomodoro timer with study metrics tracking, running 100% on-device with zero network dependency.',
-      tag: 'React · TypeScript · PWA · Tailwind',
+        "Full stack productivity app (web and Android) that balances focus and rest by calculating break intervals from each session's length. It's offline-first: it works without internet and syncs when the connection is back. On Android, the timer runs in the background with a notification when the break ends.",
+      tag: 'React · TypeScript · Tailwind CSS · Spring Boot · PostgreSQL · Dexie.js · Kotlin',
     },
     items: {
       jobtrack: {
         title: 'Job Track',
         description:
-          'PWA for organizing and tracking tech job applications in a Kanban layout, with conversion metrics and secure local storage.',
-        tag: 'React · TypeScript · Dexie.js',
+          'PWA built to keep track of my job applications during my job search. It lets me add job listings, filter them by status (Applied, Interview, Approved, Rejected...) and sync the data with Google Drive via OAuth.',
+        tag: 'Next.js · TypeScript · Tailwind CSS · Google OAuth 2.0',
       },
       ecommerce: {
-        title: 'Full Stack E-Commerce',
+        title: 'WebLibrary',
         description:
-          'Complete e-commerce platform with product catalog, reactive cart, JWT authentication, and a robust backend with automated test coverage.',
-        tag: 'Spring Boot · React · MySQL',
+          "WebLibrary is a book e-commerce platform built for the Software Engineering Lab course at Fatec Mogi das Cruzes. It lets users manage books, customers, and sales, and features an AI chatbot (Gemini) that recommends books based on the system's own data.",
+        tag: 'JavaScript · Node.js · MySQL',
       },
       freelance: {
-        title: 'Freelance Platform PoC',
+        title: 'QuickDraft',
         description:
-          'Proof of concept of an on-demand hiring platform for freelance designers, featuring proposal workflows, integrated portfolios, and a client dashboard.',
-        tag: 'Java · React · Tailwind CSS',
+          'QuickDraft is a freelance platform built as my graduation project at Fatec Mogi das Cruzes. It brings together profiles and portfolios, proposals, reviews, and chat between clients and freelancers.',
+        tag: 'React · ASP.NET · TypeScript · PostgreSQL · Tailwind CSS',
       },
     },
     cardPreview: 'Project {{number}} Preview',

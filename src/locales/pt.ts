@@ -78,27 +78,27 @@ export const pt: Dictionary = {
     featured: {
       title: 'Flowmodoro',
       description:
-        'Aplicativo de foco e produtividade offline-first para Web e Android. Integra temporizador Pomodoro adaptativo com registro de métricas de estudo, funcionando 100% no dispositivo do usuário sem dependência de rede.',
-      tag: 'React · TypeScript · PWA · Tailwind',
+        'Aplicação full stack de produtividade (web e Android) que equilibra foco e descanso, calculando os intervalos a partir do tempo de cada sessão. É offline-first: funciona sem internet e sincroniza quando a conexão volta. No Android, o timer roda em segundo plano com notificação ao fim da pausa.',
+      tag: 'React · TypeScript · Tailwind CSS · Spring Boot · PostgreSQL · Dexie.js · Kotlin',
     },
     items: {
       jobtrack: {
         title: 'Job Track',
         description:
-          'PWA para organizar e acompanhar candidaturas a vagas de tecnologia em formato Kanban, com métricas de conversão e armazenamento local seguro.',
-        tag: 'React · TypeScript · Dexie.js',
+          'PWA criado para organizar minhas candidaturas durante a busca de emprego. Permite cadastrar vagas, filtrar por status (Aplicado, Entrevista, Aprovado, Reprovado...) e sincronizar os dados com o Google Drive via OAuth.',
+        tag: 'Next.js · TypeScript · Tailwind CSS · Google OAuth 2.0',
       },
       ecommerce: {
-        title: 'E-Commerce Full Stack',
+        title: 'WebLibrary',
         description:
-          'Plataforma completa de comércio eletrônico com catálogo de produtos, carrinho reativo, autenticação JWT e backend robusto com cobertura de testes automatizados.',
-        tag: 'Spring Boot · React · MySQL',
+          'WebLibrary é um e-commerce de livros feito na disciplina de Laboratório de Engenharia de Software da Fatec Mogi das Cruzes. Permite gerenciar livros, clientes e vendas, e conta com um chatbot de IA (Gemini) que recomenda livros com base nos dados do sistema.',
+        tag: 'JavaScript · Node.js · MySQL',
       },
       freelance: {
-        title: 'Freelance Platform PoC',
+        title: 'QuickDraft',
         description:
-          'Prova de conceito de uma plataforma de contratação sob demanda para designers freelancers, com fluxo de propostas, portfólio integrado e dashboard do cliente.',
-        tag: 'Java · React · Tailwind CSS',
+          'QuickDraft é uma plataforma de trabalho freelancer, feita como Trabalho de Graduação da Fatec Mogi das Cruzes. Reúne perfis e portfólios, propostas, avaliações e chat entre clientes e freelancers.',
+        tag: 'React · ASP.NET · TypeScript · PostgreSQL · Tailwind CSS',
       },
     },
     cardPreview: 'Preview do Projeto {{number}}',

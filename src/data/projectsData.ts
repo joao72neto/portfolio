@@ -15,7 +15,15 @@ export const featuredProject: ProjectConfig = {
   titleKey: 'projects.featured.title',
   descriptionKey: 'projects.featured.description',
   tagKey: 'projects.featured.tag',
-  technologies: ['React', 'TypeScript', 'PWA', 'Tailwind CSS'],
+  technologies: [
+    'React',
+    'TypeScript',
+    'Tailwind CSS',
+    'Spring Boot',
+    'PostgreSQL',
+    'Dexie.js',
+    'Kotlin',
+  ],
   images: [
     {
       id: 'flowmodoro-1',
@@ -56,7 +64,12 @@ export const standardProjects: ProjectConfig[] = [
     titleKey: 'projects.items.jobtrack.title',
     descriptionKey: 'projects.items.jobtrack.description',
     tagKey: 'projects.items.jobtrack.tag',
-    technologies: ['React', 'TypeScript', 'Dexie.js', 'Tailwind'],
+    technologies: [
+      'Next.js',
+      'TypeScript',
+      'Tailwind CSS',
+      'Google OAuth 2.0',
+    ],
     images: [
       {
         id: 'jobtrack-1',
@@ -90,7 +103,7 @@ export const standardProjects: ProjectConfig[] = [
     titleKey: 'projects.items.ecommerce.title',
     descriptionKey: 'projects.items.ecommerce.description',
     tagKey: 'projects.items.ecommerce.tag',
-    technologies: ['Spring Boot', 'React', 'MySQL', 'JWT'],
+    technologies: ['JavaScript', 'Node.js', 'MySQL'],
     images: [
       {
         id: 'ecommerce-1',
@@ -134,7 +147,13 @@ export const standardProjects: ProjectConfig[] = [
     titleKey: 'projects.items.freelance.title',
     descriptionKey: 'projects.items.freelance.description',
     tagKey: 'projects.items.freelance.tag',
-    technologies: ['React', 'Java', 'Tailwind CSS', 'REST API'],
+    technologies: [
+      'React',
+      'ASP.NET',
+      'TypeScript',
+      'PostgreSQL',
+      'Tailwind CSS',
+    ],
     images: [
       {
         id: 'freelance-1',
