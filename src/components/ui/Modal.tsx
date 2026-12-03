@@ -80,7 +80,7 @@ const Modal = ({
         onClick={onClose}
         aria-hidden="true"
         className={clsx(
-          'fixed inset-0 bg-background/80 backdrop-blur-sm',
+          'fixed inset-0 bg-background/90',
           'motion-reduce:animate-none',
           !isClosing && 'animate-in fade-in duration-200',
           isClosing && 'animate-out fade-out duration-200 fill-mode-forwards',

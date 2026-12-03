@@ -39,7 +39,7 @@ export function ProjectCard({
       className={clsx(
         'flex flex-col h-full w-full',
         'p-4 sm:p-5',
-        'border border-border/60 bg-card/60 backdrop-blur-sm',
+        'border border-border/60 bg-card',
         'transition-all duration-200 hover:border-border',
         className,
       )}

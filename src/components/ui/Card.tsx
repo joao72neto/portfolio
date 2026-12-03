@@ -34,7 +34,7 @@ export function Card({
       }
       className={clsx(
         variant === 'section' && [
-          'rounded-2xl border border-border/50 bg-card/90 backdrop-blur-md',
+          'rounded-2xl border border-border/50 bg-card',
           'p-6 sm:p-8 md:p-12',
           'shadow-sm transition-colors',
         ],

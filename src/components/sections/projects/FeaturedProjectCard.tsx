@@ -28,7 +28,7 @@ export function FeaturedProjectCard({
       variant="item"
       className={clsx(
         'w-full overflow-hidden',
-        'border border-border/70 bg-card/60 backdrop-blur-sm',
+        'border border-border/70 bg-card',
         'p-5 sm:p-7 md:p-8',
         className,
       )}

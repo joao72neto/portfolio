@@ -84,7 +84,7 @@ export function ProjectsCardsCarousel({
         className={clsx(
           'absolute left-1 sm:-left-3 lg:-left-4 top-1/2 -translate-y-1/2 z-10',
           'flex h-10 w-10 items-center justify-center rounded-full',
-          'border border-border/80 bg-background/80 backdrop-blur-md',
+          'border border-border/80 bg-background',
           'text-foreground shadow-md transition-all duration-200',
           'hover:bg-accent hover:text-accent-foreground hover:border-primary/50 hover:scale-105',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
@@ -102,7 +102,7 @@ export function ProjectsCardsCarousel({
         className={clsx(
           'absolute right-1 sm:-right-3 lg:-right-4 top-1/2 -translate-y-1/2 z-10',
           'flex h-10 w-10 items-center justify-center rounded-full',
-          'border border-border/80 bg-background/80 backdrop-blur-md',
+          'border border-border/80 bg-background',
           'text-foreground shadow-md transition-all duration-200',
           'hover:bg-accent hover:text-accent-foreground hover:border-primary/50 hover:scale-105',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
