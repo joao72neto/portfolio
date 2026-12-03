@@ -35,8 +35,8 @@ export function ScrollDownButton({
       <div
         className={clsx(
           'flex h-10 w-10 items-center justify-center',
-          'rounded-full border border-border/60 bg-background/50',
-          'backdrop-blur-sm shadow-sm transition-colors',
+          'rounded-full border border-border/60 bg-background',
+          'shadow-sm transition-colors',
           'group-hover:border-primary/50 group-hover:bg-primary/5',
         )}
       >

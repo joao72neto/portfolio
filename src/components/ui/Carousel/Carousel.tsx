@@ -128,11 +128,10 @@ const DEFAULT_ITEMS: CarouselItem[] = [
 
 const THEMES: Record<string, Record<string, string>> = {
   dark: {
-    '--carousel-frame': 'oklch(0.21 0.006 285.885)',
-    '--carousel-frame-edge': 'rgba(255, 255, 255, 0.08)',
-    '--carousel-frame-highlight': 'rgba(255, 255, 255, 0.07)',
-    '--carousel-frame-shadow':
-      '0 22px 44px -20px rgba(0, 0, 0, 0.8), 0 6px 16px -8px rgba(0, 0, 0, 0.5)',
+    '--carousel-frame': 'transparent',
+    '--carousel-frame-edge': 'var(--border)',
+    '--carousel-frame-highlight': 'transparent',
+    '--carousel-frame-shadow': 'none',
     '--carousel-tile': 'linear-gradient(180deg, #3a3644 0%, #27272a 100%)',
     '--carousel-tile-edge': 'rgba(255, 255, 255, 0.07)',
     '--carousel-tile-highlight': 'rgba(255, 255, 255, 0.12)',
@@ -146,11 +145,10 @@ const THEMES: Record<string, Record<string, string>> = {
     '--carousel-press': 'brightness(0.8)',
   },
   light: {
-    '--carousel-frame': 'oklch(0.985 0 0)',
-    '--carousel-frame-edge': 'rgba(24, 24, 27, 0.07)',
-    '--carousel-frame-highlight': 'rgba(255, 255, 255, 0.95)',
-    '--carousel-frame-shadow':
-      '0 22px 44px -22px rgba(24, 24, 27, 0.3), 0 6px 16px -10px rgba(24, 24, 27, 0.16)',
+    '--carousel-frame': 'transparent',
+    '--carousel-frame-edge': 'var(--border)',
+    '--carousel-frame-highlight': 'transparent',
+    '--carousel-frame-shadow': 'none',
     '--carousel-tile': 'linear-gradient(180deg, #ffffff 0%, #f4f4f5 100%)',
     '--carousel-tile-edge': 'rgba(24, 24, 27, 0.08)',
     '--carousel-tile-highlight': 'rgba(255, 255, 255, 1)',
@@ -265,7 +263,7 @@ const Card = ({
 }) => {
   if (isValidElement(item)) {
     return (
-      <div className={`carousel-card is-custom${round ? ' is-round' : ''}`}>
+      <div className={`carousel is-custom${round ? ' is-round' : ''}`}>
         {item}
         <span className="carousel-card-rim" />
       </div>

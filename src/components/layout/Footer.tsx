@@ -21,7 +21,7 @@ export function Footer() {
       className={clsx(
         'w-full py-10',
         isDesktop && isExperience && 'snap-end',
-        'border-t border-border/40 bg-background/80 backdrop-blur-md',
+        'border-t border-border/40 bg-background',
         'transition-colors',
       )}
     >

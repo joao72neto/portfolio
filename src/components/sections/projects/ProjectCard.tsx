@@ -50,7 +50,6 @@ export function ProjectCard({
         className={clsx(
           'relative w-full mb-4',
           'overflow-hidden rounded-lg',
-          'bg-muted/40',
         )}
         onPointerDown={(e) => e.stopPropagation()}
         onClick={(e) => e.stopPropagation()}
@@ -72,7 +71,7 @@ export function ProjectCard({
           <div
             className={clsx(
               'flex h-40 w-full items-center justify-center',
-              'text-xs font-mono text-muted-foreground',
+              'bg-muted/40 text-xs font-mono text-muted-foreground',
             )}
           >
             {previewText}

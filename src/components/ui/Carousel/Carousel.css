@@ -36,8 +36,6 @@
   background: var(--carousel-frame);
   box-shadow: var(--carousel-frame-shadow);
   overflow: hidden;
-  -webkit-backdrop-filter: blur(20px) saturate(1.6);
-  backdrop-filter: blur(20px) saturate(1.6);
 }
 
 .carousel-container.has-frame.is-round .carousel-stage {
