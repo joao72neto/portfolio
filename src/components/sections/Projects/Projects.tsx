@@ -1,7 +1,7 @@
 import Card from '#/components/ui/Card'
 import SectionHeader from '#/components/ui/SectionHeader'
-import FeaturedProjectCard from '#/components/sections/projects/FeaturedProjectCard'
-import ProjectsCardsCarousel from '#/components/sections/projects/ProjectsCardsCarousel/ProjectsCardsCarousel'
+import FeaturedProjectCard from '#/components/sections/Projects/FeaturedProjectCard'
+import ProjectsCardsCarousel from '#/components/sections/Projects/ProjectsCardsCarousel/ProjectsCardsCarousel'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { featuredProject, standardProjects } from '#/data/projectsData'
 

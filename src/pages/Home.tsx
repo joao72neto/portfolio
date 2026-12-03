@@ -5,9 +5,9 @@ import { RevealBlock } from '#/components/ui/RevealBlock'
 import Section from '#/components/ui/Section'
 import Card from '#/components/ui/Card'
 import SectionHeader from '#/components/ui/SectionHeader'
-import ExperienceCard from '#/components/sections/ExperienceCard'
-import About from './About'
-import Projects from './Projects'
+import ExperienceCard from '#/components/sections/About/ExperienceCard'
+import About from '../components/sections/About/About'
+import Projects from '../components/sections/Projects/Projects'
 
 interface ExperienceItemConfig {
   id: 'senior' | 'fullstack' | 'frontend'
