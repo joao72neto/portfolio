@@ -79,6 +79,12 @@ export interface ProjectsTexts {
   cardPreview: string
   cardTitle: string
   cardDescription: string
+  details: {
+    backToProjects: string
+    technologiesTitle: string
+    notFoundTitle: string
+    notFoundDescription: string
+  }
 }
 
 export interface ExperienceItemTexts {

@@ -105,6 +105,13 @@ export const pt: Dictionary = {
     cardTitle: 'Projeto em Destaque {{number}}',
     cardDescription:
       'Descrição mockada do projeto contendo detalhes arquiteturais, tecnologias utilizadas e impacto gerado no negócio.',
+    details: {
+      backToProjects: 'Voltar para projetos',
+      technologiesTitle: 'Tecnologias Utilizadas',
+      notFoundTitle: 'Projeto não encontrado',
+      notFoundDescription:
+        'O projeto solicitado não foi encontrado ou não está mais disponível.',
+    },
   },
   experience: {
     title: 'Experiência',

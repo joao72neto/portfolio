@@ -64,12 +64,7 @@ export const standardProjects: ProjectConfig[] = [
     titleKey: 'projects.items.jobtrack.title',
     descriptionKey: 'projects.items.jobtrack.description',
     tagKey: 'projects.items.jobtrack.tag',
-    technologies: [
-      'Next.js',
-      'TypeScript',
-      'Tailwind CSS',
-      'Google OAuth 2.0',
-    ],
+    technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Google OAuth 2.0'],
     images: [
       {
         id: 'jobtrack-1',
@@ -198,3 +193,12 @@ export const standardProjects: ProjectConfig[] = [
     ],
   },
 ]
+
+export const allProjects: ProjectConfig[] = [
+  featuredProject,
+  ...standardProjects,
+]
+
+export function getProjectById(id: string): ProjectConfig | undefined {
+  return allProjects.find((project) => project.id === id)
+}

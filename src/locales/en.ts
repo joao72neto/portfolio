@@ -105,6 +105,13 @@ export const en: Dictionary = {
     cardTitle: 'Featured Project {{number}}',
     cardDescription:
       'Mock description of the project detailing architectural decisions, tech stack involved, and business impact.',
+    details: {
+      backToProjects: 'Back to projects',
+      technologiesTitle: 'Technologies Used',
+      notFoundTitle: 'Project not found',
+      notFoundDescription:
+        'The requested project could not be found or is no longer available.',
+    },
   },
   experience: {
     title: 'Experience',
