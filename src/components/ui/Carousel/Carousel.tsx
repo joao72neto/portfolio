@@ -129,7 +129,7 @@ const DEFAULT_ITEMS: CarouselItem[] = [
 const THEMES: Record<string, Record<string, string>> = {
   dark: {
     '--carousel-frame': 'transparent',
-    '--carousel-frame-edge': 'var(--border)',
+    '--carousel-frame-edge': 'transparent',
     '--carousel-frame-highlight': 'transparent',
     '--carousel-frame-shadow': 'none',
     '--carousel-tile': 'linear-gradient(180deg, #3a3644 0%, #27272a 100%)',
@@ -146,7 +146,7 @@ const THEMES: Record<string, Record<string, string>> = {
   },
   light: {
     '--carousel-frame': 'transparent',
-    '--carousel-frame-edge': 'var(--border)',
+    '--carousel-frame-edge': 'transparent',
     '--carousel-frame-highlight': 'transparent',
     '--carousel-frame-shadow': 'none',
     '--carousel-tile': 'linear-gradient(180deg, #ffffff 0%, #f4f4f5 100%)',
