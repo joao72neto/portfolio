@@ -8,7 +8,7 @@ import {
 
 import type { ReactNode } from 'react'
 
-import Modal from '#/components/ui/Modal'
+import Modal from '#/components/ui/modals/Modal'
 
 export interface ModalContextValue {
   openModal: (content: ReactNode) => void
