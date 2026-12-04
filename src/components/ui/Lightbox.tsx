@@ -1,9 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { PointerEvent as ReactPointerEvent } from 'react'
 import { createPortal } from 'react-dom'
 import { ChevronLeft, ChevronRight, X } from 'lucide-react'
 import { clsx } from 'clsx'
 
 const ANIMATION_DURATION_MS = 200
+const SWIPE_THRESHOLD_PX = 50
 
 export interface LightboxImage {
   src: string
@@ -27,10 +29,20 @@ export function Lightbox({
   const [isMounted, setIsMounted] = useState(isOpen)
   const [isClosing, setIsClosing] = useState(false)
   const [renderedIndex, setRenderedIndex] = useState<number>(activeIndex ?? 0)
+  const [dragOffsetX, setDragOffsetX] = useState(0)
+
+  const dragRef = useRef<{
+    pointerId: number
+    startX: number
+    startY: number
+    isDragging: boolean
+  } | null>(null)
+  const suppressCloseRef = useRef(false)
 
   useEffect(() => {
     if (activeIndex !== null) {
       setRenderedIndex(activeIndex)
+      setDragOffsetX(0)
     }
   }, [activeIndex])
 
@@ -100,12 +112,75 @@ export function Lightbox({
     onChangeIndex((safeIndex + 1) % images.length)
   }
 
+  const handlePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (!hasMultiple) return
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      isDragging: false,
+    }
+  }
+
+  const handlePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current
+    if (!drag || event.pointerId !== drag.pointerId) return
+
+    const dx = event.clientX - drag.startX
+    const dy = event.clientY - drag.startY
+
+    if (!drag.isDragging) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return
+      if (Math.abs(dy) > Math.abs(dx)) {
+        dragRef.current = null
+        return
+      }
+      drag.isDragging = true
+      event.currentTarget.setPointerCapture(event.pointerId)
+    }
+
+    setDragOffsetX(dx)
+  }
+
+  const handlePointerEnd = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current
+    if (!drag || event.pointerId !== drag.pointerId) return
+
+    const dx = event.clientX - drag.startX
+    const wasDragging = drag.isDragging
+    dragRef.current = null
+    setDragOffsetX(0)
+
+    if (!wasDragging) return
+
+    suppressCloseRef.current = true
+    window.setTimeout(() => {
+      suppressCloseRef.current = false
+    }, 0)
+
+    if (dx <= -SWIPE_THRESHOLD_PX) {
+      handleNext()
+    } else if (dx >= SWIPE_THRESHOLD_PX) {
+      handlePrevious()
+    }
+  }
+
+  const handleBackdropClick = () => {
+    if (suppressCloseRef.current) {
+      suppressCloseRef.current = false
+      return
+    }
+    onClose()
+  }
+
   return createPortal(
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Image lightbox"
-      onClick={onClose}
+      onClick={handleBackdropClick}
       className={clsx(
         'fixed inset-0 z-50 flex flex-col items-center justify-center',
         'bg-black/90 backdrop-blur-sm p-4 sm:p-8',
@@ -180,9 +255,20 @@ export function Lightbox({
       {/* Image & Caption */}
       <div
         onClick={(event) => event.stopPropagation()}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        style={{
+          transform:
+            dragOffsetX !== 0 ? `translateX(${dragOffsetX}px)` : undefined,
+          transition: dragOffsetX === 0 ? 'transform 0.2s ease-out' : undefined,
+        }}
         className={clsx(
           'relative z-10 flex flex-col items-center gap-3',
           'max-w-[92vw] sm:max-w-[85vw]',
+          'touch-pan-y select-none',
+          hasMultiple && 'cursor-grab active:cursor-grabbing',
           'motion-reduce:animate-none',
           !isClosing && 'animate-in fade-in zoom-in-95 duration-200 ease-out',
           isClosing &&
@@ -198,12 +284,6 @@ export function Lightbox({
           )}
           draggable={false}
         />
-
-        {currentImage.alt && (
-          <p className="max-w-2xl text-center text-xs sm:text-sm text-white/80">
-            {currentImage.alt}
-          </p>
-        )}
       </div>
 
       {/* Next Button */}
