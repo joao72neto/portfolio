@@ -92,7 +92,7 @@ export function ProjectCard({
               baseWidth="100%"
               aspectRatio={16 / 10}
               effect="tilt"
-              indicator="dots"
+              indicator="counter"
               arrows={true}
               loop={false}
               autoplay={false}

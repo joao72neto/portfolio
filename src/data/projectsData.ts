@@ -31,6 +31,10 @@ export const featuredProject: ProjectConfig = {
     'Dexie.js',
     'Kotlin',
   ],
+  links: {
+    deploy: 'https://flowmodoro-jsn.vercel.app/',
+    source: 'https://github.com/joao72neto/flowmodoro',
+  },
   images: [
     {
       id: 'flowmodoro-1',
@@ -110,6 +114,9 @@ export const standardProjects: ProjectConfig[] = [
     descriptionKey: 'projects.items.ecommerce.description',
     tagKey: 'projects.items.ecommerce.tag',
     technologies: ['JavaScript', 'Node.js', 'MySQL'],
+    links: {
+      source: 'https://github.com/joao72neto/e-commerce-livros',
+    },
     images: [
       {
         id: 'ecommerce-1',
@@ -160,6 +167,9 @@ export const standardProjects: ProjectConfig[] = [
       'PostgreSQL',
       'Tailwind CSS',
     ],
+    links: {
+      source: 'https://github.com/TG-QuickDraft/quick-draft',
+    },
     images: [
       {
         id: 'freelance-1',
