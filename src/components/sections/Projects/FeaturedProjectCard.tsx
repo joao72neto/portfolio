@@ -1,3 +1,4 @@
+import { Link } from '@tanstack/react-router'
 import { clsx } from 'clsx'
 import { Card } from '#/components/ui/Card'
 import TechBadge from '#/components/ui/TechBadge'
@@ -7,6 +8,7 @@ import { useTheme } from '#/contexts/ThemeContext'
 import type { ProjectConfig } from '#/data/projectsData'
 import { useDragScroll } from '#/hooks/useDragScroll'
 import { useIsDesktop } from '#/hooks/useIsDesktop'
+import { useProjectCardNavigation } from './useProjectCardNavigation'
 
 export interface FeaturedProjectCardProps {
   project: ProjectConfig
@@ -22,6 +24,9 @@ export function FeaturedProjectCard({
 
   const { ref, handlers } = useDragScroll<HTMLDivElement>()
   const isDesktop = useIsDesktop()
+  const { handleCardPointerDown, handleCardClick } = useProjectCardNavigation(
+    project.id,
+  )
 
   return (
     <Card
@@ -29,14 +34,18 @@ export function FeaturedProjectCard({
       className={clsx(
         'w-full overflow-hidden',
         'border border-border/70 bg-card',
+        'transition-all duration-200 hover:border-border',
         'p-5 sm:p-7 md:p-8',
         className,
       )}
     >
       <div
+        onPointerDown={handleCardPointerDown}
+        onClick={handleCardClick}
         className={clsx(
           'grid grid-cols-1 lg:grid-cols-2',
           'items-center gap-6 sm:gap-8 lg:gap-10',
+          project.id && 'cursor-pointer',
         )}
       >
         {/* Left Column: Details */}
@@ -59,7 +68,18 @@ export function FeaturedProjectCard({
               'text-foreground',
             )}
           >
-            {t(project.titleKey)}
+            {project.id ? (
+              <Link
+                to="/projects/$id"
+                params={{ id: project.id }}
+                onClick={(e) => e.stopPropagation()}
+                className="hover:text-primary transition-colors"
+              >
+                {t(project.titleKey)}
+              </Link>
+            ) : (
+              t(project.titleKey)
+            )}
           </h3>
 
           <p
@@ -75,10 +95,16 @@ export function FeaturedProjectCard({
           <div
             ref={ref}
             {...handlers}
+            data-nested-carousel
+            onPointerDown={(e) => {
+              e.stopPropagation()
+              handlers.onPointerDown(e)
+            }}
+            onClick={(e) => e.stopPropagation()}
             className={clsx(
               'flex gap-2 pt-2 px-1 pb-1',
               isDesktop ? 'flex-wrap' : 'flex-nonwrap',
-              'overflow-x-auto overscroll-x-contain',
+              'overflow-x-auto overscroll-x-contain cursor-default',
               'scrollbar-none [&::-webkit-scrollbar]:hidden',
             )}
           >
@@ -92,7 +118,11 @@ export function FeaturedProjectCard({
 
         {/* Right Column: Autoplay Carousel */}
         <div
-          className={clsx('relative w-full', 'overflow-hidden rounded-xl')}
+          data-nested-carousel
+          className={clsx(
+            'relative w-full cursor-default',
+            'overflow-hidden rounded-xl',
+          )}
           onPointerDown={(e) => e.stopPropagation()}
           onClick={(e) => e.stopPropagation()}
         >

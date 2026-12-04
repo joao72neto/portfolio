@@ -1,5 +1,4 @@
-import { useRef } from 'react'
-import { Link, useNavigate } from '@tanstack/react-router'
+import { Link } from '@tanstack/react-router'
 import { clsx } from 'clsx'
 import { Card } from '#/components/ui/Card'
 import TechBadge from '#/components/ui/TechBadge'
@@ -8,6 +7,7 @@ import { useLanguage } from '#/contexts/LanguageContext'
 import { useTheme } from '#/contexts/ThemeContext'
 import type { ProjectConfig } from '#/data/projectsData'
 import { useDragScroll } from '#/hooks/useDragScroll'
+import { useProjectCardNavigation } from './useProjectCardNavigation'
 
 export interface ProjectCardProps {
   project?: ProjectConfig
@@ -34,28 +34,9 @@ export function ProjectCard({
   const images = project?.images ?? []
 
   const { ref, handlers } = useDragScroll<HTMLDivElement>()
-  const navigate = useNavigate()
-  const pointerDownPos = useRef<{ x: number; y: number } | null>(null)
-
-  const handleCardPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    pointerDownPos.current = { x: e.clientX, y: e.clientY }
-  }
-
-  const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!project?.id) return
-
-    if (pointerDownPos.current) {
-      const dx = Math.abs(e.clientX - pointerDownPos.current.x)
-      const dy = Math.abs(e.clientY - pointerDownPos.current.y)
-      pointerDownPos.current = null
-      if (dx > 5 || dy > 5) return
-    }
-
-    const target = e.target as HTMLElement | null
-    if (target?.closest('[data-nested-carousel]')) return
-
-    void navigate({ to: '/projects/$id', params: { id: project.id } })
-  }
+  const { handleCardPointerDown, handleCardClick } = useProjectCardNavigation(
+    project?.id,
+  )
 
   return (
     <Card
