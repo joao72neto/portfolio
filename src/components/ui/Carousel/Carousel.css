@@ -81,6 +81,10 @@
   cursor: pointer;
 }
 
+.carousel-slide[data-current='true'][data-expandable='true'] {
+  cursor: zoom-in;
+}
+
 .carousel-card {
   position: relative;
   display: flex;
@@ -262,7 +266,8 @@
 
 .carousel-arrow:focus-visible,
 .carousel-dot:focus-visible,
-.carousel-bar:focus-visible {
+.carousel-bar:focus-visible,
+.carousel-thumbnail:focus-visible {
   outline: 2px solid var(--carousel-ink);
   outline-offset: 2px;
 }
@@ -354,6 +359,59 @@
   color: var(--carousel-ink);
 }
 
+.carousel-thumbnails {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.carousel-thumbnails::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel-thumbnail {
+  flex: none;
+  width: 56px;
+  height: 36px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--carousel-badge);
+  opacity: 0.55;
+  cursor: pointer;
+  transition:
+    opacity 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.carousel-thumbnail.is-active {
+  opacity: 1;
+  box-shadow: 0 0 0 2px var(--carousel-ink);
+}
+
+.carousel-thumbnail-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carousel-thumbnail-fallback {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--carousel-faint);
+}
+
 @media (hover: hover) {
   .carousel-slide:hover .carousel-card {
     filter: var(--carousel-hover);
@@ -370,5 +428,9 @@
   .carousel-dot:not(.is-active):hover .carousel-dot-mark,
   .carousel-bar:hover .carousel-bar-track {
     background: var(--carousel-soft);
+  }
+
+  .carousel-thumbnail:not(.is-active):hover {
+    opacity: 0.85;
   }
 }

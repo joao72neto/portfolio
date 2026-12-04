@@ -41,7 +41,7 @@ export interface CarouselProps {
   radius?: number
   frame?: boolean
   effect?: 'tilt' | 'slide' | 'scale' | 'fade' | 'cube'
-  indicator?: 'dots' | 'bars' | 'counter' | 'none'
+  indicator?: 'dots' | 'bars' | 'counter' | 'thumbnail' | 'none'
   maxDots?: number
   arrows?: boolean
   autoplay?: boolean
@@ -53,6 +53,7 @@ export interface CarouselProps {
   initialIndex?: number
   theme?: 'dark' | 'light'
   onChange?: (index: number) => void
+  onActiveSlideClick?: (item: CarouselEntry, index: number) => void
   className?: string
   style?: CSSProperties
 }
@@ -244,6 +245,12 @@ const keyOf = (item: CarouselEntry, index: number) => {
   return index
 }
 
+const getThumbnailInfo = (item: CarouselEntry) => {
+  if (typeof item === 'string') return { image: item, alt: '' }
+  if (isValidElement(item)) return { image: undefined, alt: '' }
+  return { image: item.image, alt: item.alt ?? '' }
+}
+
 const Chevron = ({ flip = false }: { flip?: boolean }) => (
   <HugeiconsIcon
     icon={flip ? ArrowLeft01Icon : ArrowRight01Icon}
@@ -326,6 +333,7 @@ export default function Carousel({
   initialIndex = 0,
   theme = 'dark',
   onChange,
+  onActiveSlideClick,
   className = '',
   style,
 }: CarouselProps) {
@@ -339,6 +347,8 @@ export default function Carousel({
   const shadeRefs = useRef<(HTMLSpanElement | null)[]>([])
   const fillRefs = useRef<(HTMLSpanElement | null)[]>([])
   const counterRef = useRef<HTMLSpanElement>(null)
+  const thumbnailsRef = useRef<HTMLDivElement>(null)
+  const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([])
   const engineRef = useRef<Engine | null>(null)
   const onChangeRef = useRef(onChange)
   onChangeRef.current = onChange
@@ -789,6 +799,26 @@ export default function Carousel({
     )
   }, [active, count, loop])
 
+  useEffect(() => {
+    if (indicator !== 'thumbnail') return
+    const container = thumbnailsRef.current
+    const activeThumb = thumbnailRefs.current[active]
+    if (!container || !activeThumb) return
+
+    const targetLeft =
+      activeThumb.offsetLeft -
+      container.clientWidth / 2 +
+      activeThumb.offsetWidth / 2
+    const maxScroll = container.scrollWidth - container.clientWidth
+    const clampedLeft = clamp(targetLeft, 0, Math.max(0, maxScroll))
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    container.scrollTo({
+      left: clampedLeft,
+      behavior: reduce ? 'auto' : 'smooth',
+    })
+  }, [active, indicator])
+
   const controls = count > 1 && (indicator !== 'none' || arrows)
   const atStart = !settings.loop && active === 0
   const atEnd = !settings.loop && active === count - 1
@@ -892,6 +922,44 @@ export default function Carousel({
         </div>
       )}
 
+      {indicator === 'thumbnail' && (
+        <div ref={thumbnailsRef} className="carousel-thumbnails">
+          {items.map((item, index) => {
+            const isActive = index === active
+            const thumb = getThumbnailInfo(item)
+
+            return (
+              <button
+                key={keyOf(item, index)}
+                ref={(element) => {
+                  thumbnailRefs.current[index] = element
+                }}
+                type="button"
+                className={clsx(
+                  'carousel-thumbnail',
+                  isActive && 'is-active',
+                )}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={isActive ? 'true' : undefined}
+                onClick={() => engineRef.current?.goTo(index)}
+              >
+                {thumb.image ? (
+                  <img
+                    src={thumb.image}
+                    alt={thumb.alt}
+                    className="carousel-thumbnail-img"
+                    draggable={false}
+                    decoding="async"
+                  />
+                ) : (
+                  <span className="carousel-thumbnail-fallback" />
+                )}
+              </button>
+            )
+          })}
+        </div>
+      )}
+
       {arrows && (
         <button
           type="button"
@@ -963,11 +1031,18 @@ export default function Carousel({
                   } as CSSProperties
                 }
                 data-current={index === active ? 'true' : undefined}
+                data-expandable={
+                  index === active && onActiveSlideClick ? 'true' : undefined
+                }
                 role="group"
                 aria-roledescription="slide"
                 aria-label={`${index + 1} of ${count}`}
                 onClick={() => {
-                  if (index !== active) engineRef.current?.goTo(index)
+                  if (index !== active) {
+                    engineRef.current?.goTo(index)
+                  } else {
+                    onActiveSlideClick?.(item, index)
+                  }
                 }}
               >
                 <Card

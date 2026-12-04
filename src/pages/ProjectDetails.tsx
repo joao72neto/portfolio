@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
 import { ChevronLeft, ExternalLink, Smartphone } from 'lucide-react'
@@ -6,11 +6,11 @@ import { FaGithub } from 'react-icons/fa'
 import { clsx } from 'clsx'
 import { Card } from '#/components/ui/Card'
 import Carousel from '#/components/ui/Carousel/Carousel'
+import Lightbox from '#/components/ui/Lightbox'
 import TechBadge from '#/components/ui/TechBadge'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { useTheme } from '#/contexts/ThemeContext'
 import { getProjectById } from '#/data/projectsData'
-import { useIsDesktop } from '#/hooks/useIsDesktop'
 
 export interface ProjectDetailsProps {
   projectId: string
@@ -30,11 +30,11 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
 
   const navigate = useNavigate()
   const project = getProjectById(projectId)
-
-  const isDesktop = useIsDesktop()
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null)
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
+    setExpandedIndex(null)
   }, [projectId])
 
   const handleBackToProjects = () => {
@@ -177,16 +177,16 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
             <div className="w-full overflow-hidden rounded-xl">
               <Carousel
                 items={project.images}
-                maxDots={isDesktop ? 10 : 4}
                 baseWidth="100%"
                 aspectRatio={16 / 10}
-                effect="slide"
-                indicator="dots"
-                arrows={true}
+                effect="cube"
+                indicator="thumbnail"
+                arrows={false}
                 loop={false}
                 autoplay={false}
                 draggable={true}
                 theme={resolvedTheme}
+                onActiveSlideClick={(_, index) => setExpandedIndex(index)}
               />
             </div>
           )}
@@ -223,6 +223,17 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
           </footer>
         )}
       </Card>
+
+      {project.images.length > 0 && (
+        <Lightbox
+          images={project.images.flatMap((item) =>
+            item.image ? [{ src: item.image, alt: item.alt }] : [],
+          )}
+          activeIndex={expandedIndex}
+          onClose={() => setExpandedIndex(null)}
+          onChangeIndex={setExpandedIndex}
+        />
+      )}
     </div>
   )
 }

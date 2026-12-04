@@ -1,0 +1,235 @@
+import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { clsx } from 'clsx'
+
+const ANIMATION_DURATION_MS = 200
+
+export interface LightboxImage {
+  src: string
+  alt?: string
+}
+
+export interface LightboxProps {
+  images: LightboxImage[]
+  activeIndex: number | null
+  onClose: () => void
+  onChangeIndex: (index: number) => void
+}
+
+export function Lightbox({
+  images,
+  activeIndex,
+  onClose,
+  onChangeIndex,
+}: LightboxProps) {
+  const isOpen = activeIndex !== null && images.length > 0
+  const [isMounted, setIsMounted] = useState(isOpen)
+  const [isClosing, setIsClosing] = useState(false)
+  const [renderedIndex, setRenderedIndex] = useState<number>(activeIndex ?? 0)
+
+  useEffect(() => {
+    if (activeIndex !== null) {
+      setRenderedIndex(activeIndex)
+    }
+  }, [activeIndex])
+
+  useEffect(() => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined
+
+    if (isOpen) {
+      setIsMounted(true)
+      setIsClosing(false)
+    } else if (isMounted) {
+      setIsClosing(true)
+      timeoutId = setTimeout(() => {
+        setIsMounted(false)
+        setIsClosing(false)
+      }, ANIMATION_DURATION_MS)
+    }
+
+    return () => {
+      if (timeoutId) clearTimeout(timeoutId)
+    }
+  }, [isOpen, isMounted])
+
+  useEffect(() => {
+    if (!isOpen || isClosing) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose()
+      } else if (event.key === 'ArrowLeft' && images.length > 1) {
+        event.preventDefault()
+        onChangeIndex((activeIndex - 1 + images.length) % images.length)
+      } else if (event.key === 'ArrowRight' && images.length > 1) {
+        event.preventDefault()
+        onChangeIndex((activeIndex + 1) % images.length)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+    return () => window.removeEventListener('keydown', handleKeyDown)
+  }, [isOpen, isClosing, activeIndex, images.length, onClose, onChangeIndex])
+
+  useEffect(() => {
+    if (!isMounted) return
+
+    const originalOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    return () => {
+      document.body.style.overflow = originalOverflow
+    }
+  }, [isMounted])
+
+  if (!isMounted || images.length === 0 || typeof document === 'undefined') {
+    return null
+  }
+
+  const safeIndex = Math.min(Math.max(0, renderedIndex), images.length - 1)
+  const currentImage = images[safeIndex]
+
+  const hasMultiple = images.length > 1
+
+  const handlePrevious = () => {
+    onChangeIndex((safeIndex - 1 + images.length) % images.length)
+  }
+
+  const handleNext = () => {
+    onChangeIndex((safeIndex + 1) % images.length)
+  }
+
+  return createPortal(
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Image lightbox"
+      onClick={onClose}
+      className={clsx(
+        'fixed inset-0 z-50 flex flex-col items-center justify-center',
+        'bg-black/90 backdrop-blur-sm p-4 sm:p-8',
+        'motion-reduce:animate-none',
+        !isClosing && 'animate-in fade-in duration-200',
+        isClosing && 'animate-out fade-out duration-200 fill-mode-forwards',
+      )}
+    >
+      {/* Top Bar */}
+      <div
+        className={clsx(
+          'fixed top-0 inset-x-0 z-20',
+          'flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4',
+          'pointer-events-none',
+        )}
+      >
+        {hasMultiple ? (
+          <span
+            className={clsx(
+              'pointer-events-auto rounded-full px-3 py-1',
+              'bg-black/50 border border-white/15 backdrop-blur-sm',
+              'text-xs sm:text-sm font-medium tabular-nums text-white/90',
+            )}
+          >
+            {safeIndex + 1} / {images.length}
+          </span>
+        ) : (
+          <span />
+        )}
+
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation()
+            onClose()
+          }}
+          aria-label="Close lightbox"
+          className={clsx(
+            'pointer-events-auto flex h-10 w-10 items-center justify-center',
+            'rounded-full border border-white/15 bg-black/50 backdrop-blur-sm',
+            'text-white/90 transition-colors',
+            'hover:bg-white/15 hover:text-white',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60',
+          )}
+        >
+          <X className="h-5 w-5" />
+        </button>
+      </div>
+
+      {/* Previous Button */}
+      {hasMultiple && (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation()
+            handlePrevious()
+          }}
+          aria-label="Previous image"
+          className={clsx(
+            'fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20',
+            'flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center',
+            'rounded-full border border-white/15 bg-black/50 backdrop-blur-sm',
+            'text-white/90 transition-colors',
+            'hover:bg-white/15 hover:text-white',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60',
+          )}
+        >
+          <ChevronLeft className="h-6 w-6" />
+        </button>
+      )}
+
+      {/* Image & Caption */}
+      <div
+        onClick={(event) => event.stopPropagation()}
+        className={clsx(
+          'relative z-10 flex flex-col items-center gap-3',
+          'max-w-[92vw] sm:max-w-[85vw]',
+          'motion-reduce:animate-none',
+          !isClosing && 'animate-in fade-in zoom-in-95 duration-200 ease-out',
+          isClosing &&
+            'animate-out fade-out zoom-out-95 duration-200 ease-in fill-mode-forwards',
+        )}
+      >
+        <img
+          src={currentImage.src}
+          alt={currentImage.alt ?? ''}
+          className={clsx(
+            'max-h-[82vh] w-auto max-w-full',
+            'rounded-lg object-contain shadow-2xl select-none',
+          )}
+          draggable={false}
+        />
+
+        {currentImage.alt && (
+          <p className="max-w-2xl text-center text-xs sm:text-sm text-white/80">
+            {currentImage.alt}
+          </p>
+        )}
+      </div>
+
+      {/* Next Button */}
+      {hasMultiple && (
+        <button
+          type="button"
+          onClick={(event) => {
+            event.stopPropagation()
+            handleNext()
+          }}
+          aria-label="Next image"
+          className={clsx(
+            'fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20',
+            'flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center',
+            'rounded-full border border-white/15 bg-black/50 backdrop-blur-sm',
+            'text-white/90 transition-colors',
+            'hover:bg-white/15 hover:text-white',
+            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60',
+          )}
+        >
+          <ChevronRight className="h-6 w-6" />
+        </button>
+      )}
+    </div>,
+    document.body,
+  )
+}
+
+export default Lightbox
