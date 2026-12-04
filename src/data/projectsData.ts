@@ -34,6 +34,8 @@ export const featuredProject: ProjectConfig = {
   links: {
     deploy: 'https://flowmodoro-jsn.vercel.app/',
     source: 'https://github.com/joao72neto/flowmodoro',
+    android:
+      'https://github.com/joao72neto/flowmodoro/releases/download/v1.7.2/flowmodoro-v1.7.2.apk',
   },
   images: [
     {
