@@ -182,8 +182,8 @@ export function Lightbox({
       aria-label="Image lightbox"
       onClick={handleBackdropClick}
       className={clsx(
-        'fixed inset-0 z-50 flex flex-col items-center justify-center',
-        'bg-black/90 backdrop-blur-sm p-4 sm:p-8',
+        'fixed inset-0 z-50 flex flex-col items-center justify-center gap-4',
+        'bg-black/90 backdrop-blur-sm px-4 pb-4 pt-16 sm:p-8',
         'motion-reduce:animate-none',
         !isClosing && 'animate-in fade-in duration-200',
         isClosing && 'animate-out fade-out duration-200 fill-mode-forwards',
@@ -230,28 +230,6 @@ export function Lightbox({
         </button>
       </div>
 
-      {/* Previous Button */}
-      {hasMultiple && (
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation()
-            handlePrevious()
-          }}
-          aria-label="Previous image"
-          className={clsx(
-            'fixed left-3 sm:left-6 top-1/2 -translate-y-1/2 z-20',
-            'flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center',
-            'rounded-full border border-white/15 bg-black/50 backdrop-blur-sm',
-            'text-white/90 transition-colors',
-            'hover:bg-white/15 hover:text-white',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60',
-          )}
-        >
-          <ChevronLeft className="h-6 w-6" />
-        </button>
-      )}
-
       {/* Image & Caption */}
       <div
         onClick={(event) => event.stopPropagation()}
@@ -281,31 +259,56 @@ export function Lightbox({
           className={clsx(
             'max-h-[82vh] w-auto max-w-full',
             'rounded-lg object-contain shadow-2xl select-none',
+            'max-h-[70dvh] sm:max-h-[82vh] w-auto max-w-full',
           )}
           draggable={false}
         />
       </div>
 
-      {/* Next Button */}
+      {/* Navigation */}
       {hasMultiple && (
-        <button
-          type="button"
-          onClick={(event) => {
-            event.stopPropagation()
-            handleNext()
-          }}
-          aria-label="Next image"
-          className={clsx(
-            'fixed right-3 sm:right-6 top-1/2 -translate-y-1/2 z-20',
-            'flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center',
-            'rounded-full border border-white/15 bg-black/50 backdrop-blur-sm',
-            'text-white/90 transition-colors',
-            'hover:bg-white/15 hover:text-white',
-            'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60',
-          )}
+        <div
+          onClick={(event) => event.stopPropagation()}
+          className="z-20 flex items-center justify-center gap-4 sm:contents"
         >
-          <ChevronRight className="h-6 w-6" />
-        </button>
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation()
+              handlePrevious()
+            }}
+            aria-label="Previous image"
+            className={clsx(
+              'flex h-11 w-11 items-center justify-center',
+              'sm:fixed sm:left-6 sm:top-1/2 sm:z-20 sm:-translate-y-1/2',
+              'rounded-full border border-white/15 bg-black/50 backdrop-blur-sm',
+              'text-white/90 transition-colors',
+              'hover:bg-white/15 hover:text-white',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60',
+            )}
+          >
+            <ChevronLeft className="h-6 w-6" />
+          </button>
+
+          <button
+            type="button"
+            onClick={(event) => {
+              event.stopPropagation()
+              handleNext()
+            }}
+            aria-label="Next image"
+            className={clsx(
+              'flex h-11 w-11 items-center justify-center',
+              'sm:fixed sm:right-6 sm:top-1/2 sm:z-20 sm:-translate-y-1/2',
+              'rounded-full border border-white/15 bg-black/50 backdrop-blur-sm',
+              'text-white/90 transition-colors',
+              'hover:bg-white/15 hover:text-white',
+              'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60',
+            )}
+          >
+            <ChevronRight className="h-6 w-6" />
+          </button>
+        </div>
       )}
     </div>,
     document.body,
