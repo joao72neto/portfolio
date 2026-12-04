@@ -99,12 +99,39 @@ export function ActiveSectionProvider({ children }: { children: ReactNode }) {
       rootMargin: '-10% 0px -20% 0px',
     })
 
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    })
+    const observed = new Set<SectionId>()
 
-    return () => observer.disconnect()
+    const observeSections = () => {
+      for (const id of SECTION_IDS) {
+        if (observed.has(id)) continue
+        const el = document.getElementById(id)
+        if (el) {
+          observer.observe(el)
+          observed.add(id)
+        }
+      }
+      return observed.size === SECTION_IDS.length
+    }
+
+    // Re-check DOM mutations in case the home route mounts after pathname updates
+    let mutationObserver: MutationObserver | undefined
+    if (!observeSections()) {
+      mutationObserver = new MutationObserver(() => {
+        if (observeSections()) {
+          mutationObserver?.disconnect()
+          mutationObserver = undefined
+        }
+      })
+      mutationObserver.observe(document.body, {
+        childList: true,
+        subtree: true,
+      })
+    }
+
+    return () => {
+      mutationObserver?.disconnect()
+      observer.disconnect()
+    }
   }, [pathname])
 
   return (
