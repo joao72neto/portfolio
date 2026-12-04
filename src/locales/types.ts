@@ -84,6 +84,9 @@ export interface ProjectsTexts {
     technologiesTitle: string
     notFoundTitle: string
     notFoundDescription: string
+    visitDeploy: string
+    viewSource: string
+    downloadAndroid: string
   }
 }
 

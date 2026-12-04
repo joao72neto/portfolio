@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, useRef } from 'react'
 import type { ReactNode } from 'react'
+import { useLocation } from '@tanstack/react-router'
 
 export type SectionId = 'hero' | 'about' | 'projects' | 'experience'
 
@@ -22,6 +23,7 @@ const ActiveSectionContext = createContext<
 
 export function ActiveSectionProvider({ children }: { children: ReactNode }) {
   const [activeSection, setActiveSection] = useState<SectionId>('hero')
+  const { pathname } = useLocation()
 
   const isAutoScrolling = useRef(false)
   const unlockTimer = useRef<number | undefined>(undefined)
@@ -77,7 +79,7 @@ export function ActiveSectionProvider({ children }: { children: ReactNode }) {
   }, [])
 
   useEffect(() => {
-    if (typeof window === 'undefined') return
+    if (typeof window === 'undefined' || pathname !== '/') return
 
     const handleIntersect: IntersectionObserverCallback = (entries) => {
       if (isAutoScrolling.current) return
@@ -103,7 +105,7 @@ export function ActiveSectionProvider({ children }: { children: ReactNode }) {
     })
 
     return () => observer.disconnect()
-  }, [])
+  }, [pathname])
 
   return (
     <ActiveSectionContext.Provider

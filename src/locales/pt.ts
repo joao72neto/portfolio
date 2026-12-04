@@ -111,6 +111,9 @@ export const pt: Dictionary = {
       notFoundTitle: 'Projeto não encontrado',
       notFoundDescription:
         'O projeto solicitado não foi encontrado ou não está mais disponível.',
+      visitDeploy: 'Visitar aplicação',
+      viewSource: 'Código fonte',
+      downloadAndroid: 'Baixar para Android',
     },
   },
   experience: {

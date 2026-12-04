@@ -1,5 +1,11 @@
+import { useEffect } from 'react'
 import { clsx } from 'clsx'
 import { useLanguage } from '#/contexts/LanguageContext'
+import {
+  SECTION_IDS,
+  useActiveSection,
+} from '#/contexts/ActiveSectionContext'
+import type { SectionId } from '#/contexts/ActiveSectionContext'
 import { SectionDots } from '#/components/layout/SectionDots'
 import { RevealBlock } from '#/components/ui/RevealBlock'
 import Section from '#/components/ui/Section'
@@ -31,6 +37,18 @@ const experiences: ExperienceItemConfig[] = [
 
 export default function Home() {
   const { t } = useLanguage()
+  const { scrollToSection } = useActiveSection()
+
+  useEffect(() => {
+    const hash = window.location.hash.replace('#', '') as SectionId
+    if (!SECTION_IDS.includes(hash)) return
+
+    const frameId = window.requestAnimationFrame(() => {
+      scrollToSection(hash)
+    })
+
+    return () => window.cancelAnimationFrame(frameId)
+  }, [])
 
   return (
     <div className="flex flex-col">

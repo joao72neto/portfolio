@@ -1,6 +1,12 @@
 import type { CarouselItem } from '#/components/ui/Carousel/Carousel'
 import type { TranslationKey } from '#/contexts/LanguageContext'
 
+export interface ProjectLinks {
+  deploy?: string
+  source?: string
+  android?: string
+}
+
 export interface ProjectConfig {
   id: string
   titleKey: TranslationKey
@@ -8,6 +14,7 @@ export interface ProjectConfig {
   tagKey: TranslationKey
   technologies: string[]
   images: CarouselItem[]
+  links?: ProjectLinks
 }
 
 export const featuredProject: ProjectConfig = {
@@ -65,6 +72,10 @@ export const standardProjects: ProjectConfig[] = [
     descriptionKey: 'projects.items.jobtrack.description',
     tagKey: 'projects.items.jobtrack.tag',
     technologies: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Google OAuth 2.0'],
+    links: {
+      deploy: 'https://job-track-jsn.vercel.app/',
+      source: 'https://github.com/joao72neto/job-track',
+    },
     images: [
       {
         id: 'jobtrack-1',
