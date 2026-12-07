@@ -7,33 +7,10 @@ import {
 } from '#/contexts/ActiveSectionContext'
 import type { SectionId } from '#/contexts/ActiveSectionContext'
 import { SectionDots } from '#/components/layout/SectionDots'
-import { RevealBlock } from '#/components/ui/RevealBlock'
 import Section from '#/components/ui/Section'
-import Card from '#/components/ui/Card'
-import SectionHeader from '#/components/ui/SectionHeader'
-import ExperienceCard from '#/components/sections/About/ExperienceCard'
+import Experiences from '#/components/sections/Experiences/Experiences'
 import About from '../components/sections/About/About'
 import Projects from '../components/sections/Projects/Projects'
-
-interface ExperienceItemConfig {
-  id: 'senior' | 'fullstack' | 'frontend'
-  company: string
-}
-
-const experiences: ExperienceItemConfig[] = [
-  {
-    id: 'senior',
-    company: 'Tech Solutions Inc.',
-  },
-  {
-    id: 'fullstack',
-    company: 'Digital Innovation Lab',
-  },
-  {
-    id: 'frontend',
-    company: 'Startup Studio',
-  },
-]
 
 export default function Home() {
   const { t } = useLanguage()
@@ -97,26 +74,7 @@ export default function Home() {
 
       {/* Experience Section */}
       <Section id="experience">
-        <Card>
-          <SectionHeader
-            number="03"
-            title={t('experience.title')}
-            description={t('experience.description')}
-          />
-
-          <div className="space-y-6">
-            {experiences.map((exp, index) => (
-              <RevealBlock key={exp.id} delay={150 + index * 75}>
-                <ExperienceCard
-                  role={t(`experience.items.${exp.id}.role`)}
-                  company={exp.company}
-                  period={t(`experience.items.${exp.id}.period`)}
-                  description={t(`experience.items.${exp.id}.description`)}
-                />
-              </RevealBlock>
-            ))}
-          </div>
-        </Card>
+        <Experiences />
       </Section>
     </div>
   )

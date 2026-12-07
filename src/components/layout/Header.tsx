@@ -91,8 +91,8 @@ export function Header() {
       >
         <div
           className={clsx(
-            'flex h-16 max-w-6xl items-center px-4 sm:px-6',
-            isHome ? 'mx-auto justify-between' : 'justify-end',
+            'flex h-16 max-w-6xl items-center mx-auto px-4 sm:px-6',
+            isHome ? 'justify-between' : 'justify-end',
           )}
         >
           {/* Left: Home Button */}
