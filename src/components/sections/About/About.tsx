@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { clsx } from 'clsx'
-import Card from '#/components/ui/Card'
+import Card from '#/components/ui/cards/Card'
 import SectionHeader from '#/components/ui/SectionHeader'
 import SectionSubtitle from '#/components/ui/SectionSubtitle'
 import TechBadge from '#/components/ui/TechBadge'

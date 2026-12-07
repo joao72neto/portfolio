@@ -1,6 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import { clsx } from 'clsx'
-import { Card } from '#/components/ui/Card'
+import { Card } from '#/components/ui/cards/Card'
 import TechBadge from '#/components/ui/TechBadge'
 import Carousel from '#/components/ui/Carousel/Carousel'
 import { useLanguage } from '#/contexts/LanguageContext'
@@ -30,14 +30,9 @@ export function FeaturedProjectCard({
 
   return (
     <Card
+      interactive
       variant="item"
-      className={clsx(
-        'w-full overflow-hidden',
-        'border border-border/70 bg-card',
-        'transition-all duration-200 hover:border-border',
-        'p-5 sm:p-7 md:p-8',
-        className,
-      )}
+      className={clsx('w-full', 'p-5 sm:p-7 md:p-8', className)}
     >
       <div
         onPointerDown={handleCardPointerDown}

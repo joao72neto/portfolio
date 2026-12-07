@@ -1,4 +1,4 @@
-import Card from '#/components/ui/Card'
+import Card from '#/components/ui/cards/Card'
 import SectionHeader from '#/components/ui/SectionHeader'
 import ExperienceTimeline from '#/components/sections/Experiences/ExperienceTimeline'
 import type { ExperienceTimelineItem } from '#/components/sections/Experiences/ExperienceTimeline'

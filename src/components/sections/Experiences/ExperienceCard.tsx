@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { clsx } from 'clsx'
 import { LuBuilding2 } from 'react-icons/lu'
-import { Card } from '#/components/ui/Card'
+import { Card } from '#/components/ui/cards/Card'
 import { TechBadge } from '#/components/ui/TechBadge'
 import { useDragScroll } from '#/hooks/useDragScroll'
 
@@ -34,7 +34,7 @@ export function ExperienceCard({
   const { handlers, ref } = useDragScroll<HTMLDivElement>()
 
   return (
-    <Card variant="item" className={className}>
+    <Card interactive variant="item" className={className}>
       <div className="flex items-start gap-3.5 sm:gap-4">
         <div
           className={clsx(
