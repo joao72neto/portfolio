@@ -4,6 +4,7 @@ import { LuBuilding2 } from 'react-icons/lu'
 import { Card } from '#/components/ui/Card'
 import { TechBadge } from '#/components/ui/TechBadge'
 import { useDragScroll } from '#/hooks/useDragScroll'
+import { useIsDesktop } from '#/hooks/useIsDesktop'
 
 export interface ExperienceCardProps {
   role: string
@@ -32,15 +33,21 @@ export function ExperienceCard({
 
   const showLogoImage = Boolean(logoUrl) && !hasLogoError
   const { handlers, ref } = useDragScroll<HTMLDivElement>()
+  const isDesktop = useIsDesktop()
 
   return (
     <Card interactive variant="item" className={className}>
-      <div className="flex items-start gap-3.5 sm:gap-4">
+      <div
+        className={clsx(
+          isDesktop ? 'flex items-start gap-3.5 sm:gap-4' : 'flow-root',
+        )}
+      >
         <div
           className={clsx(
             'flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center',
             'overflow-hidden rounded-xl',
             'border border-border/50 bg-primary/10 text-primary',
+            !isDesktop && 'float-left mr-3.5 mb-2',
           )}
         >
           {showLogoImage ? (
@@ -55,7 +62,7 @@ export function ExperienceCard({
           )}
         </div>
 
-        <div className="min-w-0 flex-1">
+        <div className={clsx(isDesktop && 'min-w-0 flex-1')}>
           <div
             className={clsx(
               'mb-1 flex flex-col gap-1',
@@ -70,9 +77,16 @@ export function ExperienceCard({
             </span>
           </div>
 
-          <p className="mb-2.5 text-sm font-medium text-primary">{company}</p>
+          <p className="mb-2 pt-1 text-sm font-medium text-primary">
+            {company}
+          </p>
 
-          <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+          <p
+            className={clsx(
+              'text-sm text-muted-foreground leading-relaxed line-clamp-2',
+              !isDesktop && 'clear-left',
+            )}
+          >
             {description}
           </p>
 

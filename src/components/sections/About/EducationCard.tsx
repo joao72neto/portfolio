@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { clsx } from 'clsx'
 import { Card } from '#/components/ui/Card'
 import { LuGraduationCap } from 'react-icons/lu'
+import { useIsDesktop } from '#/hooks/useIsDesktop'
 
 export interface EducationCardProps {
   institution: string
@@ -29,14 +30,19 @@ export function EducationCard({
   }, [logoUrl])
 
   const showLogoImage = Boolean(logoUrl) && !hasLogoError
+  const isDesktop = useIsDesktop()
+
   return (
     <Card interactive onClick={onClick} variant="item" className={className}>
-      <div className="flex items-start gap-3.5">
+      <div
+        className={clsx(isDesktop ? 'flex items-start gap-3.5' : 'flow-root')}
+      >
         <div
           className={clsx(
             'flex h-10 w-10 shrink-0 items-center justify-center',
             'overflow-hidden rounded-xl',
             'bg-primary/10 text-primary',
+            !isDesktop && 'float-left mr-3.5 mb-2',
           )}
         >
           {showLogoImage ? (
@@ -51,7 +57,7 @@ export function EducationCard({
           )}
         </div>
 
-        <div className="flex-1 min-w-0">
+        <div className={clsx(isDesktop && 'flex-1 min-w-0')}>
           <div
             className={clsx(
               'mb-1 flex flex-col sm:flex-row',
@@ -66,7 +72,14 @@ export function EducationCard({
             </span>
           </div>
 
-          <p className="text-sm font-medium text-primary">{degree}</p>
+          <p
+            className={clsx(
+              'text-sm font-medium text-primary',
+              !isDesktop && 'clear-left pt-1',
+            )}
+          >
+            {degree}
+          </p>
 
           {status && (
             <span

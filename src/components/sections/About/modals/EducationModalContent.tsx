@@ -84,7 +84,7 @@ export function EducationModalContent({
             {...handlers}
             className={clsx(
               'flex gap-2.5 items-center p-1',
-              isDesktop ? 'flex-wrap justify-center' : 'flex-nonwrap',
+              isDesktop ? 'flex-wrap' : 'flex-nonwrap',
               'overflow-x-auto overscroll-x-contain',
               'scrollbar-none [&::-webkit-scrollbar]:hidden',
             )}

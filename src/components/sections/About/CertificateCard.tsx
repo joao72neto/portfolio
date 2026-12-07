@@ -1,6 +1,7 @@
 import { clsx } from 'clsx'
 import { Card } from '#/components/ui/Card'
 import { LuAward } from 'react-icons/lu'
+import { useIsDesktop } from '#/hooks/useIsDesktop'
 
 export interface CertificateCardProps {
   title: string
@@ -21,19 +22,24 @@ export function CertificateCard({
   className,
   onClick,
 }: CertificateCardProps) {
+  const isDesktop = useIsDesktop()
+
   return (
     <Card interactive onClick={onClick} variant="item" className={className}>
-      <div className="flex items-start gap-3.5">
+      <div
+        className={clsx(isDesktop ? 'flex items-start gap-3.5' : 'flow-root')}
+      >
         <div
           className={clsx(
             'flex h-10 w-10 shrink-0 items-center justify-center',
             'rounded-xl bg-primary/10 text-primary',
+            !isDesktop && 'float-left mr-3.5 mb-2',
           )}
         >
           <LuAward className="h-5 w-5" />
         </div>
 
-        <div className="flex-1 min-w-0">
+        <div className={clsx(isDesktop && 'flex-1 min-w-0')}>
           <div
             className={clsx(
               'mb-1 flex flex-col sm:flex-row',
@@ -48,7 +54,14 @@ export function CertificateCard({
             </span>
           </div>
 
-          <p className="text-xs sm:text-sm text-muted-foreground">{issuer}</p>
+          <p
+            className={clsx(
+              'text-xs sm:text-sm text-muted-foreground',
+              !isDesktop && 'clear-left pt-1',
+            )}
+          >
+            {issuer}
+          </p>
 
           {(score || level) && (
             <div className="mt-2.5 flex flex-wrap items-center gap-2">
