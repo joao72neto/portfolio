@@ -100,9 +100,8 @@ export interface ExperienceTexts {
   title: string
   description: string
   items: {
-    senior: ExperienceItemTexts
-    fullstack: ExperienceItemTexts
-    frontend: ExperienceItemTexts
+    mestresDaWeb: ExperienceItemTexts
+    muralis: ExperienceItemTexts
   }
 }
 

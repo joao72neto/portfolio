@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import { clsx } from 'clsx'
 import { Card } from '#/components/ui/Card'
 import { LuGraduationCap } from 'react-icons/lu'
@@ -7,6 +8,7 @@ export interface EducationCardProps {
   degree: string
   period: string
   status?: string
+  logoUrl?: string
   className?: string
   onClick?: () => void
 }
@@ -16,9 +18,17 @@ export function EducationCard({
   degree,
   period,
   status,
+  logoUrl,
   className,
   onClick,
 }: EducationCardProps) {
+  const [hasLogoError, setHasLogoError] = useState(false)
+
+  useEffect(() => {
+    setHasLogoError(false)
+  }, [logoUrl])
+
+  const showLogoImage = Boolean(logoUrl) && !hasLogoError
   return (
     <Card
       onClick={onClick}
@@ -33,10 +43,20 @@ export function EducationCard({
         <div
           className={clsx(
             'flex h-10 w-10 shrink-0 items-center justify-center',
-            'rounded-xl bg-primary/10 text-primary',
+            'overflow-hidden rounded-xl',
+            'bg-primary/10 text-primary',
           )}
         >
-          <LuGraduationCap className="h-5 w-5" />
+          {showLogoImage ? (
+            <img
+              src={logoUrl}
+              alt={`${institution} logo`}
+              onError={() => setHasLogoError(true)}
+              className="h-full w-full object-cover"
+            />
+          ) : (
+            <LuGraduationCap className="h-5 w-5" aria-hidden="true" />
+          )}
         </div>
 
         <div className="flex-1 min-w-0">

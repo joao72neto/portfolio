@@ -121,23 +121,17 @@ export const pt: Dictionary = {
     description:
       'Trajetória profissional e histórico de atuação na área de tecnologia.',
     items: {
-      senior: {
-        role: 'Engenheiro de Software Sênior',
-        period: '2024 - Presente',
+      mestresDaWeb: {
+        role: 'Estagiário em Desenvolvimento Front-end',
+        period: '10/2025 - 04/2026',
         description:
-          'Atuação no desenvolvimento de arquiteturas web resilientes, testes automatizados, otimização de performance e liderança técnica de squads.',
+          'Atuei como desenvolvedor front-end, responsável pelas interfaces dos projetos da empresa. Utilizei Next.js, com Tailwind CSS ou Styled Components na estilização, TanStack Query na integração com APIs REST e React Hook Form na construção dos formulários.\n\nContribuí em 5 projetos. Em 3 deles, participei de todo o processo, da estruturação inicial à integração completa. Em outro, entrei com o desenvolvimento já em andamento, refatorando fluxos existentes e dando continuidade à interface. No Protecin, um sistema legado em produção, implementei novas funcionalidades preservando o que já estava em funcionamento.\n\nTrabalhei em proximidade com os times de QA e desenvolvimento, ajudando a esclarecer fluxos e a identificar bugs antes que chegassem ao cliente. O processo seguia Kanban, com as atividades gerenciadas no Asana.',
       },
-      fullstack: {
-        role: 'Desenvolvedor Full Stack',
-        period: '2022 - 2024',
+      muralis: {
+        role: 'Estagiário em Desenvolvimento Fullstack',
+        period: '07/2025 - 10/2025',
         description:
-          'Atuação no desenvolvimento de arquiteturas web resilientes, testes automatizados, otimização de performance e liderança técnica de squads.',
-      },
-      frontend: {
-        role: 'Desenvolvedor Frontend',
-        period: '2020 - 2022',
-        description:
-          'Atuação no desenvolvimento de arquiteturas web resilientes, testes automatizados, otimização de performance e liderança técnica de squads.',
+          'Durante o programa de estágio, atuei no ciclo completo de uma aplicação de gerenciamento de finanças pessoais, desde a definição do MVP até o deploy em produção. Isso incluiu desenvolvimento de back-end e front-end, elaboração da documentação e apresentação final dos resultados para a empresa.\n\nO grande diferencial do produto era a análise geográfica de gastos: cada lançamento financeiro era registrado junto com sua localização, o que permitia ao usuário identificar em quais regiões suas despesas estavam concentradas.\n\nNa parte técnica, o back-end foi construído com Spring Boot e PostgreSQL, e o front-end com React. Para o processamento espacial dos dados de localização, utilizei ArcGIS. O deploy foi realizado na AWS com Nginx. A documentação e a apresentação seguiram os templates da empresa, e todo o processo foi conduzido com Scrum, gerenciado no Azure DevOps.',
       },
     },
   },

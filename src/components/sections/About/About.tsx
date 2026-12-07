@@ -280,6 +280,7 @@ export default function About() {
                 degree={t('about.education.fatec.degree')}
                 period={t('about.education.fatec.period')}
                 status={t('about.education.fatec.status')}
+                logoUrl="/logos/fatec-mc-logo.jpeg"
               />
               <EducationCard
                 onClick={handleOpenSenaiDetails}

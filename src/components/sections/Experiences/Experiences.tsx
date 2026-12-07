@@ -5,24 +5,37 @@ import type { ExperienceTimelineItem } from '#/components/sections/Experiences/E
 import { useLanguage } from '#/contexts/LanguageContext'
 
 interface ExperienceItemConfig {
-  id: 'senior' | 'fullstack' | 'frontend'
+  id: 'mestresDaWeb' | 'muralis'
   company: string
   logoUrl?: string
+  technologies: string[]
 }
 
 // Ordered from most recent to oldest
 const EXPERIENCE_ITEMS: ExperienceItemConfig[] = [
   {
-    id: 'senior',
-    company: 'Tech Solutions Inc.',
+    id: 'mestresDaWeb',
+    company: 'Mestres da Web',
+    logoUrl: '/logos/mestresdaweb-logo.jpeg',
+    technologies: [
+      'Next.js (React)',
+      'Tailwind CSS',
+      'TanStack Query',
+      'APIs REST',
+    ],
   },
   {
-    id: 'fullstack',
-    company: 'Digital Innovation Lab',
-  },
-  {
-    id: 'frontend',
-    company: 'Startup Studio',
+    id: 'muralis',
+    company: 'Muralis',
+    logoUrl: '/logos/muralis-logo.jpeg',
+    technologies: [
+      'Spring Boot (Java)',
+      'PostgreSQL',
+      'React',
+      'ArcGIS',
+      'AWS',
+      'Scrum',
+    ],
   },
 ]
 
@@ -37,6 +50,7 @@ export function Experiences() {
       period: t(`experience.items.${item.id}.period`),
       description: t(`experience.items.${item.id}.description`),
       logoUrl: item.logoUrl,
+      technologies: item.technologies,
     }),
   )
 

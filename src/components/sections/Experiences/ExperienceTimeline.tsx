@@ -9,6 +9,7 @@ export interface ExperienceTimelineItem {
   period: string
   description: string
   logoUrl?: string
+  technologies?: string[]
 }
 
 export interface ExperienceTimelineProps {
@@ -64,6 +65,7 @@ export function ExperienceTimeline({
                 period={item.period}
                 description={item.description}
                 logoUrl={item.logoUrl}
+                technologies={item.technologies}
               />
             </RevealBlock>
           </li>

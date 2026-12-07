@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { clsx } from 'clsx'
 import { LuBuilding2 } from 'react-icons/lu'
 import { Card } from '#/components/ui/Card'
+import { TechBadge } from '#/components/ui/TechBadge'
+import { useDragScroll } from '#/hooks/useDragScroll'
 
 export interface ExperienceCardProps {
   role: string
@@ -9,6 +11,7 @@ export interface ExperienceCardProps {
   period: string
   description: string
   logoUrl?: string
+  technologies?: string[]
   className?: string
 }
 
@@ -18,6 +21,7 @@ export function ExperienceCard({
   period,
   description,
   logoUrl,
+  technologies,
   className,
 }: ExperienceCardProps) {
   const [hasLogoError, setHasLogoError] = useState(false)
@@ -27,6 +31,7 @@ export function ExperienceCard({
   }, [logoUrl])
 
   const showLogoImage = Boolean(logoUrl) && !hasLogoError
+  const { handlers, ref } = useDragScroll<HTMLDivElement>()
 
   return (
     <Card variant="item" className={className}>
@@ -43,7 +48,7 @@ export function ExperienceCard({
               src={logoUrl}
               alt={`${company} logo`}
               onError={() => setHasLogoError(true)}
-              className="h-full w-full object-contain p-1.5"
+              className="h-full w-full object-cover"
             />
           ) : (
             <LuBuilding2 className="h-5 w-5" aria-hidden="true" />
@@ -70,6 +75,24 @@ export function ExperienceCard({
           <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
             {description}
           </p>
+
+          {technologies && technologies.length > 0 && (
+            <div
+              ref={ref}
+              {...handlers}
+              className={clsx(
+                'mt-3 flex flex-nonwrap gap-1.5 p-1',
+                'overflow-x-auto overscroll-x-contain cursor-default',
+                'scrollbar-none [&::-webkit-scrollbar]:hidden',
+              )}
+            >
+              {technologies.map((tech) => (
+                <TechBadge key={tech} className="text-xs px-2.5 py-1">
+                  {tech}
+                </TechBadge>
+              ))}
+            </div>
+          )}
         </div>
       </div>
     </Card>
