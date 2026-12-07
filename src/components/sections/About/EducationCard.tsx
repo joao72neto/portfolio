@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { clsx } from 'clsx'
-import { Card } from '#/components/ui/cards/Card'
+import { Card } from '#/components/ui/Card'
 import { LuGraduationCap } from 'react-icons/lu'
 
 export interface EducationCardProps {
@@ -30,7 +30,15 @@ export function EducationCard({
 
   const showLogoImage = Boolean(logoUrl) && !hasLogoError
   return (
-    <Card interactive onClick={onClick} variant="item" className={className}>
+    <Card
+      onClick={onClick}
+      variant="item"
+      className={clsx(
+        'transition-all duration-200',
+        'hover:border-border hover:shadow-md hover:-translate-y-0.5',
+        className,
+      )}
+    >
       <div className="flex items-start gap-3.5">
         <div
           className={clsx(

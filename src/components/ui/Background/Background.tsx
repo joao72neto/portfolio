@@ -97,7 +97,7 @@ const Background = ({ theme }: { theme: string }) => {
               particleBaseSize={100}
               glow={0.5}
               twinkle={0.3}
-              moveParticlesOnHover={false}
+              moveParticlesOnHover
               hoverEffect="parallax"
               sizeRandomness={1}
               shape="circle"

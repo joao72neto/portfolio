@@ -1,4 +1,4 @@
-import Card from '#/components/ui/cards/Card'
+import Card from '#/components/ui/Card'
 import SectionHeader from '#/components/ui/SectionHeader'
 import FeaturedProjectCard from '#/components/sections/Projects/FeaturedProjectCard'
 import ProjectsCardsCarousel from '#/components/sections/Projects/ProjectsCardsCarousel/ProjectsCardsCarousel'
