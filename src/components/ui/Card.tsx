@@ -46,9 +46,15 @@ export function Card({
           'shadow-[inset_0_1px_0_0_rgba(255,255,255,0.4),0_1px_8px_-4px_rgba(0,0,0,0.05)]',
           'dark:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.06),0_2px_10px_-4px_rgba(0,0,0,0.25)]',
           interactive && [
-            'transition-[border-color,box-shadow] duration-200',
-            'hover:border-border hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.55),0_4px_14px_-6px_rgba(0,0,0,0.1)]',
-            'dark:hover:border-white/15 dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.09),0_4px_14px_-6px_rgba(0,0,0,0.35)]',
+            'transition-[transform,border-color,box-shadow,background-color] duration-200 ease-out',
+            'motion-reduce:transition-none motion-reduce:hover:translate-y-0',
+            'hover:-translate-y-0.5',
+            'hover:border-primary/35 dark:hover:border-white/25',
+            'hover:from-white/70 hover:to-white/30',
+            'dark:hover:from-white/[0.05] dark:hover:to-white/[0.02]',
+            'hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.7),0_10px_24px_-8px_rgba(0,0,0,0.12)]',
+            'dark:hover:shadow-[inset_0_1px_0_0_rgba(255,255,255,0.14),0_12px_28px_-8px_rgba(0,0,0,0.45)]',
+            isClickable && 'active:translate-y-0',
           ],
         ],
         isClickable &&

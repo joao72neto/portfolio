@@ -34,7 +34,7 @@ export function ExperienceCard({
   const { handlers, ref } = useDragScroll<HTMLDivElement>()
 
   return (
-    <Card variant="item" className={className}>
+    <Card interactive variant="item" className={className}>
       <div className="flex items-start gap-3.5 sm:gap-4">
         <div
           className={clsx(

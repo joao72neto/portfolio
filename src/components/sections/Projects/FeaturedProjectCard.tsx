@@ -30,11 +30,11 @@ export function FeaturedProjectCard({
 
   return (
     <Card
+      interactive
       variant="item"
       className={clsx(
         'w-full overflow-hidden',
         'border border-border/70 bg-card',
-        'transition-all duration-200 hover:border-border',
         'p-5 sm:p-7 md:p-8',
         className,
       )}
