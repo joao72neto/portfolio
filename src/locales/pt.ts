@@ -128,29 +128,29 @@ export const pt: Dictionary = {
           'Atuei como desenvolvedor front-end, responsável pelas interfaces dos projetos da empresa. Utilizei Next.js, com Tailwind CSS ou Styled Components na estilização, TanStack Query na integração com APIs REST e React Hook Form na construção dos formulários.\n\nContribuí em 5 projetos. Em 3 deles, participei de todo o processo, da estruturação inicial à integração completa. Em outro, entrei com o desenvolvimento já em andamento, refatorando fluxos existentes e dando continuidade à interface. No Protecin, um sistema legado em produção, implementei novas funcionalidades preservando o que já estava em funcionamento.\n\nTrabalhei em proximidade com os times de QA e desenvolvimento, ajudando a esclarecer fluxos e a identificar bugs antes que chegassem ao cliente. O processo seguia Kanban, com as atividades gerenciadas no Asana.',
         projects: {
           project1: {
-            title: 'Projeto Corporativo 1',
+            title: 'GTI Express - Centro de Distribuição',
             description:
-              'Descrição mockada do projeto 1 desenvolvido na Mestres da Web, detalhando responsabilidades de front-end, integração com APIs REST e organização de fluxos de interface.',
+              'Aplicação voltada ao gerenciamento de pacotes em um centro de distribuição de e-commerce. O sistema permite o cadastro e escaneamento de pacotes, aplicação de filtros, realização de buscas, integração com outros módulos e autenticação de usuários.\n\nFui responsável pela implementação das interfaces do módulo de centro de distribuição desde a sua base, desenvolvendo as telas e seus fluxos. Posteriormente, realizei a integração com a API, preparando o módulo para uma futura implantação.\n\nAs principais tecnologias utilizadas foram Next.js, Tailwind CSS, Styled-components e TanStack Query.',
           },
           project2: {
-            title: 'Projeto Corporativo 2',
+            title: 'S4Y (Stay for You) - Web Hóspede',
             description:
-              'Descrição mockada do projeto 2 desenvolvido na Mestres da Web, com foco na estruturação inicial da aplicação, estilização responsiva e validação de formulários.',
+              'Aplicação para reserva de hospedagens, com proposta semelhante à do Airbnb. Entre suas funcionalidades estavam a visualização de acomodações em um mapa, filtros por preço e localização, fluxo de checkout para pagamentos, galeria de fotos das hospedagens, autenticação para múltiplos usuários e visualização de prévias das acomodações por usuários não autenticados.\n\nParticipei do desenvolvimento da aplicação desde o início, implementando suas interfaces e fluxos. A integração com a API não foi totalmente concluída, pois fui remanejado para outro projeto durante o desenvolvimento.\n\nForam utilizadas tecnologias como Next.js, Tailwind CSS, TanStack Query, Context API e React Hook Form.',
           },
           project3: {
-            title: 'Projeto Corporativo 3',
+            title: 'Conectpront',
             description:
-              'Descrição mockada do projeto 3 desenvolvido na Mestres da Web, envolvendo implementação completa de telas, gerenciamento de estado assíncrono e alinhamento com QA.',
+              'Sistema para acompanhamento médico e gerenciamento de consultas. Atuei no módulo administrativo, responsável por configurar funcionalidades que se refletem nos demais módulos do sistema. Entre os recursos disponíveis estavam o gerenciamento de consultas, a configuração de fluxos de chatbot, a geração de relatórios e a autenticação de usuários.\n\nParticipei da construção das interfaces utilizando Next.js e Tailwind CSS desde o início do projeto, concluindo a implementação das telas e dos fluxos da aplicação. A integração com a API foi realizada parcialmente, contemplando os fluxos de autenticação.\n\nAs principais tecnologias utilizadas foram Next.js, Tailwind CSS e TanStack Query.',
           },
           project4: {
-            title: 'Projeto Corporativo 4',
+            title: 'Krros',
             description:
-              'Descrição mockada do projeto 4 na Mestres da Web, onde participei da refatoração de fluxos existentes e continuidade da evolução visual e funcional da interface.',
+              'Sistema voltado à venda de automóveis, que já estava em andamento quando entrei no projeto.\n\nMinha atuação foi concentrada principalmente na refatoração e organização do código, extraindo componentes reutilizáveis das telas, padronizando as cores do tema e resolvendo diversas pendências relacionadas à qualidade e manutenção da aplicação.',
           },
           project5: {
-            title: 'Protecin (Sistema Legado)',
+            title: 'Protecin',
             description:
-              'Descrição mockada da atuação no sistema legado Protecin em produção, implementando novas funcionalidades e mantendo a estabilidade dos módulos já existentes.',
+              'Sistema legado da empresa, no qual participei da implementação de novas telas e funcionalidades para o cadastro e gerenciamento de equipamentos, como hidrantes e portas corta-fogo.\n\nApós a implementação das interfaces e funcionalidades, também realizei a integração com a API e participei da validação das entregas junto à equipe de QA.',
           },
         },
       },
@@ -161,9 +161,9 @@ export const pt: Dictionary = {
           'Durante o programa de estágio, atuei no ciclo completo de uma aplicação de gerenciamento de finanças pessoais, desde a definição do MVP até o deploy em produção. Isso incluiu desenvolvimento de back-end e front-end, elaboração da documentação e apresentação final dos resultados para a empresa.\n\nO grande diferencial do produto era a análise geográfica de gastos: cada lançamento financeiro era registrado junto com sua localização, o que permitia ao usuário identificar em quais regiões suas despesas estavam concentradas.\n\nNa parte técnica, o back-end foi construído com Spring Boot e PostgreSQL, e o front-end com React. Para o processamento espacial dos dados de localização, utilizei ArcGIS. O deploy foi realizado na AWS com Nginx. A documentação e a apresentação seguiram os templates da empresa, e todo o processo foi conduzido com Scrum, gerenciado no Azure DevOps.',
         projects: {
           project1: {
-            title: 'Aplicação de Finanças Pessoais com Análise Geográfica',
+            title: 'Minhas Finanças',
             description:
-              'Descrição mockada do projeto fullstack desenvolvido na Muralis, integrando registro financeiro com dados espaciais via ArcGIS, Spring Boot, PostgreSQL e React.',
+              'Aplicação fullstack para controle de finanças pessoais, desenvolvida como parte do programa de estágio da empresa Muralis. O sistema permite o cadastro e gerenciamento de lançamentos financeiros, visualização geográfica dos dados, importação e exportação de informações para backup e autenticação para múltiplos usuários.\n\nAtuei no desenvolvimento da aplicação utilizando React, Java Spring, PostgreSQL e ArcGIS. O projeto foi implantado na AWS para a apresentação final à empresa.',
           },
         },
       },

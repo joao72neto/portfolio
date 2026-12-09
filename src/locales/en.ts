@@ -127,29 +127,29 @@ export const en: Dictionary = {
           'I worked as a front-end developer, responsible for the user interfaces of the company\'s projects. I used Next.js, with Tailwind CSS or Styled Components for styling, TanStack Query for REST API integration, and React Hook Form for building forms.\n\nI contributed to 5 projects. On 3 of them, I was involved from the initial setup through to full integration. On another, I joined when development was already underway, refactoring existing flows and continuing the interface work. On Protecin, a legacy system in production, I implemented new features while preserving existing functionality.\n\nI worked closely with the QA and development teams, helping clarify flows and catch bugs before they reached the client. The process followed Kanban, with tasks managed in Asana.',
         projects: {
           project1: {
-            title: 'Corporate Project 1',
+            title: 'GTI Express - Distribution Center',
             description:
-              'Mock description of project 1 developed at Mestres da Web, detailing front-end responsibilities, REST API integration, and UI flow organization.',
+              'An application designed to manage packages within an e-commerce distribution center. The system allows users to register and scan packages, apply filters, perform searches, integrate with other modules, and authenticate users.\n\nI was responsible for implementing the distribution center module\'s user interfaces from the ground up, developing its screens and workflows. I subsequently integrated the module with the API, preparing it for future deployment.\n\nThe main technologies used were Next.js, Tailwind CSS, Styled Components, and TanStack Query.',
           },
           project2: {
-            title: 'Corporate Project 2',
+            title: 'S4Y (Stay for You) - Guest Web App',
             description:
-              'Mock description of project 2 developed at Mestres da Web, focused on initial application setup, responsive styling, and form validation.',
+              'A booking application for accommodations, with a concept similar to Airbnb. Its features included map-based accommodation browsing, price and location filters, a payment checkout flow, photo galleries, multi-user authentication, and accommodation previews for unauthenticated users.\n\nI participated in the application\'s development from the beginning, implementing its user interfaces and workflows. The API integration was not fully completed because I was reassigned to another project during development.\n\nThe main technologies used were Next.js, Tailwind CSS, TanStack Query, Context API, and React Hook Form.',
           },
           project3: {
-            title: 'Corporate Project 3',
+            title: 'Conectpront',
             description:
-              'Mock description of project 3 developed at Mestres da Web, covering full screen implementation, async state management, and QA alignment.',
+              'A system for medical follow-ups and appointment management. I worked on the administrative module, which was responsible for configuring features that were reflected across the system\'s other modules. Its functionalities included appointment management, chatbot workflow configuration, report generation, and user authentication.\n\nI participated in building the user interfaces using Next.js and Tailwind CSS from the beginning of the project, completing the implementation of its screens and workflows. API integration was partially completed, covering the authentication flows.\n\nThe main technologies used were Next.js, Tailwind CSS, and TanStack Query.',
           },
           project4: {
-            title: 'Corporate Project 4',
+            title: 'Krros',
             description:
-              'Mock description of project 4 at Mestres da Web, where I refactored existing flows and continued the visual and functional evolution of the interface.',
+              'An application focused on automotive sales, which was already under development when I joined the project.\n\nMy work focused primarily on code refactoring and organization, extracting reusable components from existing screens, standardizing the application\'s theme colors, and addressing several code quality and maintainability issues.',
           },
           project5: {
-            title: 'Protecin (Legacy System)',
+            title: 'Protecin',
             description:
-              'Mock description of work on the Protecin legacy production system, implementing new features while preserving stability across existing modules.',
+              'A legacy system developed by the company, in which I participated in implementing new screens and features for registering and managing equipment, such as fire hydrants and fire doors.\n\nAfter implementing the interfaces and functionalities, I also integrated them with the API and participated in validating the deliverables alongside the QA team.',
           },
         },
       },
@@ -160,9 +160,9 @@ export const en: Dictionary = {
           'During the internship program, I worked on the full lifecycle of a personal finance management application, from defining the MVP through to production deployment. This included back-end and front-end development, writing the documentation, and delivering the final presentation to the company.\n\nThe product\'s key differentiator was its geographic spending analysis: each financial entry was recorded along with its location, allowing users to identify which regions their expenses were concentrated in.\n\nOn the technical side, the back-end was built with Spring Boot and PostgreSQL, and the front-end with React. I used ArcGIS for the spatial processing of location data. Deployment was done on AWS with Nginx. Documentation and presentation followed the company\'s templates, and the entire process was run with Scrum, managed in Azure DevOps.',
         projects: {
           project1: {
-            title: 'Personal Finance App with Geographic Analysis',
+            title: 'Minhas Finanças (My Finances)',
             description:
-              'Mock description of the full stack project developed at Muralis, integrating financial entries with spatial data via ArcGIS, Spring Boot, PostgreSQL, and React.',
+              'A full-stack personal finance management application developed as part of Muralis\' internship program. The system allows users to register and manage financial transactions, visualize data geographically, import and export information for backup purposes, and authenticate multiple users.\n\nI contributed to the development of the application using React, Java Spring, PostgreSQL, and ArcGIS. The project was deployed on AWS for its final presentation to the company.',
           },
         },
       },
