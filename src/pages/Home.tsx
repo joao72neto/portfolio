@@ -28,7 +28,7 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col" data-snap-page>
       {/* Lateral navigation dots (desktop) */}
       <SectionDots />
 

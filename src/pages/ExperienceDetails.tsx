@@ -10,6 +10,8 @@ import type { DetailsFooterAction } from '#/components/ui/DetailsFooter'
 import TechBadge from '#/components/ui/TechBadge'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { getExperienceById } from '#/data/experiencesData'
+import { useDragScroll } from '#/hooks/useDragScroll'
+import { useIsDesktop } from '#/hooks/useIsDesktop'
 
 export interface ExperienceDetailsProps {
   experienceId: string
@@ -20,6 +22,9 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
   const navigate = useNavigate()
   const experience = getExperienceById(experienceId)
   const [hasLogoError, setHasLogoError] = useState(false)
+
+  const { ref, handlers } = useDragScroll<HTMLDivElement>()
+  const isDesktop = useIsDesktop()
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -148,7 +153,7 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
 
           {/* Right Column: Technologies */}
           {experience.technologies.length > 0 && (
-            <div className="flex flex-col gap-3 col-span-2">
+            <div className="flex flex-col gap-3 col-span-4 lg:col-span-2">
               <h2
                 className={clsx(
                   'text-xs sm:text-sm font-semibold tracking-wide uppercase',
@@ -158,7 +163,16 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
                 {t('experience.details.technologiesTitle')}
               </h2>
 
-              <div className="flex flex-wrap gap-2">
+              <div
+                ref={ref}
+                {...handlers}
+                className={clsx(
+                  'flex gap-2',
+                  isDesktop ? 'flex-wrap' : 'flex-nonwrap p-1',
+                  'overflow-x-auto overscroll-x-contain cursor-default',
+                  'scrollbar-none [&::-webkit-scrollbar]:hidden',
+                )}
+              >
                 {experience.technologies.map((tech) => (
                   <TechBadge key={tech} className="text-xs px-2.5 py-1">
                     {tech}

@@ -1,7 +1,5 @@
 import { clsx } from 'clsx'
 import TechBadge from '#/components/ui/TechBadge'
-import { useDragScroll } from '#/hooks/useDragScroll'
-import { useIsDesktop } from '#/hooks/useIsDesktop'
 
 export interface EducationModalTechItem {
   name: string
@@ -27,9 +25,6 @@ export function EducationModalContent({
   technologiesTitle,
   technologies,
 }: EducationModalContentProps) {
-  const { ref, handlers } = useDragScroll<HTMLDivElement>()
-  const isDesktop = useIsDesktop()
-
   return (
     <div className="flex flex-col text-left">
       {/* Header */}
@@ -80,14 +75,7 @@ export function EducationModalContent({
             {technologiesTitle}
           </h4>
           <div
-            ref={ref}
-            {...handlers}
-            className={clsx(
-              'flex gap-2.5 items-center p-1',
-              isDesktop ? 'flex-wrap' : 'flex-nonwrap',
-              'overflow-x-auto overscroll-x-contain',
-              'scrollbar-none [&::-webkit-scrollbar]:hidden',
-            )}
+            className={clsx('flex flex-wrap gap-2.5 items-center')}
             role="list"
             aria-label={technologiesTitle}
           >

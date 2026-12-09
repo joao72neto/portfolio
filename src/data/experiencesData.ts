@@ -29,6 +29,8 @@ export const EXPERIENCE_ITEMS: ExperienceConfig[] = [
       'Tailwind CSS',
       'TanStack Query',
       'APIs REST',
+      'React Hook Form',
+      'Styled Components',
     ],
     projects: [
       {
