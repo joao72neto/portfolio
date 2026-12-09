@@ -8,7 +8,9 @@ import { Card } from '#/components/ui/Card'
 import DetailsFooter from '#/components/ui/DetailsFooter'
 import type { DetailsFooterAction } from '#/components/ui/DetailsFooter'
 import TechBadge from '#/components/ui/TechBadge'
+import ExperienceModalContent from '#/components/sections/Experiences/modals/ExperienceModalContent'
 import { useLanguage } from '#/contexts/LanguageContext'
+import { useModal } from '#/contexts/ModalContext'
 import { getExperienceById } from '#/data/experiencesData'
 import { useDragScroll } from '#/hooks/useDragScroll'
 import { useIsDesktop } from '#/hooks/useIsDesktop'
@@ -19,6 +21,7 @@ export interface ExperienceDetailsProps {
 
 export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
   const { t } = useLanguage()
+  const { openModal } = useModal()
   const navigate = useNavigate()
   const experience = getExperienceById(experienceId)
   const [hasLogoError, setHasLogoError] = useState(false)
@@ -33,6 +36,10 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
 
   const handleBackToExperiences = () => {
     void navigate({ to: '/', hash: 'experience' })
+  }
+
+  const handleOpenProjectDetails = (title: string, description: string) => {
+    openModal(<ExperienceModalContent title={title} description={description} />)
   }
 
   if (!experience) {
@@ -196,21 +203,27 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
             </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {experience.projects.map((project) => (
-                <Card
-                  key={project.id}
-                  variant="item"
-                  interactive
-                  className="flex flex-col gap-2 p-5"
-                >
-                  <h3 className="text-base font-semibold text-foreground leading-snug">
-                    {t(project.titleKey)}
-                  </h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-                    {t(project.descriptionKey)}
-                  </p>
-                </Card>
-              ))}
+              {experience.projects.map((project) => {
+                const title = t(project.titleKey)
+                const description = t(project.descriptionKey)
+
+                return (
+                  <Card
+                    key={project.id}
+                    variant="item"
+                    interactive
+                    onClick={() => handleOpenProjectDetails(title, description)}
+                    className="flex flex-col gap-2 p-5"
+                  >
+                    <h3 className="text-base font-semibold text-foreground leading-snug">
+                      {title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                      {description}
+                    </p>
+                  </Card>
+                )
+              })}
             </div>
           </section>
         )}
