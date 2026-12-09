@@ -167,8 +167,8 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
                 ref={ref}
                 {...handlers}
                 className={clsx(
-                  'flex gap-2',
-                  isDesktop ? 'flex-wrap' : 'flex-nonwrap p-1',
+                  'flex gap-2 p-1',
+                  isDesktop ? 'flex-wrap' : 'flex-nonwrap',
                   'overflow-x-auto overscroll-x-contain cursor-default',
                   'scrollbar-none [&::-webkit-scrollbar]:hidden',
                 )}
