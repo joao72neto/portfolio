@@ -1,46 +1,18 @@
+import { useNavigate } from '@tanstack/react-router'
 import Card from '#/components/ui/Card'
 import SectionHeader from '#/components/ui/SectionHeader'
 import ExperienceTimeline from '#/components/sections/Experiences/ExperienceTimeline'
 import type { ExperienceTimelineItem } from '#/components/sections/Experiences/ExperienceTimeline'
 import { useLanguage } from '#/contexts/LanguageContext'
-
-interface ExperienceItemConfig {
-  id: 'mestresDaWeb' | 'muralis'
-  company: string
-  logoUrl?: string
-  technologies: string[]
-}
-
-// Ordered from most recent to oldest
-const EXPERIENCE_ITEMS: ExperienceItemConfig[] = [
-  {
-    id: 'mestresDaWeb',
-    company: 'Mestres da Web',
-    logoUrl: '/logos/mestresdaweb-logo.jpeg',
-    technologies: [
-      'Next.js (React)',
-      'Tailwind CSS',
-      'TanStack Query',
-      'APIs REST',
-    ],
-  },
-  {
-    id: 'muralis',
-    company: 'Muralis',
-    logoUrl: '/logos/muralis-logo.jpeg',
-    technologies: [
-      'Spring Boot (Java)',
-      'PostgreSQL',
-      'React',
-      'ArcGIS',
-      'AWS',
-      'Scrum',
-    ],
-  },
-]
+import { EXPERIENCE_ITEMS } from '#/data/experiencesData'
 
 export function Experiences() {
   const { t } = useLanguage()
+  const navigate = useNavigate()
+
+  const handleExperienceClick = (id: string) => {
+    void navigate({ to: '/experiences/$id', params: { id } })
+  }
 
   const timelineItems: ExperienceTimelineItem[] = EXPERIENCE_ITEMS.map(
     (item) => ({
@@ -62,7 +34,10 @@ export function Experiences() {
         description={t('experience.description')}
       />
 
-      <ExperienceTimeline items={timelineItems} />
+      <ExperienceTimeline
+        items={timelineItems}
+        onItemClick={handleExperienceClick}
+      />
     </Card>
   )
 }

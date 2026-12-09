@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react'
-import type { ReactNode } from 'react'
 import { useNavigate } from '@tanstack/react-router'
-import { ChevronLeft, ExternalLink, Smartphone } from 'lucide-react'
+import { ExternalLink, Smartphone } from 'lucide-react'
 import { FaGithub } from 'react-icons/fa'
 import { clsx } from 'clsx'
+import BackButton from '#/components/ui/BackButton'
 import { Card } from '#/components/ui/Card'
 import Carousel from '#/components/ui/Carousel/Carousel'
+import DetailsFooter from '#/components/ui/DetailsFooter'
+import type { DetailsFooterAction } from '#/components/ui/DetailsFooter'
 import Lightbox from '#/components/ui/modals/Lightbox'
 import TechBadge from '#/components/ui/TechBadge'
 import { useLanguage } from '#/contexts/LanguageContext'
@@ -14,14 +16,6 @@ import { getProjectById } from '#/data/projectsData'
 
 export interface ProjectDetailsProps {
   projectId: string
-}
-
-interface ActionLinkItem {
-  key: string
-  href: string
-  label: string
-  icon: ReactNode
-  primary?: boolean
 }
 
 export function ProjectDetails({ projectId }: ProjectDetailsProps) {
@@ -41,23 +35,6 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
     void navigate({ to: '/', hash: 'projects' })
   }
 
-  const backButton = (
-    <button
-      type="button"
-      onClick={handleBackToProjects}
-      aria-label={t('projects.details.backToProjects')}
-      className={clsx(
-        'flex h-9 w-9 shrink-0 items-center justify-center',
-        'rounded-lg border border-border/60 bg-background/60',
-        'text-muted-foreground transition-colors',
-        'hover:bg-accent hover:text-foreground',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-      )}
-    >
-      <ChevronLeft className="h-5 w-5" />
-    </button>
-  )
-
   if (!project) {
     return (
       <div className="flex flex-col gap-6 py-8 sm:py-12">
@@ -70,7 +47,10 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
           )}
         >
           <div className="flex items-center gap-3">
-            {backButton}
+            <BackButton
+              onClick={handleBackToProjects}
+              ariaLabel={t('projects.details.backToProjects')}
+            />
             <h1 className="text-2xl font-bold tracking-tight text-foreground">
               {t('projects.details.notFoundTitle')}
             </h1>
@@ -83,7 +63,7 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
     )
   }
 
-  const actionLinks: ActionLinkItem[] = []
+  const actionLinks: DetailsFooterAction[] = []
   if (project.links?.deploy) {
     actionLinks.push({
       key: 'deploy',
@@ -130,7 +110,10 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
           {/* Left Column: Title, Description, Technologies */}
           <div className="flex flex-col gap-5 sm:gap-6">
             <div className="flex items-center gap-3">
-              {backButton}
+              <BackButton
+                onClick={handleBackToProjects}
+                ariaLabel={t('projects.details.backToProjects')}
+              />
               <h1
                 className={clsx(
                   'text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight',
@@ -192,36 +175,7 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
           )}
         </div>
 
-        {/* Internal Card Footer */}
-        {actionLinks.length > 0 && (
-          <footer
-            className={clsx(
-              'flex flex-wrap items-center gap-3',
-              'border-t border-border/50 pt-5 sm:pt-6',
-            )}
-          >
-            {actionLinks.map((action) => (
-              <a
-                key={action.key}
-                href={action.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={clsx(
-                  'inline-flex items-center gap-2',
-                  'px-4 py-2 rounded-lg',
-                  'text-sm font-medium transition-colors',
-                  'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
-                  action.primary
-                    ? 'bg-primary text-primary-foreground hover:bg-primary/90'
-                    : 'border border-border/60 bg-background/60 text-foreground hover:bg-accent hover:text-accent-foreground',
-                )}
-              >
-                {action.icon}
-                <span>{action.label}</span>
-              </a>
-            ))}
-          </footer>
-        )}
+        <DetailsFooter actions={actionLinks} />
       </Card>
 
       {project.images.length > 0 && (

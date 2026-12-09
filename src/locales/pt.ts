@@ -126,13 +126,56 @@ export const pt: Dictionary = {
         period: '10/2025 - 04/2026',
         description:
           'Atuei como desenvolvedor front-end, responsável pelas interfaces dos projetos da empresa. Utilizei Next.js, com Tailwind CSS ou Styled Components na estilização, TanStack Query na integração com APIs REST e React Hook Form na construção dos formulários.\n\nContribuí em 5 projetos. Em 3 deles, participei de todo o processo, da estruturação inicial à integração completa. Em outro, entrei com o desenvolvimento já em andamento, refatorando fluxos existentes e dando continuidade à interface. No Protecin, um sistema legado em produção, implementei novas funcionalidades preservando o que já estava em funcionamento.\n\nTrabalhei em proximidade com os times de QA e desenvolvimento, ajudando a esclarecer fluxos e a identificar bugs antes que chegassem ao cliente. O processo seguia Kanban, com as atividades gerenciadas no Asana.',
+        projects: {
+          project1: {
+            title: 'Projeto Corporativo 1',
+            description:
+              'Descrição mockada do projeto 1 desenvolvido na Mestres da Web, detalhando responsabilidades de front-end, integração com APIs REST e organização de fluxos de interface.',
+          },
+          project2: {
+            title: 'Projeto Corporativo 2',
+            description:
+              'Descrição mockada do projeto 2 desenvolvido na Mestres da Web, com foco na estruturação inicial da aplicação, estilização responsiva e validação de formulários.',
+          },
+          project3: {
+            title: 'Projeto Corporativo 3',
+            description:
+              'Descrição mockada do projeto 3 desenvolvido na Mestres da Web, envolvendo implementação completa de telas, gerenciamento de estado assíncrono e alinhamento com QA.',
+          },
+          project4: {
+            title: 'Projeto Corporativo 4',
+            description:
+              'Descrição mockada do projeto 4 na Mestres da Web, onde participei da refatoração de fluxos existentes e continuidade da evolução visual e funcional da interface.',
+          },
+          project5: {
+            title: 'Protecin (Sistema Legado)',
+            description:
+              'Descrição mockada da atuação no sistema legado Protecin em produção, implementando novas funcionalidades e mantendo a estabilidade dos módulos já existentes.',
+          },
+        },
       },
       muralis: {
         role: 'Estagiário em Desenvolvimento Fullstack',
         period: '07/2025 - 10/2025',
         description:
           'Durante o programa de estágio, atuei no ciclo completo de uma aplicação de gerenciamento de finanças pessoais, desde a definição do MVP até o deploy em produção. Isso incluiu desenvolvimento de back-end e front-end, elaboração da documentação e apresentação final dos resultados para a empresa.\n\nO grande diferencial do produto era a análise geográfica de gastos: cada lançamento financeiro era registrado junto com sua localização, o que permitia ao usuário identificar em quais regiões suas despesas estavam concentradas.\n\nNa parte técnica, o back-end foi construído com Spring Boot e PostgreSQL, e o front-end com React. Para o processamento espacial dos dados de localização, utilizei ArcGIS. O deploy foi realizado na AWS com Nginx. A documentação e a apresentação seguiram os templates da empresa, e todo o processo foi conduzido com Scrum, gerenciado no Azure DevOps.',
+        projects: {
+          project1: {
+            title: 'Aplicação de Finanças Pessoais com Análise Geográfica',
+            description:
+              'Descrição mockada do projeto fullstack desenvolvido na Muralis, integrando registro financeiro com dados espaciais via ArcGIS, Spring Boot, PostgreSQL e React.',
+          },
+        },
       },
+    },
+    details: {
+      backToExperiences: 'Voltar para experiências',
+      technologiesTitle: 'Tecnologias Utilizadas',
+      projectsTitle: 'Projetos na Empresa',
+      visitCompany: 'Visitar site da empresa',
+      notFoundTitle: 'Experiência não encontrada',
+      notFoundDescription:
+        'A experiência solicitada não foi encontrada ou não está mais disponível.',
     },
   },
   footer: {

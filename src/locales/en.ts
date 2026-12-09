@@ -125,13 +125,56 @@ export const en: Dictionary = {
         period: '10/2025 - 04/2026',
         description:
           'I worked as a front-end developer, responsible for the user interfaces of the company\'s projects. I used Next.js, with Tailwind CSS or Styled Components for styling, TanStack Query for REST API integration, and React Hook Form for building forms.\n\nI contributed to 5 projects. On 3 of them, I was involved from the initial setup through to full integration. On another, I joined when development was already underway, refactoring existing flows and continuing the interface work. On Protecin, a legacy system in production, I implemented new features while preserving existing functionality.\n\nI worked closely with the QA and development teams, helping clarify flows and catch bugs before they reached the client. The process followed Kanban, with tasks managed in Asana.',
+        projects: {
+          project1: {
+            title: 'Corporate Project 1',
+            description:
+              'Mock description of project 1 developed at Mestres da Web, detailing front-end responsibilities, REST API integration, and UI flow organization.',
+          },
+          project2: {
+            title: 'Corporate Project 2',
+            description:
+              'Mock description of project 2 developed at Mestres da Web, focused on initial application setup, responsive styling, and form validation.',
+          },
+          project3: {
+            title: 'Corporate Project 3',
+            description:
+              'Mock description of project 3 developed at Mestres da Web, covering full screen implementation, async state management, and QA alignment.',
+          },
+          project4: {
+            title: 'Corporate Project 4',
+            description:
+              'Mock description of project 4 at Mestres da Web, where I refactored existing flows and continued the visual and functional evolution of the interface.',
+          },
+          project5: {
+            title: 'Protecin (Legacy System)',
+            description:
+              'Mock description of work on the Protecin legacy production system, implementing new features while preserving stability across existing modules.',
+          },
+        },
       },
       muralis: {
         role: 'Full Stack Development Intern',
         period: '07/2025 - 10/2025',
         description:
           'During the internship program, I worked on the full lifecycle of a personal finance management application, from defining the MVP through to production deployment. This included back-end and front-end development, writing the documentation, and delivering the final presentation to the company.\n\nThe product\'s key differentiator was its geographic spending analysis: each financial entry was recorded along with its location, allowing users to identify which regions their expenses were concentrated in.\n\nOn the technical side, the back-end was built with Spring Boot and PostgreSQL, and the front-end with React. I used ArcGIS for the spatial processing of location data. Deployment was done on AWS with Nginx. Documentation and presentation followed the company\'s templates, and the entire process was run with Scrum, managed in Azure DevOps.',
+        projects: {
+          project1: {
+            title: 'Personal Finance App with Geographic Analysis',
+            description:
+              'Mock description of the full stack project developed at Muralis, integrating financial entries with spatial data via ArcGIS, Spring Boot, PostgreSQL, and React.',
+          },
+        },
       },
+    },
+    details: {
+      backToExperiences: 'Back to experiences',
+      technologiesTitle: 'Technologies Used',
+      projectsTitle: 'Projects at the Company',
+      visitCompany: 'Visit company website',
+      notFoundTitle: 'Experience not found',
+      notFoundDescription:
+        'The requested experience could not be found or is no longer available.',
     },
   },
   footer: {

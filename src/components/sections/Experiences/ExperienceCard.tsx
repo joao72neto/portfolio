@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import type { MouseEvent, PointerEvent } from 'react'
 import { clsx } from 'clsx'
 import { LuBuilding2 } from 'react-icons/lu'
 import { Card } from '#/components/ui/Card'
@@ -13,6 +14,7 @@ export interface ExperienceCardProps {
   description: string
   logoUrl?: string
   technologies?: string[]
+  onClick?: () => void
   className?: string
 }
 
@@ -23,9 +25,11 @@ export function ExperienceCard({
   description,
   logoUrl,
   technologies,
+  onClick,
   className,
 }: ExperienceCardProps) {
   const [hasLogoError, setHasLogoError] = useState(false)
+  const pointerDownPos = useRef<{ x: number; y: number } | null>(null)
 
   useEffect(() => {
     setHasLogoError(false)
@@ -35,8 +39,23 @@ export function ExperienceCard({
   const { handlers, ref } = useDragScroll<HTMLDivElement>()
   const isDesktop = useIsDesktop()
 
+  const handleTechPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    pointerDownPos.current = { x: e.clientX, y: e.clientY }
+    handlers.onPointerDown(e)
+  }
+
+  const handleTechClick = (e: MouseEvent<HTMLDivElement>) => {
+    if (!pointerDownPos.current) return
+    const dx = Math.abs(e.clientX - pointerDownPos.current.x)
+    const dy = Math.abs(e.clientY - pointerDownPos.current.y)
+    pointerDownPos.current = null
+    if (dx > 5 || dy > 5) {
+      e.stopPropagation()
+    }
+  }
+
   return (
-    <Card interactive variant="item" className={className}>
+    <Card interactive variant="item" onClick={onClick} className={className}>
       <div
         className={clsx(
           isDesktop ? 'flex items-start gap-3.5 sm:gap-4' : 'flow-root',
@@ -94,6 +113,8 @@ export function ExperienceCard({
             <div
               ref={ref}
               {...handlers}
+              onPointerDown={handleTechPointerDown}
+              onClick={handleTechClick}
               className={clsx(
                 'mt-3 flex flex-nonwrap gap-1.5 p-1',
                 'overflow-x-auto overscroll-x-contain cursor-default',

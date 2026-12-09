@@ -14,11 +14,13 @@ export interface ExperienceTimelineItem {
 
 export interface ExperienceTimelineProps {
   items: ExperienceTimelineItem[]
+  onItemClick?: (id: string) => void
   className?: string
 }
 
 export function ExperienceTimeline({
   items,
+  onItemClick,
   className,
 }: ExperienceTimelineProps) {
   if (items.length === 0) return null
@@ -66,6 +68,7 @@ export function ExperienceTimeline({
                 description={item.description}
                 logoUrl={item.logoUrl}
                 technologies={item.technologies}
+                onClick={onItemClick ? () => onItemClick(item.id) : undefined}
               />
             </RevealBlock>
           </li>

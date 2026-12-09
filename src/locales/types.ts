@@ -90,10 +90,25 @@ export interface ProjectsTexts {
   }
 }
 
+export interface ExperienceProjectTexts {
+  title: string
+  description: string
+}
+
 export interface ExperienceItemTexts {
   role: string
   period: string
   description: string
+  projects: Record<string, ExperienceProjectTexts>
+}
+
+export interface ExperienceDetailsTexts {
+  backToExperiences: string
+  technologiesTitle: string
+  projectsTitle: string
+  visitCompany: string
+  notFoundTitle: string
+  notFoundDescription: string
 }
 
 export interface ExperienceTexts {
@@ -103,6 +118,7 @@ export interface ExperienceTexts {
     mestresDaWeb: ExperienceItemTexts
     muralis: ExperienceItemTexts
   }
+  details: ExperienceDetailsTexts
 }
 
 export interface FooterTexts {
