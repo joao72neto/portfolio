@@ -74,7 +74,7 @@ export function EducationCard({
 
           <p
             className={clsx(
-              'text-sm font-medium text-primary',
+              'text-sm font-medium text-muted-foreground',
               !isDesktop && 'clear-left pt-1',
             )}
           >

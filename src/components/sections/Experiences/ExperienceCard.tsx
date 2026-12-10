@@ -96,7 +96,7 @@ export function ExperienceCard({
             </span>
           </div>
 
-          <p className="mb-2 pt-1 text-sm font-medium text-primary">
+          <p className="mb-2 pt-1 text-sm font-medium text-foreground">
             {company}
           </p>
 

@@ -94,7 +94,7 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
   return (
     <div className="flex flex-col gap-6 py-8 sm:py-12">
       <Card
-        variant="item"
+        variant="section"
         className={clsx(
           'flex flex-col gap-6 sm:gap-8',
           'p-5 sm:p-8',

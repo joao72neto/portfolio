@@ -36,7 +36,7 @@ export function EducationModalContent({
         <h3 className="text-xl sm:text-2xl font-bold text-foreground">
           {institution}
         </h3>
-        <p className="text-sm sm:text-base font-medium text-primary">
+        <p className="text-sm sm:text-base font-medium text-muted-foreground">
           {degree}
         </p>
         <span className="text-xs sm:text-sm font-mono text-muted-foreground">

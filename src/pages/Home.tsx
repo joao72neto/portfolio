@@ -1,10 +1,7 @@
 import { useEffect } from 'react'
 import { clsx } from 'clsx'
 import { useLanguage } from '#/contexts/LanguageContext'
-import {
-  SECTION_IDS,
-  useActiveSection,
-} from '#/contexts/ActiveSectionContext'
+import { SECTION_IDS, useActiveSection } from '#/contexts/ActiveSectionContext'
 import type { SectionId } from '#/contexts/ActiveSectionContext'
 import { SectionDots } from '#/components/layout/SectionDots'
 import Section from '#/components/ui/Section'
@@ -38,7 +35,7 @@ export default function Home() {
           className={clsx(
             'mb-4 inline-block',
             'px-3 py-1',
-            'text-xs font-semibold tracking-wide text-primary',
+            'text-xs font-semibold tracking-wide text-foreground',
             'rounded-full bg-primary/10',
           )}
         >
