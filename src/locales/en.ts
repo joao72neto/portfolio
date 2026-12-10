@@ -123,27 +123,27 @@ export const en: Dictionary = {
         role: 'Front-end Development Intern',
         period: '10/2025 - 04/2026',
         description:
-          'I worked as a front-end developer, responsible for the user interfaces of the company\'s projects. I used Next.js, with Tailwind CSS or Styled Components for styling, TanStack Query for REST API integration, and React Hook Form for building forms.\n\nI contributed to 5 projects. In 3 of them, I was involved from the initial setup and built the entire interface; in one of these, I also handled the full API integration, while in the other two the integration was partial. In another, I joined mid-development, refactoring existing flows and continuing the interface work. On Protecin, a legacy system in production, I implemented new features while preserving existing functionality.\n\nI worked closely with the QA and development teams, helping clarify flows and catch bugs before they reached the client. The process followed Kanban, with tasks managed in Asana.',
+          "I worked as a front-end developer, responsible for the user interfaces of the company's projects. I used Next.js, with Tailwind CSS or Styled Components for styling, TanStack Query for REST API integration, and React Hook Form for building forms.\n\nI contributed to 5 projects. In 3 of them, I was involved from the initial setup and built the entire interface; in one of these, I also handled the full API integration, while in the other two the integration was partial. In another, I joined mid-development, refactoring existing flows and continuing the interface work. On Protecin, a legacy system in production, I implemented new features while preserving existing functionality.\n\nI worked closely with the QA and development teams, helping clarify flows and catch bugs before they reached the client. The process followed Kanban, with tasks managed in Asana.",
         projects: {
           project1: {
             title: 'GTI Express - Distribution Center',
             description:
-              'An application designed to manage packages within an e-commerce distribution center. The system allows users to register and scan packages, apply filters, perform searches, integrate with other modules, and authenticate users.\n\nI was responsible for implementing the distribution center module\'s user interfaces from the ground up, developing its screens and workflows. I subsequently integrated the module with the API, preparing it for future deployment.\n\nThe main technologies used were Next.js, Tailwind CSS, Styled Components, and TanStack Query.',
+              "An application designed to manage packages within an e-commerce distribution center. The system allows users to register and scan packages, apply filters, perform searches, integrate with other modules, and authenticate users.\n\nI was responsible for implementing the distribution center module's user interfaces from the ground up, developing its screens and workflows. I subsequently integrated the module with the API, preparing it for future deployment.\n\nThe main technologies used were Next.js, Tailwind CSS, Styled Components, and TanStack Query.",
           },
           project2: {
             title: 'S4Y (Stay for You) - Guest Web App',
             description:
-              'A booking application for accommodations, with a concept similar to Airbnb. Its features included map-based accommodation browsing, price and location filters, a payment checkout flow, photo galleries, multi-user authentication, and accommodation previews for unauthenticated users.\n\nI participated in the application\'s development from the beginning, implementing its user interfaces and workflows. The API integration was not fully completed because I was reassigned to another project during development.\n\nThe main technologies used were Next.js, Tailwind CSS, TanStack Query, Context API, and React Hook Form.',
+              "A booking application for accommodations, with a concept similar to Airbnb. Its features included map-based accommodation browsing, price and location filters, a payment checkout flow, photo galleries, multi-user authentication, and accommodation previews for unauthenticated users.\n\nI participated in the application's development from the beginning, implementing its user interfaces and workflows. The API integration was not fully completed because I was reassigned to another project during development.\n\nThe main technologies used were Next.js, Tailwind CSS, TanStack Query, Context API, and React Hook Form.",
           },
           project3: {
             title: 'Conectpront',
             description:
-              'A system for medical follow-ups and appointment management. I worked on the administrative module, which was responsible for configuring features that were reflected across the system\'s other modules. Its functionalities included appointment management, chatbot workflow configuration, report generation, and user authentication.\n\nI participated in building the user interfaces using Next.js and Tailwind CSS from the beginning of the project, completing the implementation of its screens and workflows. API integration was partially completed, covering the authentication flows.\n\nThe main technologies used were Next.js, Tailwind CSS, and TanStack Query.',
+              "A system for medical follow-ups and appointment management. I worked on the administrative module, which was responsible for configuring features that were reflected across the system's other modules. Its functionalities included appointment management, chatbot workflow configuration, report generation, and user authentication.\n\nI participated in building the user interfaces using Next.js and Tailwind CSS from the beginning of the project, completing the implementation of its screens and workflows. API integration was partially completed, covering the authentication flows.\n\nThe main technologies used were Next.js, Tailwind CSS, and TanStack Query.",
           },
           project4: {
             title: 'Krros',
             description:
-              'An application focused on automotive sales, which was already under development when I joined the project.\n\nMy work focused primarily on code refactoring and organization, extracting reusable components from existing screens, standardizing the application\'s theme colors, and addressing several code quality and maintainability issues.',
+              "An application focused on automotive sales, which was already under development when I joined the project.\n\nMy work focused primarily on code refactoring and organization, extracting reusable components from existing screens, standardizing the application's theme colors, and addressing several code quality and maintainability issues.",
           },
           project5: {
             title: 'Protecin',
@@ -156,12 +156,12 @@ export const en: Dictionary = {
         role: 'Full Stack Development Intern',
         period: '07/2025 - 10/2025',
         description:
-          'During the internship program, I worked on the full lifecycle of a personal finance management application, from defining the MVP through to production deployment. This included back-end and front-end development, writing the documentation, and delivering the final presentation to the company.\n\nThe product\'s key differentiator was its geographic spending analysis: each financial entry was recorded along with its location, allowing users to identify which regions their expenses were concentrated in.\n\nOn the technical side, the back-end was built with Spring Boot and PostgreSQL, and the front-end with React. I used ArcGIS for the spatial processing of location data. Deployment was done on AWS with Nginx. Documentation and presentation followed the company\'s templates, and the entire process was run with Scrum, managed in Azure DevOps.',
+          "During the internship program, I worked on the full lifecycle of a personal finance management application, from defining the MVP through to production deployment. This included back-end and front-end development, writing the documentation, and delivering the final presentation to the company.\n\nThe product's key differentiator was its geographic spending analysis: each financial entry was recorded along with its location, allowing users to identify which regions their expenses were concentrated in.\n\nOn the technical side, the back-end was built with Spring Boot and PostgreSQL, and the front-end with React. I used ArcGIS for the spatial processing of location data. Deployment was done on AWS with Nginx. Documentation and presentation followed the company's templates, and the entire process was run with Scrum, managed in Azure DevOps.",
         projects: {
           project1: {
             title: 'Minhas Finanças (My Finances)',
             description:
-              'A full-stack personal finance management application developed as part of Muralis\' internship program. The system allows users to register and manage financial transactions, visualize data geographically, import and export information for backup purposes, and authenticate multiple users.\n\nI contributed to the development of the application using React, Java Spring, PostgreSQL, and ArcGIS. The project was deployed on AWS for its final presentation to the company.',
+              "A full-stack personal finance management application developed as part of Muralis' internship program. The system allows users to register and manage financial transactions, visualize data geographically, import and export information for backup purposes, and authenticate multiple users.\n\nI contributed to the development of the application using React, Java Spring, PostgreSQL, and ArcGIS. The project was deployed on AWS for its final presentation to the company.",
           },
         },
       },
@@ -194,5 +194,7 @@ export const en: Dictionary = {
     scrollToSection: 'Scroll to {{section}} section',
     previousSlide: 'Previous slide',
     nextSlide: 'Next slide',
+    seeMore: 'See more',
+    seeLess: 'See less',
   },
 }

@@ -195,5 +195,7 @@ export const pt: Dictionary = {
     scrollToSection: 'Ir para seção {{section}}',
     previousSlide: 'Slide anterior',
     nextSlide: 'Próximo slide',
+    seeMore: 'Ver mais',
+    seeLess: 'Ver menos',
   },
 }

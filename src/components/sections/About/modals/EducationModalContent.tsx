@@ -1,5 +1,7 @@
 import { clsx } from 'clsx'
 import TechBadge from '#/components/ui/TechBadge'
+import { ExpandableText } from '#/components/ui/ExpandableText'
+import { useLanguage } from '#/contexts/LanguageContext'
 
 export interface EducationModalTechItem {
   name: string
@@ -25,6 +27,8 @@ export function EducationModalContent({
   technologiesTitle,
   technologies,
 }: EducationModalContentProps) {
+  const { t } = useLanguage()
+
   return (
     <div className="flex flex-col text-left">
       {/* Header */}
@@ -58,14 +62,20 @@ export function EducationModalContent({
 
       {/* Description */}
       <div className="flex flex-col gap-3">
-        {paragraphs.map((paragraph, index) => (
-          <p
-            key={index}
-            className="text-sm sm:text-base text-muted-foreground leading-relaxed text-justify"
-          >
-            {paragraph}
-          </p>
-        ))}
+        <ExpandableText
+          lines={5}
+          lessLabel={t('aria.seeLess')}
+          moreLabel={t('aria.seeMore')}
+        >
+          {paragraphs.map((paragraph, index) => (
+            <p
+              key={index}
+              className="text-sm sm:text-base text-muted-foreground leading-relaxed text-justify"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </ExpandableText>
       </div>
 
       {/* Technologies */}
