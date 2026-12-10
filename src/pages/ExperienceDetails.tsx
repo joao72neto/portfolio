@@ -14,7 +14,8 @@ import { useModal } from '#/contexts/ModalContext'
 import { getExperienceById } from '#/data/experiencesData'
 import { useDragScroll } from '#/hooks/useDragScroll'
 import { useIsDesktop } from '#/hooks/useIsDesktop'
-import { ExpandableText } from '#/components/ui/ExpandableText'
+import { ExpandableText } from '#/components/ui/ExpandableText/ExpandableText'
+import { ExpandableGrid } from '#/components/ui/ExpandableText/ExpandableGrid'
 
 export interface ExperienceDetailsProps {
   experienceId: string
@@ -211,7 +212,13 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
               {t('experience.details.projectsTitle')}
             </h2>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            <ExpandableGrid
+              key={experience.id}
+              rows={2}
+              moreLabel={t('aria.seeMore')}
+              lessLabel={t('aria.seeLess')}
+              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+            >
               {experience.projects.map((project) => {
                 const title = t(project.titleKey)
                 const description = t(project.descriptionKey)
@@ -233,7 +240,7 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
                   </Card>
                 )
               })}
-            </div>
+            </ExpandableGrid>
           </section>
         )}
 

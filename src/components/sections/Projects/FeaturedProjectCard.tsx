@@ -85,7 +85,7 @@ export function FeaturedProjectCard({
           <p
             className={clsx(
               'text-sm sm:text-base leading-relaxed',
-              'text-muted-foreground',
+              'text-muted-foreground line-clamp-4',
             )}
           >
             {t(project.descriptionKey)}

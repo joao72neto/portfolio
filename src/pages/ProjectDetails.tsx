@@ -13,7 +13,7 @@ import TechBadge from '#/components/ui/TechBadge'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { useTheme } from '#/contexts/ThemeContext'
 import { getProjectById } from '#/data/projectsData'
-import { ExpandableText } from '#/components/ui/ExpandableText'
+import { ExpandableText } from '#/components/ui/ExpandableText/ExpandableText'
 
 export interface ProjectDetailsProps {
   projectId: string

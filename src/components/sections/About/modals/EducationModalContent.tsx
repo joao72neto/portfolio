@@ -1,6 +1,6 @@
 import { clsx } from 'clsx'
 import TechBadge from '#/components/ui/TechBadge'
-import { ExpandableText } from '#/components/ui/ExpandableText'
+import { ExpandableText } from '#/components/ui/ExpandableText/ExpandableText'
 import { useLanguage } from '#/contexts/LanguageContext'
 
 export interface EducationModalTechItem {

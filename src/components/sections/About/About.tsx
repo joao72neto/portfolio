@@ -30,7 +30,7 @@ import { LuUser, LuChartColumn } from 'react-icons/lu'
 import { useModal } from '#/contexts/ModalContext'
 import { useDragScroll } from '#/hooks/useDragScroll'
 import { useIsDesktop } from '#/hooks/useIsDesktop'
-import { ExpandableText } from '#/components/ui/ExpandableText'
+import { ExpandableText } from '#/components/ui/ExpandableText/ExpandableText'
 
 interface TechItem {
   name: string

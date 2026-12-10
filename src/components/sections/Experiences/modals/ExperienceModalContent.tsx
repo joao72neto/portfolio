@@ -1,4 +1,4 @@
-import { ExpandableText } from '#/components/ui/ExpandableText'
+import { ExpandableText } from '#/components/ui/ExpandableText/ExpandableText'
 import { useLanguage } from '#/contexts/LanguageContext'
 
 export interface ExperienceModalContentProps {
