@@ -10,7 +10,6 @@ export const en: Dictionary = {
   theme: {
     light: 'Light',
     dark: 'Dark',
-    system: 'System',
   },
   hero: {
     badge: 'Full Stack Developer',
@@ -184,8 +183,10 @@ export const en: Dictionary = {
     backToTop: 'Back to top',
     mainNav: 'Main navigation',
     mobileNav: 'Mobile navigation',
-    selectTheme: 'Select theme',
-    selectLanguage: 'Select language',
+    switchToLight: 'Switch to light mode',
+    switchToDark: 'Switch to dark mode',
+    switchToPortuguese: 'Switch language to Portuguese',
+    switchToEnglish: 'Switch language to English',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     scrollNext: 'Scroll to next section',

@@ -1,15 +1,12 @@
 import { useState } from 'react'
 import { clsx } from 'clsx'
 import { GoHomeFill } from 'react-icons/go'
-import { Globe, Menu, Moon, Monitor, Sun, X } from 'lucide-react'
+import { Globe, Menu, Moon, Sun, X } from 'lucide-react'
 import { useTheme } from '#/contexts/ThemeContext'
-import type { Theme } from '#/contexts/ThemeContext'
 import { useLanguage } from '#/contexts/LanguageContext'
-import type { Language, TranslationKey } from '#/contexts/LanguageContext'
+import type { TranslationKey } from '#/contexts/LanguageContext'
 import { useActiveSection } from '#/contexts/ActiveSectionContext'
 import type { SectionId } from '#/contexts/ActiveSectionContext'
-import { Dropdown } from '#/components/ui/Dropdown'
-import type { DropdownOption } from '#/components/ui/Dropdown'
 import { useLocation } from '@tanstack/react-router'
 
 interface NavLinkItem {
@@ -25,7 +22,7 @@ const navLinks: NavLinkItem[] = [
 
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-  const { theme, setTheme } = useTheme()
+  const { theme, toggleTheme } = useTheme()
   const { language, setLanguage, t } = useLanguage()
   const { activeSection, scrollToSection } = useActiveSection()
 
@@ -42,43 +39,9 @@ export function Header() {
     setMobileMenuOpen(false)
   }
 
-  const themeOptions: DropdownOption<Theme>[] = [
-    {
-      label: t('theme.light'),
-      value: 'light',
-      icon: <Sun className="h-3.5 w-3.5" />,
-    },
-    {
-      label: t('theme.dark'),
-      value: 'dark',
-      icon: <Moon className="h-3.5 w-3.5" />,
-    },
-    {
-      label: t('theme.system'),
-      value: 'system',
-      icon: <Monitor className="h-3.5 w-3.5" />,
-    },
-  ]
-
-  const languageOptions: DropdownOption<Language>[] = [
-    {
-      label: 'English',
-      value: 'en',
-    },
-    {
-      label: 'Português',
-      value: 'pt',
-    },
-  ]
-
-  const currentThemeIcon =
-    theme === 'light' ? (
-      <Sun className="h-3.5 w-3.5" />
-    ) : theme === 'dark' ? (
-      <Moon className="h-3.5 w-3.5" />
-    ) : (
-      <Monitor className="h-3.5 w-3.5" />
-    )
+  const handleToggleLanguage = () => {
+    setLanguage(language === 'en' ? 'pt' : 'en')
+  }
 
   return (
     <header className="sticky top-0 z-40 w-full">
@@ -152,23 +115,50 @@ export function Header() {
 
           {/* Right: Controls & Mobile Hamburger */}
           <div className="flex items-center gap-2">
-            {/* Theme Dropdown */}
-            <Dropdown
-              value={theme}
-              options={themeOptions}
-              onChange={setTheme}
-              triggerIcon={currentThemeIcon}
-              ariaLabel={t('aria.selectTheme')}
-            />
+            {/* Theme Toggle */}
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={
+                theme === 'dark'
+                  ? t('aria.switchToLight')
+                  : t('aria.switchToDark')
+              }
+              className={clsx(
+                'flex h-9 w-9 items-center justify-center',
+                'rounded-lg border border-border/60 bg-background/60 text-foreground',
+                'transition-colors hover:bg-accent hover:text-accent-foreground',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              )}
+            >
+              {theme === 'dark' ? (
+                <Moon className="h-4 w-4" />
+              ) : (
+                <Sun className="h-4 w-4" />
+              )}
+            </button>
 
-            {/* Language Dropdown */}
-            <Dropdown
-              value={language}
-              options={languageOptions}
-              onChange={setLanguage}
-              triggerIcon={<Globe className="h-3.5 w-3.5" />}
-              ariaLabel={t('aria.selectLanguage')}
-            />
+            {/* Language Toggle */}
+            <button
+              type="button"
+              onClick={handleToggleLanguage}
+              aria-label={
+                language === 'en'
+                  ? t('aria.switchToPortuguese')
+                  : t('aria.switchToEnglish')
+              }
+              className={clsx(
+                'flex h-9 items-center gap-1.5',
+                'px-2.5',
+                'text-xs font-medium text-foreground',
+                'rounded-lg border border-border/60 bg-background/60',
+                'transition-colors hover:bg-accent hover:text-accent-foreground',
+                'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
+              )}
+            >
+              <Globe className="h-4 w-4" />
+              <span>{language.toUpperCase()}</span>
+            </button>
 
             {/* Mobile Hamburger Button */}
             {isHome && (

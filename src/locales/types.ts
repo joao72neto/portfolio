@@ -8,7 +8,6 @@ export interface NavTexts {
 export interface ThemeTexts {
   light: string
   dark: string
-  system: string
 }
 
 export interface HeroTexts {
@@ -129,8 +128,10 @@ export interface AriaTexts {
   backToTop: string
   mainNav: string
   mobileNav: string
-  selectTheme: string
-  selectLanguage: string
+  switchToLight: string
+  switchToDark: string
+  switchToPortuguese: string
+  switchToEnglish: string
   openMenu: string
   closeMenu: string
   scrollNext: string
