@@ -30,6 +30,7 @@ import { LuUser, LuChartColumn } from 'react-icons/lu'
 import { useModal } from '#/contexts/ModalContext'
 import { useDragScroll } from '#/hooks/useDragScroll'
 import { useIsDesktop } from '#/hooks/useIsDesktop'
+import { ExpandableText } from '#/components/ui/ExpandableText'
 
 interface TechItem {
   name: string
@@ -219,9 +220,15 @@ export default function About() {
                 )}
               </div>
 
-              <p className="mb-3">{t('about.paragraph1')}</p>
-              <p className="mb-3">{t('about.paragraph2')}</p>
-              <p>{t('about.paragraph3')}</p>
+              <ExpandableText
+                lines={6}
+                lessLabel={t('aria.seeLess')}
+                moreLabel={t('aria.seeMore')}
+              >
+                <p className="mb-3">{t('about.paragraph1')}</p>
+                <p className="mb-3">{t('about.paragraph2')}</p>
+                <p>{t('about.paragraph3')}</p>
+              </ExpandableText>
             </div>
 
             {/* Tech stack */}

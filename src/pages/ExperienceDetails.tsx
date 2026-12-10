@@ -14,6 +14,7 @@ import { useModal } from '#/contexts/ModalContext'
 import { getExperienceById } from '#/data/experiencesData'
 import { useDragScroll } from '#/hooks/useDragScroll'
 import { useIsDesktop } from '#/hooks/useIsDesktop'
+import { ExpandableText } from '#/components/ui/ExpandableText'
 
 export interface ExperienceDetailsProps {
   experienceId: string
@@ -39,7 +40,9 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
   }
 
   const handleOpenProjectDetails = (title: string, description: string) => {
-    openModal(<ExperienceModalContent title={title} description={description} />)
+    openModal(
+      <ExperienceModalContent title={title} description={description} />,
+    )
   }
 
   if (!experience) {
@@ -154,7 +157,13 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
                 'text-muted-foreground',
               )}
             >
-              {t(`experience.items.${experience.id}.description`)}
+              <ExpandableText
+                lines={7}
+                lessLabel={t('aria.seeLess')}
+                moreLabel={t('aria.seeMore')}
+              >
+                {t(`experience.items.${experience.id}.description`)}
+              </ExpandableText>
             </p>
           </div>
 

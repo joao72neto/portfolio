@@ -38,10 +38,10 @@ export function ExpandableText({
   }, [expanded, children, lines])
 
   return (
-    <div className={clsx('flex flex-col items-start', className)}>
+    <div className={className}>
       <div
         ref={ref}
-        className="w-full space-y-3"
+        className="space-y-3"
         style={
           expanded
             ? undefined

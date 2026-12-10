@@ -13,6 +13,7 @@ import TechBadge from '#/components/ui/TechBadge'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { useTheme } from '#/contexts/ThemeContext'
 import { getProjectById } from '#/data/projectsData'
+import { ExpandableText } from '#/components/ui/ExpandableText'
 
 export interface ProjectDetailsProps {
   projectId: string
@@ -130,7 +131,13 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
                 'text-muted-foreground',
               )}
             >
-              {t(project.descriptionKey)}
+              <ExpandableText
+                lines={5}
+                lessLabel={t('aria.seeLess')}
+                moreLabel={t('aria.seeMore')}
+              >
+                {t(project.descriptionKey)}
+              </ExpandableText>
             </p>
 
             {project.technologies.length > 0 && (

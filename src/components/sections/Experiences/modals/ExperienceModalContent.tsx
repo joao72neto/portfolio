@@ -1,3 +1,6 @@
+import { ExpandableText } from '#/components/ui/ExpandableText'
+import { useLanguage } from '#/contexts/LanguageContext'
+
 export interface ExperienceModalContentProps {
   title: string
   description: string
@@ -7,6 +10,8 @@ export function ExperienceModalContent({
   title,
   description,
 }: ExperienceModalContentProps) {
+  const { t } = useLanguage()
+
   return (
     <div className="flex flex-col text-left">
       {/* Header */}
@@ -20,9 +25,15 @@ export function ExperienceModalContent({
       <div className="my-5 border-b border-border/40" />
 
       {/* Description */}
-      <p className="text-sm sm:text-base text-muted-foreground leading-relaxed text-justify whitespace-pre-line">
-        {description}
-      </p>
+      <ExpandableText
+        lines={5}
+        lessLabel={t('aria.seeLess')}
+        moreLabel={t('aria.seeMore')}
+      >
+        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed text-justify whitespace-pre-line">
+          {description}
+        </p>
+      </ExpandableText>
     </div>
   )
 }

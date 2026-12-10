@@ -1,4 +1,6 @@
 import { clsx } from 'clsx'
+import { ExpandableText } from '#/components/ui/ExpandableText'
+import { useLanguage } from '#/contexts/LanguageContext'
 
 export interface CertificateModalContentProps {
   title: string
@@ -23,6 +25,8 @@ export function CertificateModalContent({
   imageAlt,
   imageCaption,
 }: CertificateModalContentProps) {
+  const { t } = useLanguage()
+
   return (
     <div className="flex flex-col text-left">
       {/* Header */}
@@ -66,9 +70,15 @@ export function CertificateModalContent({
 
       {/* Description */}
       <div className="flex flex-col gap-2">
-        <p className="text-sm sm:text-base text-muted-foreground leading-relaxed text-justify">
-          {description}
-        </p>
+        <ExpandableText
+          lines={4}
+          lessLabel={t('aria.seeLess')}
+          moreLabel={t('aria.seeMore')}
+        >
+          <p className="text-sm sm:text-base text-muted-foreground leading-relaxed text-justify">
+            {description}
+          </p>
+        </ExpandableText>
       </div>
 
       {/* Certificate Image */}
