@@ -79,6 +79,7 @@ export function ProjectCard({
               autoplay={false}
               draggable={true}
               theme={resolvedTheme}
+              imageFit={project?.imageFit}
             />
           ) : (
             <div

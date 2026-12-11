@@ -52,6 +52,7 @@ export interface CarouselProps {
   round?: boolean
   initialIndex?: number
   theme?: 'dark' | 'light'
+  imageFit?: 'cover' | 'contain'
   onChange?: (index: number) => void
   onActiveSlideClick?: (item: CarouselEntry, index: number) => void
   className?: string
@@ -263,10 +264,12 @@ const Card = ({
   item,
   round,
   compact,
+  imageFit = 'cover',
 }: {
   item: CarouselEntry
   round: boolean
   compact: boolean
+  imageFit?: 'cover' | 'contain'
 }) => {
   if (isValidElement(item)) {
     return (
@@ -290,7 +293,7 @@ const Card = ({
     >
       {image && (
         <img
-          className="carousel-image"
+          className={`carousel-image${imageFit === 'contain' ? ' is-contain' : ''}`}
           src={image}
           alt={alt}
           draggable={false}
@@ -332,6 +335,7 @@ export default function Carousel({
   round = false,
   initialIndex = 0,
   theme = 'dark',
+  imageFit = 'cover',
   onChange,
   onActiveSlideClick,
   className = '',
@@ -1049,6 +1053,7 @@ export default function Carousel({
                   item={item}
                   round={round}
                   compact={round && cardWidth < 240}
+                  imageFit={imageFit}
                 />
                 {mode === 'cube' && (
                   <span

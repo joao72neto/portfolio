@@ -14,6 +14,7 @@ export interface ProjectConfig {
   tagKey: TranslationKey
   technologies: string[]
   images: CarouselItem[]
+  imageFit?: 'cover' | 'contain'
   links?: ProjectLinks
 }
 
@@ -221,6 +222,7 @@ export const standardProjects: ProjectConfig[] = [
     descriptionKey: 'projects.items.spinly.description',
     tagKey: 'projects.items.spinly.tag',
     technologies: ['React Native', 'TypeScript', 'Expo'],
+    imageFit: 'contain',
     images: [
       {
         id: 'spinly-1',

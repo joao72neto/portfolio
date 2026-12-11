@@ -176,6 +176,7 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
                 autoplay={false}
                 draggable={true}
                 theme={resolvedTheme}
+                imageFit={project.imageFit}
                 onActiveSlideClick={(_, index) => setExpandedIndex(index)}
               />
             </div>
