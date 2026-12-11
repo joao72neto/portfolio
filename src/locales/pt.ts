@@ -26,7 +26,7 @@ export const pt: Dictionary = {
     paragraph2:
       'Sou graduado em Análise e Desenvolvimento de Sistemas pela Fatec de Mogi das Cruzes (2026). Aprendo muito por conta própria, e foi assim que surgiram o Flowmodoro, um app de foco offline-first para web e Android, e o Job Track, um PWA para organizar minhas candidaturas.',
     paragraph3:
-      'Trabalho com React, Next.js e TypeScript no front-end e Java com Spring Boot no back-end. Antes de codar, gosto de entender o problema, levantar requisitos e modelar o fluxo, sempre validando no uso real.',
+      'Trabalho com React, Next.js e TypeScript no front-end e Java com Spring Boot no back-end. Antes de desenvolver, gosto de entender o problema, levantar requisitos e modelar o fluxo, sempre validando no uso real.',
     skillsTitle: 'Principais Tecnologias',
     educationTitle: 'Formação Acadêmica',
     certificatesTitle: 'Certificados & Qualificações',
@@ -96,13 +96,13 @@ export const pt: Dictionary = {
       freelance: {
         title: 'QuickDraft',
         description:
-          'QuickDraft é uma plataforma de trabalho freelancer, feita como Trabalho de Graduação da Fatec Mogi das Cruzes. Reúne perfis e portfólios, propostas, avaliações e chat entre clientes e freelancers.',
+          'QuickDraft é uma plataforma de trabalho freelancer desenvolvida como Trabalho de Graduação na Fatec Mogi das Cruzes. Reúne funcionalidades como gerenciamento de perfis e portfólios, envio de propostas, avaliações e chat entre clientes e freelancers. Também conta com autenticação para suportar múltiplos usuários e um fluxo de pagamento implementado apenas para fins demonstrativos.',
         tag: 'React · ASP.NET · TypeScript · PostgreSQL · Tailwind CSS',
       },
       spinly: {
         title: 'Spinly',
         description:
-          'Aplicação desenvolvida com React Native, TypeScript e Expo para auxiliar na tomada de decisões de forma dinâmica e interativa. Permite criar, editar e organizar múltiplas roletas personalizadas, adicionar itens com pesos individuais para influenciar as probabilidades de sorteio e configurar cores para cada opção. Durante a execução, também é possível ativar ou desativar determinadas opções e ocultar temporariamente itens já sorteados. Conta ainda com animações fluidas, feedback tátil durante a rotação e persistência local dos dados no dispositivo.',
+          'Aplicativo desenvolvido com React Native, TypeScript e Expo para facilitar a tomada de decisões de forma dinâmica e interativa. Permite criar e organizar várias roletas personalizadas, com itens de pesos e cores individuais, além de ativar, desativar ou ocultar temporariamente opções já sorteadas.',
         tag: 'React Native · TypeScript · Expo',
       },
     },

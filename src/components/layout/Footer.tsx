@@ -47,7 +47,7 @@ export function Footer() {
           )}
         >
           <a
-            href="https://linkedin.com/in/"
+            href="https://www.linkedin.com/in/jo%C3%A3o-salvador-neto-927086229/"
             target="_blank"
             rel="noopener noreferrer"
             className={contactLinkClasses}
@@ -56,14 +56,14 @@ export function Footer() {
             <span>LinkedIn</span>
           </a>
 
-          <a href="mailto:contact@example.com" className={contactLinkClasses}>
+          <a href="mailto:joao72neto@gmail.com" className={contactLinkClasses}>
             <LuMail className="h-4 w-4" />
-            <span>contact@example.com</span>
+            <span>joao72neto@gmail.com</span>
           </a>
 
-          <a href="tel:+550000000000" className={contactLinkClasses}>
+          <a href="tel:+5511930935571" className={contactLinkClasses}>
             <LuPhone className="h-4 w-4" />
-            <span>+55 (00) 00000-0000</span>
+            <span>+55 (11) 93093-5571</span>
           </a>
         </div>
       </div>

@@ -96,13 +96,13 @@ export const en: Dictionary = {
       freelance: {
         title: 'QuickDraft',
         description:
-          'QuickDraft is a freelance platform built as my graduation project at Fatec Mogi das Cruzes. It brings together profiles and portfolios, proposals, reviews, and chat between clients and freelancers.',
+          'QuickDraft is a freelance work platform developed as a graduation project at Fatec Mogi das Cruzes. It brings together features such as profile and portfolio management, proposal submissions, reviews, and chat between clients and freelancers. It also includes authentication to support multiple users and a payment workflow implemented for demonstration purposes only.',
         tag: 'React · ASP.NET · TypeScript · PostgreSQL · Tailwind CSS',
       },
       spinly: {
         title: 'Spinly',
         description:
-          'A mobile app built with React Native, TypeScript, and Expo to help with decision-making in a dynamic and interactive way. It lets you create, edit, and organize multiple custom wheels, add items with individual weights to influence the odds of each draw, and set a color for each option. While spinning, you can also enable or disable specific options and temporarily hide items that have already been picked. The app also features smooth animations, haptic feedback during the spin, and local data persistence on the device.',
+          'A mobile app built with React Native, TypeScript, and Expo to make decision-making more dynamic and interactive. It lets you create and organize multiple custom wheels, with items that have individual weights and colors, and enable, disable, or temporarily hide options that have already been picked.',
         tag: 'React Native · TypeScript · Expo',
       },
     },
