@@ -223,6 +223,11 @@ export const standardProjects: ProjectConfig[] = [
     tagKey: 'projects.items.spinly.tag',
     technologies: ['React Native', 'TypeScript', 'Expo'],
     imageFit: 'contain',
+    links: {
+      source: 'https://github.com/joao72neto/spinly',
+      android:
+        'https://github.com/joao72neto/spinly/releases/download/v0.1.0/spinly-v0.1.0.apk',
+    },
     images: [
       {
         id: 'spinly-1',

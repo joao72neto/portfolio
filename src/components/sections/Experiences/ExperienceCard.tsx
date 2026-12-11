@@ -103,7 +103,7 @@ export function ExperienceCard({
           <p
             className={clsx(
               'text-sm text-muted-foreground leading-relaxed line-clamp-2',
-              !isDesktop && 'clear-left',
+              !isDesktop && 'clear-left text-justify',
             )}
           >
             {description}

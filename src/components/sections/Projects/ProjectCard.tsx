@@ -118,7 +118,7 @@ export function ProjectCard({
           <p
             className={clsx(
               'text-sm leading-relaxed text-muted-foreground',
-              'line-clamp-3 mb-4',
+              'line-clamp-3 mb-4 text-justify',
             )}
           >
             {cardDescription}

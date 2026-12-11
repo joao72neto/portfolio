@@ -128,7 +128,7 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
             <p
               className={clsx(
                 'text-sm sm:text-base leading-relaxed',
-                'text-muted-foreground',
+                'text-muted-foreground text-justify',
               )}
             >
               <ExpandableText
