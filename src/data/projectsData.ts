@@ -215,6 +215,50 @@ export const standardProjects: ProjectConfig[] = [
       },
     ],
   },
+  {
+    id: 'spinly',
+    titleKey: 'projects.items.spinly.title',
+    descriptionKey: 'projects.items.spinly.description',
+    tagKey: 'projects.items.spinly.tag',
+    technologies: ['React Native', 'TypeScript', 'Expo'],
+    images: [
+      {
+        id: 'spinly-1',
+        image: '/projects/spinly/spl-home.png',
+        alt: 'Spinly - Home view',
+      },
+      {
+        id: 'spinly-2',
+        image: '/projects/spinly/spl-home-empy.png',
+        alt: 'Spinly - Empty home view',
+      },
+      {
+        id: 'spinly-3',
+        image: '/projects/spinly/spl-new-roulette.png',
+        alt: 'Spinly - Create new wheel',
+      },
+      {
+        id: 'spinly-4',
+        image: '/projects/spinly/spl-create-item.png',
+        alt: 'Spinly - Create item',
+      },
+      {
+        id: 'spinly-5',
+        image: '/projects/spinly/spl-roulette-items.png',
+        alt: 'Spinly - Wheel items',
+      },
+      {
+        id: 'spinly-6',
+        image: '/projects/spinly/spl-roulette.png',
+        alt: 'Spinly - Roulette wheel',
+      },
+      {
+        id: 'spinly-7',
+        image: '/projects/spinly/spl-roulette-result.png',
+        alt: 'Spinly - Spin result',
+      },
+    ],
+  },
 ]
 
 export const allProjects: ProjectConfig[] = [

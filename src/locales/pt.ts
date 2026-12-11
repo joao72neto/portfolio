@@ -99,6 +99,12 @@ export const pt: Dictionary = {
           'QuickDraft é uma plataforma de trabalho freelancer, feita como Trabalho de Graduação da Fatec Mogi das Cruzes. Reúne perfis e portfólios, propostas, avaliações e chat entre clientes e freelancers.',
         tag: 'React · ASP.NET · TypeScript · PostgreSQL · Tailwind CSS',
       },
+      spinly: {
+        title: 'Spinly',
+        description:
+          'Aplicação desenvolvida com React Native, TypeScript e Expo para auxiliar na tomada de decisões de forma dinâmica e interativa. Permite criar, editar e organizar múltiplas roletas personalizadas, adicionar itens com pesos individuais para influenciar as probabilidades de sorteio e configurar cores para cada opção. Durante a execução, também é possível ativar ou desativar determinadas opções e ocultar temporariamente itens já sorteados. Conta ainda com animações fluidas, feedback tátil durante a rotação e persistência local dos dados no dispositivo.',
+        tag: 'React Native · TypeScript · Expo',
+      },
     },
     cardPreview: 'Preview do Projeto {{number}}',
     cardTitle: 'Projeto em Destaque {{number}}',

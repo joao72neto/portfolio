@@ -74,6 +74,7 @@ export interface ProjectsTexts {
     jobtrack: ProjectItemTexts
     ecommerce: ProjectItemTexts
     freelance: ProjectItemTexts
+    spinly: ProjectItemTexts
   }
   cardPreview: string
   cardTitle: string

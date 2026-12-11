@@ -99,6 +99,12 @@ export const en: Dictionary = {
           'QuickDraft is a freelance platform built as my graduation project at Fatec Mogi das Cruzes. It brings together profiles and portfolios, proposals, reviews, and chat between clients and freelancers.',
         tag: 'React · ASP.NET · TypeScript · PostgreSQL · Tailwind CSS',
       },
+      spinly: {
+        title: 'Spinly',
+        description:
+          'A mobile app built with React Native, TypeScript, and Expo to help with decision-making in a dynamic and interactive way. It lets you create, edit, and organize multiple custom wheels, add items with individual weights to influence the odds of each draw, and set a color for each option. While spinning, you can also enable or disable specific options and temporarily hide items that have already been picked. The app also features smooth animations, haptic feedback during the spin, and local data persistence on the device.',
+        tag: 'React Native · TypeScript · Expo',
+      },
     },
     cardPreview: 'Project {{number}} Preview',
     cardTitle: 'Featured Project {{number}}',
