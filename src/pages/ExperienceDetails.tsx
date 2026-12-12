@@ -116,7 +116,7 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
               />
               <h1
                 className={clsx(
-                  'text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight',
+                  'text-lg sm:text-xl md:text-2xl font-bold tracking-tight',
                   'text-foreground',
                 )}
               >
@@ -145,7 +145,7 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
               </div>
 
               <div className="flex flex-col gap-0.5">
-                <p className="text-sm sm:text-base font-medium text-primary">
+                <p className="text-sm sm:text-base font-medium text-foreground">
                   {experience.company}
                 </p>
                 <span className="text-xs sm:text-sm font-mono text-muted-foreground">

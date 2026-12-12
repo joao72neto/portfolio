@@ -88,7 +88,7 @@ export function ExperienceCard({
               'sm:flex-row sm:items-center sm:justify-between',
             )}
           >
-            <h3 className="text-base sm:text-lg font-semibold text-foreground leading-snug">
+            <h3 className="text-[14px] sm:text-lg font-semibold text-foreground leading-snug">
               {role}
             </h3>
             <span className="text-xs font-mono text-muted-foreground whitespace-nowrap">
