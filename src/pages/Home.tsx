@@ -60,17 +60,17 @@ export default function Home() {
       </Section>
 
       {/* About Section */}
-      <Section id="about">
+      <Section id="about" fullWidth={false}>
         <About />
       </Section>
 
       {/* Projects Section */}
-      <Section id="projects">
+      <Section id="projects" fullWidth={false}>
         <Projects />
       </Section>
 
       {/* Experience Section */}
-      <Section id="experience">
+      <Section id="experience" fullWidth={false}>
         <Experiences />
       </Section>
     </div>

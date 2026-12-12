@@ -6,6 +6,7 @@ interface SectionProps {
   children: React.ReactNode
   centralized?: boolean
   className?: string
+  fullWidth?: boolean
 }
 
 const Section = ({
@@ -13,13 +14,15 @@ const Section = ({
   children,
   centralized = false,
   className,
+  fullWidth = true,
 }: SectionProps) => {
   return (
     <section
       id={id}
       className={clsx(
         'relative flex flex-col justify-between',
-        'py-8 sm:py-12 md:py-16 lg:min-h-[calc(100dvh-4rem)]',
+        'py-8 sm:py-12 md:py-8',
+        fullWidth && 'lg:min-h-[calc(100dvh-4rem)]',
         className,
       )}
     >
