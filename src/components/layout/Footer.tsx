@@ -1,18 +1,9 @@
 import { LuLinkedin, LuPhone, LuMail } from 'react-icons/lu'
-import { useLocation } from '@tanstack/react-router'
 import { clsx } from 'clsx'
 import { useLanguage } from '#/contexts/LanguageContext'
-import { useActiveSection } from '#/contexts/ActiveSectionContext'
-import { useIsDesktop } from '#/hooks/useIsDesktop'
 
 export function Footer() {
   const { t } = useLanguage()
-  const { pathname } = useLocation()
-
-  const { activeSection } = useActiveSection()
-  const isHome = pathname === '/'
-  const isExperience = activeSection === 'experience'
-  const isDesktop = useIsDesktop()
 
   const contactLinkClasses = clsx(
     'flex items-center gap-1.5',
@@ -23,7 +14,6 @@ export function Footer() {
     <footer
       className={clsx(
         'w-full py-10',
-        isHome && isDesktop && isExperience && 'snap-end',
         'border-t border-border/40 bg-background',
         'transition-colors',
       )}

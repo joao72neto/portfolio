@@ -21,17 +21,9 @@ html {
   scroll-padding-top: 4rem;
 }
 
-@media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
-  html:has([data-snap-page]) {
-    scroll-snap-type: y mandatory;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html,
-  html:has([data-snap-page]) {
+  html {
     scroll-behavior: auto;
-    scroll-snap-type: none;
   }
 }
 

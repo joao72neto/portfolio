@@ -25,12 +25,12 @@ export default function Home() {
   }, [])
 
   return (
-    <div className="flex flex-col" data-snap-page>
+    <div className="flex flex-col">
       {/* Lateral navigation dots (desktop) */}
       <SectionDots />
 
       {/* Hero Section */}
-      <Section id="hero" nextSection="about" centralized>
+      <Section id="hero" centralized>
         <span
           className={clsx(
             'mb-4 inline-block',
@@ -60,12 +60,12 @@ export default function Home() {
       </Section>
 
       {/* About Section */}
-      <Section id="about" nextSection="projects">
+      <Section id="about">
         <About />
       </Section>
 
       {/* Projects Section */}
-      <Section id="projects" nextSection="experience">
+      <Section id="projects">
         <Projects />
       </Section>
 

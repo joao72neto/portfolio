@@ -196,7 +196,6 @@ export const pt: Dictionary = {
     switchToEnglish: 'Mudar idioma para Inglês',
     openMenu: 'Abrir menu',
     closeMenu: 'Fechar menu',
-    scrollNext: 'Avançar para a próxima seção',
     sectionIndicator: 'Indicador de seções',
     scrollToSection: 'Ir para seção {{section}}',
     previousSlide: 'Slide anterior',

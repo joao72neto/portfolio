@@ -135,7 +135,6 @@ export interface AriaTexts {
   switchToEnglish: string
   openMenu: string
   closeMenu: string
-  scrollNext: string
   sectionIndicator: string
   scrollToSection: string
   previousSlide: string
