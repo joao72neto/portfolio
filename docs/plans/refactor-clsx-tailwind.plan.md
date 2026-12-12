@@ -7,7 +7,7 @@ Este documento detalha o plano para adequação do código às diretrizes de est
 ## 1. Abordagem e Decisões Técnicas
 
 1. **Eliminação de Template Literals em `className`:**
-   - Proibir construções com interpolação de strings como `` className={`btn ${active ? "btn-active" : ""}`} ``.
+   - Proibir construções com interpolação de strings como ``className={`btn ${active ? "btn-active" : ""}`}``.
    - Adotar `clsx` com argumentos condicionais e lógicos, facilitando a leitura de estados e classes variantes.
 
 2. **Divisão de Classes Longas em Grupos Lógicos:**

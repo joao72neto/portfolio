@@ -14,6 +14,8 @@ import { useLanguage } from '#/contexts/LanguageContext'
 import { useTheme } from '#/contexts/ThemeContext'
 import { getProjectById } from '#/data/projectsData'
 import { ExpandableText } from '#/components/ui/ExpandableText/ExpandableText'
+import { RevealBlock } from '#/components/ui/RevealBlock/RevealBlock'
+import { DELAY } from '#/components/ui/RevealBlock/delay'
 
 export interface ProjectDetailsProps {
   projectId: string
@@ -136,50 +138,54 @@ export function ProjectDetails({ projectId }: ProjectDetailsProps) {
                 lessLabel={t('aria.seeLess')}
                 moreLabel={t('aria.seeMore')}
               >
-                {t(project.descriptionKey)}
+                {t(project.descriptionKey)}''
               </ExpandableText>
             </p>
 
             {project.technologies.length > 0 && (
-              <div className="flex flex-col gap-3">
-                <h2
-                  className={clsx(
-                    'text-xs sm:text-sm font-semibold tracking-wide uppercase',
-                    'text-foreground',
-                  )}
-                >
-                  {t('projects.details.technologiesTitle')}
-                </h2>
+              <RevealBlock delay={DELAY}>
+                <div className="flex flex-col gap-3">
+                  <h2
+                    className={clsx(
+                      'text-xs sm:text-sm font-semibold tracking-wide uppercase',
+                      'text-foreground',
+                    )}
+                  >
+                    {t('projects.details.technologiesTitle')}
+                  </h2>
 
-                <div className="flex flex-wrap gap-2">
-                  {project.technologies.map((tech) => (
-                    <TechBadge key={tech} className="text-xs px-2.5 py-1">
-                      {tech}
-                    </TechBadge>
-                  ))}
+                  <div className="flex flex-wrap gap-2">
+                    {project.technologies.map((tech) => (
+                      <TechBadge key={tech} className="text-xs px-2.5 py-1">
+                        {tech}
+                      </TechBadge>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              </RevealBlock>
             )}
           </div>
 
           {/* Right Column: Image Gallery */}
           {project.images.length > 0 && (
-            <div className="w-full overflow-hidden rounded-xl">
-              <Carousel
-                items={project.images}
-                baseWidth="100%"
-                aspectRatio={16 / 10}
-                effect="cube"
-                indicator="thumbnail"
-                arrows={false}
-                loop={false}
-                autoplay={false}
-                draggable={true}
-                theme={resolvedTheme}
-                imageFit={project.imageFit}
-                onActiveSlideClick={(_, index) => setExpandedIndex(index)}
-              />
-            </div>
+            <RevealBlock delay={DELAY}>
+              <div className="w-full overflow-hidden rounded-xl">
+                <Carousel
+                  items={project.images}
+                  baseWidth="100%"
+                  aspectRatio={16 / 10}
+                  effect="cube"
+                  indicator="thumbnail"
+                  arrows={false}
+                  loop={false}
+                  autoplay={false}
+                  draggable={true}
+                  theme={resolvedTheme}
+                  imageFit={project.imageFit}
+                  onActiveSlideClick={(_, index) => setExpandedIndex(index)}
+                />
+              </div>
+            </RevealBlock>
           )}
         </div>
 

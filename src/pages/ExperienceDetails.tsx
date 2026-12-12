@@ -16,6 +16,8 @@ import { useDragScroll } from '#/hooks/useDragScroll'
 import { useIsDesktop } from '#/hooks/useIsDesktop'
 import { ExpandableText } from '#/components/ui/ExpandableText/ExpandableText'
 import { ExpandableGrid } from '#/components/ui/ExpandableText/ExpandableGrid'
+import { RevealBlock } from '#/components/ui/RevealBlock/RevealBlock'
+import { DELAY } from '#/components/ui/RevealBlock/delay'
 
 export interface ExperienceDetailsProps {
   experienceId: string
@@ -180,22 +182,24 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
                 {t('experience.details.technologiesTitle')}
               </h2>
 
-              <div
-                ref={ref}
-                {...handlers}
-                className={clsx(
-                  'flex gap-2 p-1',
-                  isDesktop ? 'flex-wrap' : 'flex-nonwrap',
-                  'overflow-x-auto overscroll-x-contain cursor-default',
-                  'scrollbar-none [&::-webkit-scrollbar]:hidden',
-                )}
-              >
-                {experience.technologies.map((tech) => (
-                  <TechBadge key={tech} className="text-xs px-2.5 py-1">
-                    {tech}
-                  </TechBadge>
-                ))}
-              </div>
+              <RevealBlock delay={DELAY}>
+                <div
+                  ref={ref}
+                  {...handlers}
+                  className={clsx(
+                    'flex gap-2 p-1',
+                    isDesktop ? 'flex-wrap' : 'flex-nonwrap',
+                    'overflow-x-auto overscroll-x-contain cursor-default',
+                    'scrollbar-none [&::-webkit-scrollbar]:hidden',
+                  )}
+                >
+                  {experience.technologies.map((tech) => (
+                    <TechBadge key={tech} className="text-xs px-2.5 py-1">
+                      {tech}
+                    </TechBadge>
+                  ))}
+                </div>
+              </RevealBlock>
             </div>
           )}
         </div>
@@ -212,35 +216,39 @@ export function ExperienceDetails({ experienceId }: ExperienceDetailsProps) {
               {t('experience.details.projectsTitle')}
             </h2>
 
-            <ExpandableGrid
-              key={experience.id}
-              rows={2}
-              moreLabel={t('aria.seeMore')}
-              lessLabel={t('aria.seeLess')}
-              className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
-            >
-              {experience.projects.map((project) => {
-                const title = t(project.titleKey)
-                const description = t(project.descriptionKey)
+            <RevealBlock delay={DELAY}>
+              <ExpandableGrid
+                key={experience.id}
+                rows={2}
+                moreLabel={t('aria.seeMore')}
+                lessLabel={t('aria.seeLess')}
+                className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+              >
+                {experience.projects.map((project) => {
+                  const title = t(project.titleKey)
+                  const description = t(project.descriptionKey)
 
-                return (
-                  <Card
-                    key={project.id}
-                    variant="item"
-                    interactive
-                    onClick={() => handleOpenProjectDetails(title, description)}
-                    className="flex flex-col gap-2 p-5"
-                  >
-                    <h3 className="text-base font-semibold text-foreground leading-snug">
-                      {title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
-                      {description}
-                    </p>
-                  </Card>
-                )
-              })}
-            </ExpandableGrid>
+                  return (
+                    <Card
+                      key={project.id}
+                      variant="item"
+                      interactive
+                      onClick={() =>
+                        handleOpenProjectDetails(title, description)
+                      }
+                      className="flex flex-col gap-2 p-5"
+                    >
+                      <h3 className="text-base font-semibold text-foreground leading-snug">
+                        {title}
+                      </h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                        {description}
+                      </p>
+                    </Card>
+                  )
+                })}
+              </ExpandableGrid>
+            </RevealBlock>
           </section>
         )}
 

@@ -1,4 +1,5 @@
-import { RevealBlock } from './RevealBlock'
+import { DELAY } from './RevealBlock/delay'
+import { RevealBlock } from './RevealBlock/RevealBlock'
 import { clsx } from 'clsx'
 
 interface SectionProps {
@@ -28,7 +29,7 @@ const Section = ({
     >
       <div className={clsx('flex flex-1 flex-col justify-center')}>
         <RevealBlock
-          delay={100}
+          delay={DELAY}
           className={clsx(
             centralized ? 'mx-auto max-w-3xl px-4 py-8 text-center' : '',
           )}

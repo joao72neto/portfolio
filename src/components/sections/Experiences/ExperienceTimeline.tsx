@@ -1,6 +1,7 @@
 import { clsx } from 'clsx'
-import { RevealBlock } from '#/components/ui/RevealBlock'
+import { RevealBlock } from '#/components/ui/RevealBlock/RevealBlock'
 import ExperienceCard from '#/components/sections/Experiences/ExperienceCard'
+import { DELAY } from '#/components/ui/RevealBlock/delay'
 
 export interface ExperienceTimelineItem {
   id: string
@@ -60,7 +61,7 @@ export function ExperienceTimeline({
               />
             </div>
 
-            <RevealBlock delay={150 + index * 75}>
+            <RevealBlock delay={DELAY + index * 75}>
               <ExperienceCard
                 role={item.role}
                 company={item.company}

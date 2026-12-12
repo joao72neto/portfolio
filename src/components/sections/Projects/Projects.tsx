@@ -4,6 +4,8 @@ import FeaturedProjectCard from '#/components/sections/Projects/FeaturedProjectC
 import ProjectsCardsCarousel from '#/components/sections/Projects/ProjectsCardsCarousel/ProjectsCardsCarousel'
 import { useLanguage } from '#/contexts/LanguageContext'
 import { featuredProject, standardProjects } from '#/data/projectsData'
+import { RevealBlock } from '#/components/ui/RevealBlock/RevealBlock'
+import { DELAY } from '#/components/ui/RevealBlock/delay'
 
 export default function Projects() {
   const { t } = useLanguage()
@@ -18,10 +20,14 @@ export default function Projects() {
 
       <div className="flex flex-col gap-8">
         {/* Featured Project */}
-        <FeaturedProjectCard project={featuredProject} />
+        <RevealBlock delay={DELAY}>
+          <FeaturedProjectCard project={featuredProject} />
+        </RevealBlock>
 
         {/* Standard Projects Carousel */}
-        <ProjectsCardsCarousel projects={standardProjects} />
+        <RevealBlock delay={DELAY}>
+          <ProjectsCardsCarousel projects={standardProjects} />
+        </RevealBlock>
       </div>
     </Card>
   )

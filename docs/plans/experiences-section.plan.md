@@ -41,6 +41,7 @@ Baseado na especificação [experiences-section.spec.md](file:///home/joao72neto
 ## 2. Passos de Implementação
 
 ### Passo 1: Criar o componente `ExperienceCard.tsx`
+
 - **Arquivo:** `src/components/sections/Experiences/ExperienceCard.tsx` (novo)
 - **Lógica:**
   - Definir `ExperienceCardProps`: `role`, `company`, `period`, `description`, `logoUrl?`, `className?`.
@@ -52,6 +53,7 @@ Baseado na especificação [experiences-section.spec.md](file:///home/joao72neto
 - **Verificação:** Conferir tipagem TypeScript e ausência de strings concatenadas em `className`.
 
 ### Passo 2: Criar o componente `ExperienceTimeline.tsx`
+
 - **Arquivo:** `src/components/sections/Experiences/ExperienceTimeline.tsx` (novo)
 - **Lógica:**
   - Receber a lista de itens já ordenada (mais recente primeiro) e renderizar uma `<ol>` com linha vertical contínua à esquerda.
@@ -60,6 +62,7 @@ Baseado na especificação [experiences-section.spec.md](file:///home/joao72neto
 - **Verificação:** Verificar alinhamento do marcador com o card, responsividade da margem esquerda em mobile e suporte a `light`/`dark`.
 
 ### Passo 3: Criar o componente `Experiences.tsx` e dados mockados
+
 - **Arquivo:** `src/components/sections/Experiences/Experiences.tsx` (novo)
 - **Lógica:**
   - Consumir `useLanguage()` (`t`).
@@ -68,6 +71,7 @@ Baseado na especificação [experiences-section.spec.md](file:///home/joao72neto
 - **Verificação:** Conferir se os textos continuam vindo de `t('experience...')` e se o cabeçalho `"03"` mantém o padrão visual de `About` e `Projects`.
 
 ### Passo 4: Integrar `Experiences.tsx` em `Home.tsx` e limpar legado
+
 - **Arquivos:**
   - `src/pages/Home.tsx` (modificar)
   - `src/components/sections/About/ExperienceCard.tsx` (remover)
@@ -77,6 +81,7 @@ Baseado na especificação [experiences-section.spec.md](file:///home/joao72neto
 - **Verificação:** Confirmar que não restam referências quebradas ao arquivo removido.
 
 ### Passo 5: Validação de Build, Lint e Responsividade
+
 - **Comandos:**
   - `npm run build` (validação de tipos TypeScript e bundle de produção).
   - `npm run lint` (validação de regras ESLint).

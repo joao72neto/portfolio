@@ -31,6 +31,8 @@ import { useModal } from '#/contexts/ModalContext'
 import { useDragScroll } from '#/hooks/useDragScroll'
 import { useIsDesktop } from '#/hooks/useIsDesktop'
 import { ExpandableText } from '#/components/ui/ExpandableText/ExpandableText'
+import { RevealBlock } from '#/components/ui/RevealBlock/RevealBlock'
+import { DELAY } from '#/components/ui/RevealBlock/delay'
 
 interface TechItem {
   name: string
@@ -179,46 +181,48 @@ export default function About() {
                 'text-sm sm:text-base text-muted-foreground leading-relaxed text-justify',
               )}
             >
-              <div
-                className={clsx(
-                  'relative flex h-38 w-38 shrink-0 items-center justify-center',
-                  'mx-auto mb-6',
-                  'sm:float-left sm:mr-6 sm:mb-3 sm:h-44 sm:w-44',
-                  'overflow-hidden rounded-2xl border-2 border-border/80 bg-gradient-to-br from-secondary/80 to-secondary/30',
-                  'shadow-sm',
-                )}
-              >
-                {/* Fallback mockado */}
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-primary/5" />
-                <LuUser
+              <RevealBlock delay={DELAY}>
+                <div
                   className={clsx(
-                    'h-12 w-12 sm:h-16 sm:w-16',
-                    'text-muted-foreground/50 transition-transform duration-300 group-hover:scale-105',
-                    imageLoaded && !imageError && 'hidden',
+                    'relative flex h-38 w-38 shrink-0 items-center justify-center',
+                    'mx-auto mb-6',
+                    'sm:float-left sm:mr-6 sm:mb-3 sm:h-44 sm:w-44',
+                    'overflow-hidden rounded-2xl border-2 border-border/80 bg-gradient-to-br from-secondary/80 to-secondary/30',
+                    'shadow-sm',
                   )}
-                  aria-hidden="true"
-                />
-
-                {!imageError && (
-                  <img
-                    ref={(node) => {
-                      imgRef.current = node
-                      if (node?.complete && node.naturalWidth > 0) {
-                        setImageLoaded(true)
-                      }
-                    }}
-                    src="/profile-photo.png"
-                    alt={t('hero.title')}
-                    onLoad={() => setImageLoaded(true)}
-                    onError={() => setImageError(true)}
+                >
+                  {/* Fallback mockado */}
+                  <div className="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-primary/5" />
+                  <LuUser
                     className={clsx(
-                      'absolute inset-0 h-full w-full object-cover',
-                      'transition-opacity duration-300',
-                      imageLoaded ? 'opacity-100' : 'opacity-0',
+                      'h-12 w-12 sm:h-16 sm:w-16',
+                      'text-muted-foreground/50 transition-transform duration-300 group-hover:scale-105',
+                      imageLoaded && !imageError && 'hidden',
                     )}
+                    aria-hidden="true"
                   />
-                )}
-              </div>
+
+                  {!imageError && (
+                    <img
+                      ref={(node) => {
+                        imgRef.current = node
+                        if (node?.complete && node.naturalWidth > 0) {
+                          setImageLoaded(true)
+                        }
+                      }}
+                      src="/profile-photo.png"
+                      alt={t('hero.title')}
+                      onLoad={() => setImageLoaded(true)}
+                      onError={() => setImageError(true)}
+                      className={clsx(
+                        'absolute inset-0 h-full w-full object-cover',
+                        'transition-opacity duration-300',
+                        imageLoaded ? 'opacity-100' : 'opacity-0',
+                      )}
+                    />
+                  )}
+                </div>
+              </RevealBlock>
 
               <ExpandableText
                 lines={6}
@@ -232,46 +236,50 @@ export default function About() {
             </div>
 
             {/* Tech stack */}
-            <div className="flex flex-col gap-3">
-              <SectionSubtitle size="sm">
-                {t('about.skillsTitle')}
-              </SectionSubtitle>
-              <div
-                ref={ref}
-                {...handlers}
-                className={clsx(
-                  'flex gap-2.5 items-center p-1',
-                  isDesktop ? 'flex-wrap' : 'flex-nonwrap',
-                  'overflow-x-auto overscroll-x-contain',
-                  'scrollbar-none [&::-webkit-scrollbar]:hidden',
-                )}
-                role="list"
-                aria-label={t('about.skillsTitle')}
-              >
-                {techStack.map((tech) => (
-                  <TechBadge key={tech.name} icon={tech.icon}>
-                    {tech.name}
-                  </TechBadge>
-                ))}
+            <RevealBlock delay={DELAY}>
+              <div className="flex flex-col gap-3">
+                <SectionSubtitle size="sm">
+                  {t('about.skillsTitle')}
+                </SectionSubtitle>
+                <div
+                  ref={ref}
+                  {...handlers}
+                  className={clsx(
+                    'flex gap-2.5 items-center p-1',
+                    isDesktop ? 'flex-wrap' : 'flex-nonwrap',
+                    'overflow-x-auto overscroll-x-contain',
+                    'scrollbar-none [&::-webkit-scrollbar]:hidden',
+                  )}
+                  role="list"
+                  aria-label={t('about.skillsTitle')}
+                >
+                  {techStack.map((tech) => (
+                    <TechBadge key={tech.name} icon={tech.icon}>
+                      {tech.name}
+                    </TechBadge>
+                  ))}
+                </div>
               </div>
-            </div>
+            </RevealBlock>
 
             {/* Certificates */}
-            <div className="flex flex-col gap-3">
-              <SectionSubtitle size="sm">
-                {t('about.certificatesTitle')}
-              </SectionSubtitle>
+            <RevealBlock delay={DELAY}>
               <div className="flex flex-col gap-3">
-                <CertificateCard
-                  onClick={handleOpenToeicDetails}
-                  title={t('about.certificates.toeic.title')}
-                  issuer={t('about.certificates.toeic.issuer')}
-                  date={t('about.certificates.toeic.date')}
-                  score={t('about.certificates.toeic.score')}
-                  level={t('about.certificates.toeic.level')}
-                />
+                <SectionSubtitle size="sm">
+                  {t('about.certificatesTitle')}
+                </SectionSubtitle>
+                <div className="flex flex-col gap-3">
+                  <CertificateCard
+                    onClick={handleOpenToeicDetails}
+                    title={t('about.certificates.toeic.title')}
+                    issuer={t('about.certificates.toeic.issuer')}
+                    date={t('about.certificates.toeic.date')}
+                    score={t('about.certificates.toeic.score')}
+                    level={t('about.certificates.toeic.level')}
+                  />
+                </div>
               </div>
-            </div>
+            </RevealBlock>
           </div>
 
           {/* Right column: Education */}
@@ -280,23 +288,25 @@ export default function About() {
               {t('about.educationTitle')}
             </SectionSubtitle>
 
-            <div className="flex flex-col gap-4">
-              <EducationCard
-                onClick={handleOpenFatecDetails}
-                institution={t('about.education.fatec.institution')}
-                degree={t('about.education.fatec.degree')}
-                period={t('about.education.fatec.period')}
-                status={t('about.education.fatec.status')}
-                logoUrl="/logos/fatec-mc-logo.jpeg"
-              />
-              <EducationCard
-                onClick={handleOpenSenaiDetails}
-                institution={t('about.education.senai.institution')}
-                degree={t('about.education.senai.degree')}
-                period={t('about.education.senai.period')}
-                status={t('about.education.senai.status')}
-              />
-            </div>
+            <RevealBlock delay={DELAY}>
+              <div className="flex flex-col gap-4">
+                <EducationCard
+                  onClick={handleOpenFatecDetails}
+                  institution={t('about.education.fatec.institution')}
+                  degree={t('about.education.fatec.degree')}
+                  period={t('about.education.fatec.period')}
+                  status={t('about.education.fatec.status')}
+                  logoUrl="/logos/fatec-mc-logo.jpeg"
+                />
+                <EducationCard
+                  onClick={handleOpenSenaiDetails}
+                  institution={t('about.education.senai.institution')}
+                  degree={t('about.education.senai.degree')}
+                  period={t('about.education.senai.period')}
+                  status={t('about.education.senai.status')}
+                />
+              </div>
+            </RevealBlock>
           </div>
         </div>
       </Card>
