@@ -97,19 +97,16 @@ export function ActiveSectionProvider({ children }: { children: ReactNode }) {
     const handleIntersect: IntersectionObserverCallback = (entries) => {
       if (isAutoScrolling.current) return
 
-      const visibleEntries = entries.filter((entry) => entry.isIntersecting)
-      if (visibleEntries.length > 0) {
-        visibleEntries.sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-        const id = visibleEntries[0].target.id as SectionId
-        if (SECTION_IDS.includes(id)) {
-          setActiveSection(id)
-        }
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue
+        const id = entry.target.id as SectionId
+        if (SECTION_IDS.includes(id)) setActiveSection(id)
       }
     }
 
     const observer = new IntersectionObserver(handleIntersect, {
-      threshold: [0.2, 0.4, 0.7],
-      rootMargin: '-10% 0px -20% 0px',
+      threshold: 0,
+      rootMargin: '-40% 0px -60% 0px',
     })
 
     const observed = new Set<SectionId>()
