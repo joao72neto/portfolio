@@ -21,6 +21,18 @@ const ActiveSectionContext = createContext<
   ActiveSectionContextValue | undefined
 >(undefined)
 
+const syncUrlHash = (sectionId: SectionId) => {
+  if (typeof window === 'undefined' || window.location.pathname !== '/') {
+    return
+  }
+
+  const targetHash = `#${sectionId}`
+  if (window.location.hash === targetHash) return
+
+  const nextUrl = `${window.location.pathname}${window.location.search}${targetHash}`
+  window.history.replaceState(window.history.state, '', nextUrl)
+}
+
 export function ActiveSectionProvider({ children }: { children: ReactNode }) {
   const [activeSection, setActiveSection] = useState<SectionId>('hero')
   const { pathname } = useLocation()
@@ -49,6 +61,7 @@ export function ActiveSectionProvider({ children }: { children: ReactNode }) {
 
     isAutoScrolling.current = true
     setActiveSection(sectionId)
+    syncUrlHash(sectionId)
     unlockSoon(200)
 
     if (element) element.scrollIntoView({ behavior })
